@@ -39,10 +39,10 @@ struct SetupCheckView: View {
                 SetupStepIndicator(page: .requirements).padding(.bottom, canvas.u(18))
                 Text(L10n.text("Let's get Arcane ready"))
                     .seleneFont(46, .semibold)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                 Text(L10n.text("Check what you need to build. Your games come next."))
                     .seleneFont(19)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .padding(.top, canvas.u(10))
                 grid.padding(.top, canvas.u(30))
                 panel.padding(.top, canvas.u(22))
@@ -96,7 +96,7 @@ struct SetupCheckView: View {
                 .frame(height: canvas.u(30))
             Text(L10n.text(item.title))
                 .seleneFont(18, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(1)
                 .padding(.top, canvas.u(8))
             StatusChip(item: item, popping: popping.contains(item.id))
@@ -155,18 +155,18 @@ struct SetupCheckView: View {
                 .frame(width: canvas.u(40))
             VStack(alignment: .leading, spacing: canvas.u(6)) {
                 HStack(spacing: canvas.u(12)) {
-                    Text(L10n.text(story.title)).seleneFont(24, .semibold).foregroundColor(SeleneTheme.ink)
+                    Text(L10n.text(story.title)).seleneFont(24, .semibold).seleneInk()
                     Text(story.state.uppercased())
                         .seleneFont(13, .bold)
                         .foregroundColor(story.tone)
                 }
                 Text(story.about)
                     .seleneFont(17)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(story.detail)
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .lineLimit(2)
                     .truncationMode(.middle)
                     .help(story.detail)
@@ -175,7 +175,7 @@ struct SetupCheckView: View {
             if let action = story.action {
                 HStack(spacing: canvas.u(8)) {
                     SelenePromptBadge(button: .a, height: 26)
-                    Text(action).seleneFont(17, .semibold).foregroundColor(SeleneTheme.ink)
+                    Text(action).seleneFont(17, .semibold).seleneInk()
                 }
             }
         }

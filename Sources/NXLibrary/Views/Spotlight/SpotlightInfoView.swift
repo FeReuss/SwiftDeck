@@ -55,7 +55,7 @@ struct SpotlightGameInfoView: View {
                 if let reason = pillSet.unavailableReason {
                     Text(reason.title)
                         .seleneFont(19, .semibold)
-                        .foregroundColor(SeleneTheme.ink75)
+                        .seleneInk(0.75)
                         .padding(.leading, canvas.u(4))
                         .padding(.top, canvas.u(20))
                 }
@@ -87,30 +87,30 @@ struct SpotlightGameInfoView: View {
             if let etaText {
                 Text(etaText)
                     .seleneFont(16)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .transition(.opacity)
             }
         case .normalAfterFailure(let failure):
             Button(action: onOpenLog) {
                 Text(PortingPillCopy.lastFailure(failure, reason: game.portingFailureReason))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
             .buttonStyle(.plain)
         case .failed(let failure):
             if failure == .failed, let reason = game.portingFailureReason {
                 Text(reason.title)
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
         case .unavailable(let reason):
-            Text(reason.detail).seleneFont(15).foregroundColor(SeleneTheme.ink60)
+            Text(reason.detail).seleneFont(15).seleneInk(0.6)
         case .normal:
             if !game.sources.isEmpty, !GameResourceState.sourcesAvailable(for: game) {
                 Text(L10n.text("Game files not found · Rebuild unavailable"))
-                    .seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                    .seleneFont(15).seleneInk(0.6)
             } else if !game.isPlayableLocally {
-                Text(L10n.text("Not built yet")).seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                Text(L10n.text("Not built yet")).seleneFont(15).seleneInk(0.6)
             }
         }
     }
@@ -163,7 +163,7 @@ struct SpotlightGameInfoView: View {
             Rectangle().fill(SeleneTheme.ink25)
                 .frame(width: max(1, canvas.u(1)), height: canvas.u(18))
                 .padding(.horizontal, canvas.u(14))
-            Text(L10n.text("Continue where you left off")).seleneFont(17).foregroundColor(SeleneTheme.ink90)
+            Text(L10n.text("Continue where you left off")).seleneFont(17).seleneInk(0.9)
         }
         .padding(EdgeInsets(top: canvas.u(6), leading: canvas.u(12), bottom: canvas.u(7), trailing: canvas.u(18)))
         .background(RoundedRectangle(cornerRadius: canvas.u(19), style: .continuous).fill(SeleneTheme.glassLight))

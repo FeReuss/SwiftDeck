@@ -146,7 +146,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: canvas.u(8)) {
                     Text(section.place)
                         .seleneFont(15, .semibold)
-                        .foregroundColor(SeleneTheme.ink.opacity(0.55))
+                        .seleneInk(0.55)
                         .padding(.bottom, canvas.u(6))
                     SettingsSectionContent(
                         section: section,

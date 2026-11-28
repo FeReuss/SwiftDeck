@@ -34,7 +34,7 @@ struct SeleneOptionRow<Trailing: View>: View {
                         }
                     }
                         .seleneFont(15)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

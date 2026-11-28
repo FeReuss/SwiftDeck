@@ -31,7 +31,7 @@ struct ThemePreview: View {
         return VStack(alignment: .leading, spacing: canvas.u(10)) {
             Text(L10n.text("PREVIEW"))
                 .seleneFont(13, .semibold)
-                .foregroundColor(SeleneTheme.ink.opacity(0.55))
+                .seleneInk(0.55)
                 .padding(.leading, canvas.u(2))
             ZStack(alignment: .topLeading) {
                 // The home's own layers (SeleneBackdrop): scrim, base gradient at 0.6, the wallpaper.

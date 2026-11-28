@@ -63,16 +63,16 @@ struct ModsPanel: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(L10n.text("MODS"))
                         .seleneFont(15, .semibold)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .padding(.leading, canvas.u(8))
                     Text(game.name)
                         .seleneFont(40)
-                        .foregroundColor(SeleneTheme.ink)
+                        .seleneInk()
                         .lineLimit(1)
                         .padding(.leading, canvas.u(6))
                     Text(ModsCopy.header(on: mods.filter(\.isOn).count, total: mods.count))
                         .seleneFont(15)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .padding(.leading, canvas.u(8))
                         .padding(.bottom, canvas.u(14))
                     noticeArea
@@ -125,12 +125,12 @@ struct ModsPanel: View {
                 ForEach(notices, id: \.self) { notice in
                     Label { Text(notice).fixedSize(horizontal: false, vertical: true) } icon: { MaterialIconView(.info, size: 20) }
                         .seleneFont(16)
-                        .foregroundColor(SeleneTheme.ink75)
+                        .seleneInk(0.75)
                 }
                 ForEach(conflicts, id: \.message) { conflict in
                     Label { Text(conflict.message).fixedSize(horizontal: false, vertical: true) } icon: { MaterialIconView(.swap, size: 20) }
                         .seleneFont(16)
-                        .foregroundColor(SeleneTheme.ink75)
+                        .seleneInk(0.75)
                 }
                 if let message {
                     Text(message)
@@ -162,7 +162,7 @@ struct ModsPanel: View {
                     }
                     Text(ModsCopy.help)
                         .seleneFont(14)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, canvas.u(10))
                         .padding(.top, canvas.u(10))

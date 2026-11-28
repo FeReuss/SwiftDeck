@@ -63,7 +63,7 @@ struct SettingsLibraryGamesSection: View {
             if hiddenGames.isEmpty {
                 Text(L10n.text("No hidden games. Hide one from its Game options; it comes back here."))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.leading, canvas.u(26))
             } else {

@@ -45,7 +45,7 @@ struct AppLauncherView: View {
                 .allowsHitTesting(false)
             VStack(alignment: .leading, spacing: canvas.u(8)) {
                 Text(L10n.text("All apps"))
-                    .seleneFont(44, .bold).foregroundColor(SeleneTheme.ink)
+                    .seleneFont(44, .bold).seleneInk()
                 HStack(spacing: canvas.u(10)) {
                     Image(systemName: "magnifyingglass").font(.system(size: canvas.u(22)))
                     Text(query.isEmpty ? L10n.text("Press View to search") : query).seleneFont(22)

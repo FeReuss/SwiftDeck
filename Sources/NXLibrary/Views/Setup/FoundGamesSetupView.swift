@@ -38,9 +38,9 @@ struct FoundGamesSetupView: View {
         ZStack {
             SeleneBackdrop()
             VStack(spacing: 0) {
-                Text(title).seleneFont(46, .semibold).foregroundColor(SeleneTheme.ink)
+                Text(title).seleneFont(46, .semibold).seleneInk()
                     .multilineTextAlignment(.center)
-                Text(subtitle).seleneFont(19).foregroundColor(SeleneTheme.ink75)
+                Text(subtitle).seleneFont(19).seleneInk(0.75)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, canvas.u(10))

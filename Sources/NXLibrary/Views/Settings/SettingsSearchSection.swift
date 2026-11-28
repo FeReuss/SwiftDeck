@@ -29,7 +29,7 @@ struct SettingsSearchSection: View {
             TextField(L10n.text("Search settings"), text: $query)
                 .textFieldStyle(.plain)
                 .seleneFont(19)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .focused($fieldFocused)
                 .onSubmit {
                     fieldFocused = false
@@ -55,7 +55,7 @@ struct SettingsSearchSection: View {
             if !query.isEmpty && results.isEmpty {
                 Text(L10n.text("No settings match."))
                     .seleneFont(19)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
             SettingsDescriptorList(rows: results, onOpenGroup: onOpenGroup)
         }
@@ -136,7 +136,7 @@ struct SettingsChangedSection: View {
             if rows.isEmpty {
                 Text(L10n.text("Nothing changed yet."))
                     .seleneFont(19)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
             SettingsDescriptorList(rows: rows, onOpenGroup: onOpenGroup)
         }
@@ -169,7 +169,7 @@ struct SettingsDescriptorList: View {
             ForEach(rows) { row in
                 SeleneRow(Self.title(row), id: row.id, subtitle: row.about) {
                     MaterialIconView(.chevron, size: 24)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                 }
                 .contentShape(Rectangle())
                 .onTapGesture { onOpenGroup(row.group) }

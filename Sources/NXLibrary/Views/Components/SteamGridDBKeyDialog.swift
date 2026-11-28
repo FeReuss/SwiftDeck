@@ -48,7 +48,7 @@ struct SteamGridDBKeyDialog: View {
                     .seleneFont(14)
                 }
                 .seleneFont(17)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .padding(canvas.u(16))
                 .background(RoundedRectangle(cornerRadius: canvas.u(12)).fill(SeleneTheme.glassLight))
                 .padding(.top, canvas.u(24))

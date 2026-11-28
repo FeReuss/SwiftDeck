@@ -31,7 +31,7 @@ struct SeleneInfoTip: View {
             VStack(alignment: .leading, spacing: 6) {
             Text(L10n.text(text, context: localization))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink.opacity(0.96))
+                    .seleneInk(0.96)
                     .lineSpacing(2.5)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -227,7 +227,7 @@ struct SelenePanel<Content: View>: View {
                         .seleneFont(12, .bold)
                         .tracking(1.4)
                         .textCase(.uppercase)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                     if let info {
                         SeleneInfoTip(info)
                     }
@@ -276,7 +276,7 @@ struct SeleneCycleRow: View {
     private func arrow(_ icon: MaterialIcon, _ delta: Int) -> some View {
         Button { cycle(delta) } label: {
             MaterialIconView(icon, size: 20)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

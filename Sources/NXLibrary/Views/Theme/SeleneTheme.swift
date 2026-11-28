@@ -7,6 +7,12 @@ enum SeleneTheme {
     static var focus: Color { Color(hex: palette.focus) }
     static var onFocus: Color { Color(hex: palette.onFocus) }
     static var ink: Color { Color(hex: palette.ink) }
+    /// The theme's ink as a gray level (0…1): adaptive text contrast takes a label's glyphs out of what it
+    /// measures behind it with this until the label has a gray of its own.
+    static var inkGray: Double {
+        let hex = palette.ink
+        return (Double((hex >> 16) & 0xFF) + Double((hex >> 8) & 0xFF) + Double(hex & 0xFF)) / 765
+    }
     static var ink90: Color { ink.opacity(0.90) }
     static var ink82: Color { ink.opacity(0.82) }
     static var ink75: Color { ink.opacity(0.75) }

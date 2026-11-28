@@ -37,14 +37,14 @@ struct SettingsAboutSection: View {
             SelenePanel(AppIdentity.name) {
                 Text(L10n.text("A free, open-source game library and launcher for Mac. Play installed games and port compatible Switch titles with nxnative."))
                     .seleneFont(16)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(L10n.format("Version %@ · Build %@ · Engine %@", [String(describing: version), String(describing: buildDate), String(describing: seleneShort(viewModel.pinnedEngineCommit))]))
                     .seleneFont(13, .regular, design: .monospaced)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 Text(L10n.text("Play time is tracked only for launches from Arcane. Not affiliated with Nintendo."))
                     .seleneFont(13)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 updateRow
                 Button {
                     copyDiagnostics()
@@ -73,14 +73,14 @@ struct SettingsAboutSection: View {
                                 HStack(spacing: 4) {
                                     Text(credit.name)
                                         .seleneFont(15, .semibold)
-                                        .foregroundColor(SeleneTheme.ink)
+                                        .seleneInk()
                                     Image(systemName: "arrow.up.right")
                                         .seleneFont(11)
-                                        .foregroundColor(SeleneTheme.ink60)
+                                        .seleneInk(0.6)
                                 }
                                 Text(credit.role)
                                     .seleneFont(12)
-                                    .foregroundColor(SeleneTheme.ink60)
+                                    .seleneInk(0.6)
                                     .lineLimit(2)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -99,7 +99,7 @@ struct SettingsAboutSection: View {
             SelenePanel(L10n.text("Visual direction")) {
                 Text(L10n.text("Inspired by Selene (MIT) by Matthew Silva."))
                     .seleneFont(16, .semibold)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                 Button {
                     if let url = URL(string: "https://github.com/mattxslv/Selene") {
                         NSWorkspace.shared.open(url)
@@ -118,24 +118,24 @@ struct SettingsAboutSection: View {
                 .id("selene-row-Selene")
                 Text(L10n.text("Selene is a Playnite theme for Windows. No Selene name, logo, wallpaper, avatar or sound is used as Arcane branding; this is a visual adaptation in SwiftUI."))
                     .seleneFont(13)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
             SelenePanel(L10n.text("Nintendo Store data")) {
                 Text(L10n.text("Descriptions, genres and artwork are fetched from the public Nintendo Store catalog for personal use, cached locally for seven days, and never committed or redistributed."))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(L10n.text("The app ships no keys, ROMs, game art or Nintendo UI assets."))
                     .seleneFont(13)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
 
             SelenePanel(L10n.text("Licenses")) {
                 Text(L10n.text("Arcane is personal software released under the MIT license. nxnative, Ryujinx, SPIR-V Cross, LibHac and the other dependencies retain their own licenses through the engine."))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button {
@@ -155,14 +155,14 @@ struct SettingsAboutSection: View {
 
                 Text(L10n.text("This app is not affiliated with Nintendo."))
                     .seleneFont(13, .semibold)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 Text(L10n.text("This app is not affiliated with Valve."))
                     .seleneFont(13, .semibold)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 // Valve's attribution for the Steam logo, in Valve's own wording for each language.
                 Text(L10n.text("©2026 Valve Corporation. Steam and the Steam logo are trademarks and/or registered trademarks of Valve Corporation in the U.S. and/or other countries."))
                     .seleneFont(13)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -212,7 +212,7 @@ struct SettingsAboutSection: View {
             HStack(spacing: 14) {
                 Text(updateText)
                     .seleneFont(14)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 ForEach(updateActions, id: \.title) { action in

@@ -38,7 +38,7 @@ struct SettingsSidebar: View {
                 if let heading = group.title(in: context) {
                     Text(heading)
                         .seleneFont(15, .semibold)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .padding(.leading, canvas.u(20))
                         .padding(.top, canvas.u(18))
                         .padding(.bottom, canvas.u(2))
@@ -59,10 +59,10 @@ struct SettingsSidebar: View {
             VStack(alignment: .leading, spacing: canvas.u(2)) {
                 Text(AppIdentity.name)
                     .seleneFont(28, .semibold)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                 Text(version)
                     .seleneFont(16)
-                    .foregroundColor(SeleneTheme.ink.opacity(0.55))
+                    .seleneInk(0.55)
             }
         }
     }

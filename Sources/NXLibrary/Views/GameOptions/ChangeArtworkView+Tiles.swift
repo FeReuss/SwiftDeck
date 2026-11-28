@@ -32,10 +32,10 @@ extension ChangeArtworkView {
             VStack(alignment: .leading, spacing: canvas.u(2)) {
                 Text(caption(tile).title)
                     .seleneFont(14, .semibold)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                 Text(caption(tile).detail)
                     .seleneFont(13)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
             .lineLimit(1)
             .frame(width: size.width, alignment: .leading)
@@ -83,7 +83,7 @@ extension ChangeArtworkView {
 
         private func glyphFace(_ icon: MaterialIcon) -> some View {
         MaterialIconView(icon, size: 44)
-            .foregroundColor(SeleneTheme.ink60)
+            .seleneInk(0.6)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 

@@ -21,12 +21,12 @@ struct SettingsKeysSection: View {
                         .foregroundColor(setup.isProdKeysValid ? SeleneTheme.success : SeleneTheme.danger)
                     Text(setup.isProdKeysValid ? L10n.text("Keys imported") : L10n.text("No prod.keys imported"))
                         .seleneFont(15, .semibold)
-                        .foregroundColor(SeleneTheme.ink)
+                        .seleneInk()
                     Spacer()
                     Text(setup.isProdKeysValid && !setup.prodKeysPath.isEmpty
                          ? setup.prodKeysPath : L10n.text("Choose your file once"))
                         .seleneFont(13, .regular, design: .monospaced)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
@@ -55,7 +55,7 @@ struct SettingsKeysSection: View {
 
                 Text(L10n.text("The original file is untouched. The stored copy is mode 0600 and key values are never shown or logged."))
                     .seleneFont(13)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .seleneRowFocus(focusedRowTitle == "prod.keys", radius: SeleneTheme.cardRadius)

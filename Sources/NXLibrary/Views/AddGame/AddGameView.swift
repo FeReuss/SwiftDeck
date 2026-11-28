@@ -108,11 +108,11 @@ struct AddGameView: View {
             Text(L10n.text("ADD A GAME"))
                 .seleneFont(15, .semibold)
                 .tracking(1.2)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .padding(.leading, canvas.u(8))
             Text(stepTitle)
                 .seleneFont(40)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(1)
                 .padding(.leading, canvas.u(6))
             stepLine

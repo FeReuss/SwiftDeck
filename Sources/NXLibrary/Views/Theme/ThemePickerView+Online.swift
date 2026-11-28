@@ -9,7 +9,7 @@ extension ThemePickerView {
 
     func openSource(_ source: BackgroundSourceID) {
         searchText = ""
-        browser.open(source)
+        browser.open(source, safe: settings.settings.wallpaperSafeFilter)
         SoundEffectService.shared.play(.click)
     }
 

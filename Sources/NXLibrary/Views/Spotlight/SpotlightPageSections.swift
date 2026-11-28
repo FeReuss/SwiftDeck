@@ -56,7 +56,7 @@ struct SpotlightGenreChips: View {
             ForEach(Array(genres.prefix(6)), id: \.self) { genre in
                 Text(genre)
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .padding(.horizontal, canvas.u(12))
                     .padding(.vertical, canvas.u(4))
                     .background(RoundedRectangle(cornerRadius: canvas.u(14), style: .continuous)
@@ -91,7 +91,7 @@ struct SpotlightDescription: View {
             if let wikipediaPage {
                 WikipediaCredit(pageURL: wikipediaPage).padding(.bottom, canvas.u(8))
             } else if let languageNote {
-                Text(languageNote).seleneFont(14).foregroundColor(SeleneTheme.ink60)
+                Text(languageNote).seleneFont(14).seleneInk(0.6)
                     .padding(.bottom, canvas.u(8))
             }
             Text(text.isEmpty ? L10n.text("No description for this game yet.") : (expanded ? text : excerpt.text))
@@ -104,7 +104,7 @@ struct SpotlightDescription: View {
                 Button(expanded ? L10n.text("Show less") : L10n.text("Read more"), action: onToggle)
                     .buttonStyle(.plain)
                     .seleneFont(15, .semibold)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                     .padding(.horizontal, canvas.u(14))
                     .padding(.vertical, canvas.u(5))
                     .background(Capsule().fill(SeleneTheme.ink15))

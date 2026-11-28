@@ -30,9 +30,9 @@ struct SplitPickerView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L10n.text("Choose the second app")).font(.system(size: 30, weight: .bold))
-                            .foregroundColor(SeleneTheme.ink)
+                            .seleneInk()
                         Text(L10n.text("It opens in this half of the screen.")).font(.system(size: 16))
-                            .foregroundColor(SeleneTheme.ink60)
+                            .seleneInk(0.6)
                     }
                     ZStack(alignment: .topLeading) {
                         ForEach(Array(grid.items.enumerated()), id: \.element) { position, id in

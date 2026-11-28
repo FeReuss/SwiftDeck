@@ -10,6 +10,7 @@ extension AppShellView {
     func installGestureKeyMonitor() {
         guard gestureKeyMonitor == nil else { return }
         gestureKeyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [router, viewModel] event in
+            ContrastSampler.shell.request()
             if nativeMenus.isTracking { return event }
             // The screenshot viewer owns the keyboard (its own monitor handles it); no navigating underneath.
             if router.isScreenshotViewerOpen { return event }

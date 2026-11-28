@@ -11,7 +11,8 @@ actor OnlineBackgroundService {
 
     static let userAgent = AppIdentity.userAgent()
     private static let spacing: [BackgroundSourceID: TimeInterval] = [.wallhaven: 60.0 / 45, .danbooru: 1,
-                                                                      .motionbgs: 1, .steam: 1]
+                                                                      .konachan: 1, .motionbgs: 1, .steam: 1,
+                                                                      .danbooruLive: 1]
     private let session: URLSession
     private var pages: [URL: OnlinePage] = [:]
     private var nextSlot: [BackgroundSourceID: Date] = [:]
@@ -32,13 +33,17 @@ actor OnlineBackgroundService {
 
     // MARK: - Listings
 
+    /// `safe`: the NSFW filter (Settings → Look); the sources with adult content ask for safe items only and check
+    /// each one again.
     func page(_ source: BackgroundSourceID, category: BackgroundCategory, query: String,
-              page number: Int) async throws -> OnlinePage {
+              page number: Int, safe: Bool) async throws -> OnlinePage {
         let url: URL?
         let steamKey = "\(category.id)|\(query)"
         switch source {
-        case .wallhaven: url = WallhavenAPI.searchURL(category, query: query, page: number)
-        case .danbooru: url = DanbooruAPI.postsURL(category, query: query, page: number)
+        case .wallhaven: url = WallhavenAPI.searchURL(category, query: query, page: number, safe: safe)
+        case .danbooru: url = DanbooruAPI.postsURL(category, query: query, page: number, safe: safe)
+        case .konachan: url = KonachanAPI.postsURL(category, query: query, page: number, safe: safe)
+        case .danbooruLive: url = DanbooruLiveAPI.postsURL(category, query: query, page: number, safe: safe)
         case .motionbgs: url = MotionBGsAPI.listingURL(category, query: query, page: number)
         case .steam:
             let cursor = number > 1 ? steamCursors[steamKey]?[number] : nil
@@ -48,8 +53,10 @@ actor OnlineBackgroundService {
         if let cached = pages[url] { return cached }
         let page: OnlinePage
         switch source {
-        case .wallhaven: page = try WallhavenAPI.parseSearch(try await fetch(url, pacedFor: source))
-        case .danbooru: page = try DanbooruAPI.parsePosts(try await fetch(url, pacedFor: source))
+        case .wallhaven: page = try WallhavenAPI.parseSearch(try await fetch(url, pacedFor: source), safe: safe)
+        case .danbooru: page = try DanbooruAPI.parsePosts(try await fetch(url, pacedFor: source), safe: safe)
+        case .konachan: page = try KonachanAPI.parsePosts(try await fetch(url, pacedFor: source), safe: safe)
+        case .danbooruLive: page = try DanbooruLiveAPI.parsePosts(try await fetch(url, pacedFor: source), safe: safe)
         case .motionbgs: page = MotionBGsAPI.parseListing(String(decoding: try await motionPage(url), as: UTF8.self))
         case .steam:
             let result = try SteamAPI.parseQuery(try await fetch(url, pacedFor: source))

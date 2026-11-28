@@ -175,6 +175,11 @@ public struct AppSettings: Codable, Equatable {
     public var clockFormat: ClockFormat = .automatic
     /// The clock shows the time alone or the date and the time (Settings → Look).
     public var clockContent: ClockContent = .time
+    /// Text over SwiftDeck's screens turns to the gray (white to black) that reads best on what is behind each
+    /// label (Settings → Look → Adaptive text contrast).
+    public var adaptiveTextContrast = true
+    /// Online wallpaper sources keep adult (NSFW) pictures and videos out until the player turns this off.
+    public var wallpaperSafeFilter = true
     /// How the left stick drives an app at first; L3 switches.
     public var tvPointerMode: PointerMode = .focus
     public var tvPointerSpeed: PointerSpeed = .normal
@@ -291,6 +296,7 @@ public struct AppSettings: Codable, Equatable {
         case tvTouchpadSensitivity, tvHideDock, controllerVibration, tvScreenName, tvAlwaysShowHints, tvGameLocations
         case tvCursorStyle
         case clockFormat, clockContent
+        case adaptiveTextContrast, wallpaperSafeFilter
     }
 
     public init(from decoder: Decoder) throws {
@@ -340,6 +346,9 @@ public struct AppSettings: Codable, Equatable {
         self.tvMode = try container.decodeIfPresent(Bool.self, forKey: .tvMode) ?? true
         self.clockFormat = (try? container.decodeIfPresent(ClockFormat.self, forKey: .clockFormat)) ?? .automatic
         self.clockContent = (try? container.decodeIfPresent(ClockContent.self, forKey: .clockContent)) ?? .time
+        self.adaptiveTextContrast = (try? container.decodeIfPresent(Bool.self, forKey: .adaptiveTextContrast)) ?? true
+        // Anything but an explicit false keeps the filter on.
+        self.wallpaperSafeFilter = (try? container.decodeIfPresent(Bool.self, forKey: .wallpaperSafeFilter)) ?? true
         // An unknown value (a newer build's) falls back to the default instead of failing the whole file.
         self.tvPointerMode = (try? container.decodeIfPresent(PointerMode.self, forKey: .tvPointerMode)) ?? .focus
         self.tvPointerSpeed = (try? container.decodeIfPresent(PointerSpeed.self, forKey: .tvPointerSpeed)) ?? .normal
@@ -404,6 +413,8 @@ public struct AppSettings: Codable, Equatable {
         try c.encode(tvMode, forKey: .tvMode)
         try c.encode(clockFormat, forKey: .clockFormat)
         try c.encode(clockContent, forKey: .clockContent)
+        try c.encode(adaptiveTextContrast, forKey: .adaptiveTextContrast)
+        try c.encode(wallpaperSafeFilter, forKey: .wallpaperSafeFilter)
         try c.encode(tvPointerMode, forKey: .tvPointerMode)
         try c.encode(tvPointerSpeed, forKey: .tvPointerSpeed)
         try c.encode(tvAutoKeyboard, forKey: .tvAutoKeyboard)

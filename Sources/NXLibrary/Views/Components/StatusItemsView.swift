@@ -19,7 +19,7 @@ struct StatusItemsView: View {
                 HStack(spacing: spacing * 0.35) {
                     Image(systemName: "gamecontroller.fill")
                         .font(.system(size: battery * 0.85, weight: .semibold))
-                        .foregroundColor(SeleneTheme.ink75)
+                        .seleneInk(0.75)
                     BatteryItem(status: pad, height: battery)
                 }
                 .accessibilityElement(children: .ignore)
@@ -34,10 +34,10 @@ struct StatusItemsView: View {
                 TimelineView(.everyMinute) { context in
                     HStack(spacing: spacing * 0.6) {
                         if settings.settings.clockContent == .timeAndDate {
-                            Text(ClockText.date(context.date, locale: locale)).foregroundColor(SeleneTheme.ink75)
+                            Text(ClockText.date(context.date, locale: locale)).seleneInk(0.75)
                         }
                         Text(ClockText.time(context.date, format: settings.settings.clockFormat, locale: locale))
-                            .foregroundColor(SeleneTheme.ink)
+                            .seleneInk()
                     }
                     .monospacedDigit()
                 }
@@ -102,7 +102,7 @@ struct BatteryGlyph: View {
                 .frame(width: inner.width, height: inner.height)
                 if status.tone == .charging {
                     ZStack {
-                        bolt.foregroundColor(SeleneTheme.ink)
+                        bolt.seleneInk()
                         bolt.foregroundColor(Color.black.opacity(0.8))
                             .mask(alignment: .leading) { Rectangle().frame(width: filled + line * 2) }
                     }

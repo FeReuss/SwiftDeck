@@ -47,7 +47,8 @@ I looked for a project that gave macOS that kind of front end, something like a 
 - 🖥️ **A home screen for the whole Mac.** Recents, Games and Apps rows, a grid of every app, and pages for each app with its App Store description, screenshots and an Uninstall button.
 - 🕹️ **A quick menu that works over games too.** Press Home anywhere to switch apps, change the volume, close what's in front, go home or put the Mac to sleep. While it's open, the game behind it stops receiving your buttons.
 - ⌨️ **Type without a keyboard.** An on-screen keyboard pops up by itself when a text field gets the focus, in any app and in SwiftDeck's own screens.
-- 🖱️ **A pointer you make yours.** Cursor mode draws a big, clean arrow over everything, and you choose its size, its colors at rest and while clicking, its outline and its glow.
+- 🌗 **Text that reads on anything.** With adaptive text contrast (on by default, Settings → Look), every label turns white, black or a gray between, whichever reads best on what is behind it.
+- 🖱️ **A pointer you make yours. Cursor mode draws a big, clean arrow over everything, and you choose its size, its colors at rest and while clicking, its outline and its glow.
 - 🪟 **Two apps at once.** Split the screen side by side or stacked, and pick the second app from a grid in the free half.
 - 🔎 **Search any app's menus.** Hold View, type a few letters and run the command, the way Spotlight finds files.
 - 📂 **Dialogs that make sense on a controller.** Open, Save and choose-folder panels answer to Options (the default button) and △ (Cancel).
@@ -143,6 +144,7 @@ The last tile of the Games row, **Add games**, lists the folders and apps SwiftD
 - **Batteries and clock** on the home, over every app and over games' quick menu: the Mac's battery with a bolt on a green fill while it charges, the percentage beside it, red below 20 %, and the controller's battery beside a controller glyph. The clock can be 12-hour or 24-hour and show the date too (Settings → Look). The colors follow your theme, and a Mac without a battery simply shows no battery. Notices tell you when a controller connects or disconnects.
 - **Pick the screen**: with a TV beside the Mac, Settings → TV mode → *Screen* chooses where SwiftDeck lives.
 - **DualSense touchpad** with five sensitivity levels; two fingers scroll.
+- **More wallpapers**: Wallhaven, Danbooru and **Konachan** (HD to 8K) for stills; MotionBGs, Steam and **Danbooru Live** for live backgrounds. An **NSFW filter** (Settings → Look) keeps adult content out until you turn it off.
 - **Seven languages**: English, Italiano, Français, Deutsch, Español, Português (Brasil) and 简体中文.
 
 <p align="center"><img src="docs/media/battery-status.webp" alt="The Mac's battery charging with a bolt on green, on battery with its percentage, and red below 20 percent" width="80%"></p>

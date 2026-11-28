@@ -134,14 +134,14 @@ struct TVHomeView: View {
     private func header(_ selected: TVHomeTile?) -> some View {
         VStack(alignment: .leading, spacing: canvas.u(10)) {
             HStack {
-                Text(AppIdentity.name).seleneFont(30, .semibold).foregroundColor(SeleneTheme.ink)
+                Text(AppIdentity.name).seleneFont(30, .semibold).seleneInk()
                 Spacer()
                 StatusItemsView(settings: settings, battery: canvas.u(22), spacing: canvas.u(18))
                     .seleneFont(30, .semibold)
             }
             Spacer().frame(height: canvas.u(40))
-            Text(selected.map(title) ?? "").seleneFont(56, .bold).foregroundColor(SeleneTheme.ink).lineLimit(1)
-            Text(selected.map(subtitle) ?? "").seleneFont(22).foregroundColor(SeleneTheme.ink75).lineLimit(2)
+            Text(selected.map(title) ?? "").seleneFont(56, .bold).seleneInk().lineLimit(1)
+            Text(selected.map(subtitle) ?? "").seleneFont(22).seleneInk(0.75).lineLimit(2)
                 .frame(maxWidth: canvas.u(1200), alignment: .leading)
         }
         .padding(.horizontal, canvas.u(80))
@@ -205,7 +205,7 @@ struct TVHomeView: View {
             HStack(spacing: canvas.u(6)) {
                 if isRunning(tile) { Circle().fill(SeleneTheme.success).frame(width: canvas.u(8), height: canvas.u(8)) }
                 if case .app = tile {
-                    Text(title(of: tile)).seleneFont(17).foregroundColor(SeleneTheme.ink82).lineLimit(1)
+                    Text(title(of: tile)).seleneFont(17).seleneInk(0.82).lineLimit(1)
                 }
             }
             .frame(width: side, height: canvas.u(22))
@@ -228,15 +228,15 @@ struct TVHomeView: View {
                 Image(nsImage: macApps.icon(for: app)).resizable().interpolation(.high)
                     .frame(width: side * 0.62, height: side * 0.62)
             } else {
-                MaterialIconView(.platform, size: 64).foregroundColor(SeleneTheme.ink60)
+                MaterialIconView(.platform, size: 64).seleneInk(0.6)
             }
         case .library:
-            MaterialIconView(.collections, size: 64).foregroundColor(SeleneTheme.ink)
+            MaterialIconView(.collections, size: 64).seleneInk()
         case .gameLocations:
             Image(systemName: "plus.rectangle.on.folder.fill").font(.system(size: side * 0.28))
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
         case .allApps:
-            Image(systemName: "square.grid.3x3.fill").font(.system(size: side * 0.3)).foregroundColor(SeleneTheme.ink)
+            Image(systemName: "square.grid.3x3.fill").font(.system(size: side * 0.3)).seleneInk()
         case .allowAccess:
             Image(systemName: "hand.raised.fill").font(.system(size: side * 0.3)).foregroundColor(SeleneTheme.untested)
         }
@@ -410,7 +410,7 @@ private struct TileOptionsView: View {
         ZStack {
             SeleneTheme.scrim65
             VStack(alignment: .leading, spacing: canvas.u(8)) {
-                Text(options.title).seleneFont(26, .semibold).foregroundColor(SeleneTheme.ink)
+                Text(options.title).seleneFont(26, .semibold).seleneInk()
                     .padding(.bottom, canvas.u(8))
                 ForEach(Array(options.actions.enumerated()), id: \.offset) { index, action in
                     Text(action.title).seleneFont(22, .medium)

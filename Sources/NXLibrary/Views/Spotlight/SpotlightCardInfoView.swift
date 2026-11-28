@@ -33,10 +33,10 @@ struct SpotlightCardInfoView: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(headline)
                 .seleneFont(28, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
             Text(about)
                 .seleneFont(19)
-                .foregroundColor(SeleneTheme.ink82)
+                .seleneInk(0.82)
                 .padding(.top, canvas.u(8))
             detail
                 .padding(.top, canvas.u(22))
@@ -115,7 +115,7 @@ struct SpotlightCardInfoView: View {
             }
             if !topGames.isEmpty {
                 VStack(alignment: .leading, spacing: canvas.u(8)) {
-                    Text(L10n.text("MOST PLAYED")).seleneFont(12, .semibold).foregroundColor(SeleneTheme.ink60)
+                    Text(L10n.text("MOST PLAYED")).seleneFont(12, .semibold).seleneInk(0.6)
                     HStack(spacing: canvas.u(14)) {
                         ForEach(Array(topGames.enumerated()), id: \.element.id) { index, game in
                             topTile(game, focused: focusedTop == index)
@@ -139,7 +139,7 @@ struct SpotlightCardInfoView: View {
                     RoundedRectangle(cornerRadius: canvas.u(4), style: .continuous)
                         .fill(value > 0 ? SeleneTheme.focus : SeleneTheme.ink15)
                         .frame(width: canvas.u(22), height: canvas.u(value > 0 ? max(6, 56 * value / peak) : 4))
-                    Text(days[day]).seleneFont(12, .semibold).foregroundColor(SeleneTheme.ink60)
+                    Text(days[day]).seleneFont(12, .semibold).seleneInk(0.6)
                 }
             }
         }
@@ -162,8 +162,8 @@ struct SpotlightCardInfoView: View {
 
     private func stat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: canvas.u(4)) {
-            Text(L10n.text(label)).seleneFont(12, .semibold).foregroundColor(SeleneTheme.ink60)
-            Text(value).seleneFont(21, .semibold).foregroundColor(SeleneTheme.ink)
+            Text(L10n.text(label)).seleneFont(12, .semibold).seleneInk(0.6)
+            Text(value).seleneFont(21, .semibold).seleneInk()
         }
     }
 
@@ -174,7 +174,7 @@ struct SpotlightCardInfoView: View {
     private func actionChip(_ label: String) -> some View {
         HStack(spacing: canvas.u(10)) {
             SelenePromptBadge(button: .a)
-            Text(L10n.text(label)).seleneFont(19).foregroundColor(SeleneTheme.ink90)
+            Text(L10n.text(label)).seleneFont(19).seleneInk(0.9)
         }
     }
 
@@ -203,7 +203,7 @@ struct SpotlightCardMenu: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: canvas.u(14)) {
-            Text(L10n.text(card.title)).seleneFont(28, .semibold).foregroundColor(SeleneTheme.ink)
+            Text(L10n.text(card.title)).seleneFont(28, .semibold).seleneInk()
             VStack(spacing: canvas.u(8)) {
                 ForEach(Array(Self.rows.enumerated()), id: \.offset) { index, row in
                     let focused = index == focusedIndex
@@ -247,10 +247,10 @@ struct SpotlightFilterPill: View {
         HStack(spacing: canvas.u(12)) {
             Text("\(L10n.text(filter.rawValue)) · \(count)")
                 .seleneFont(17, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
             HStack(spacing: canvas.u(6)) {
                 SelenePromptBadge(button: .lt, height: 22)
-                Text("◂ ▸").seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                Text("◂ ▸").seleneFont(15).seleneInk(0.6)
                 SelenePromptBadge(button: .rt, height: 22)
             }
         }

@@ -55,7 +55,7 @@ struct ScreenshotViewer: View {
                 Spacer(minLength: 0)
                 Text(state.label)
                     .seleneFont(17)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .padding(.bottom, canvas.u(52))
                     .allowsHitTesting(false)
             }

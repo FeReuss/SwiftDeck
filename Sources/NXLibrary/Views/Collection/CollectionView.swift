@@ -154,14 +154,14 @@ struct CollectionView: View {
         } else if hasAnyGame {
             Text(L10n.format("No games in %@", [L10n.text(filter.rawValue)]))
                 .seleneFont(34)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .shadow(color: .black.opacity(0.45), radius: canvas.u(6))
                 .allowsHitTesting(false)
         } else {
             VStack(spacing: canvas.u(14)) {
-                Text(L10n.text("Add your first game")).seleneFont(34).foregroundColor(SeleneTheme.ink)
+                Text(L10n.text("Add your first game")).seleneFont(34).seleneInk()
                 Text(L10n.text("Choose game files or find your existing apps."))
-                    .seleneFont(19).foregroundColor(SeleneTheme.ink60)
+                    .seleneFont(19).seleneInk(0.6)
                 HStack(spacing: canvas.u(14)) {
                     SelenePillButton(title: L10n.text("Add game"), focused: true) { router.openAddGame() }
                     SelenePillButton(title: L10n.text("Import existing builds"), minWidth: 0, focused: false) {
@@ -269,16 +269,16 @@ struct CollectionInfoView: View {
             if let reason = GameResourceState.unavailableReason(for: game) {
                 Text(reason.title)
                     .seleneFont(19, .semibold)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .padding(.top, canvas.u(20))
                 Text(reason.detail)
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .padding(.top, canvas.u(6))
             } else if !game.isPlayableLocally, game.status != .building, game.portingFailure == nil {
                 Text(L10n.text("Not built yet"))
                     .seleneFont(17)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .padding(.top, canvas.u(20))
             }
             SeleneStatsRow(presentation: presentation)

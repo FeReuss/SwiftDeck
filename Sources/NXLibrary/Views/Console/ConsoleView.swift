@@ -140,18 +140,18 @@ struct ConsoleView: View {
             Text(L10n.text("CONSOLE"))
                 .seleneFont(15, .semibold)
                 .tracking(1.2)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .padding(.leading, canvas.u(8))
             HStack(alignment: .firstTextBaseline) {
                 Text(L10n.text("Build and launch output"))
                     .seleneFont(40)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                     .lineLimit(1)
                 Spacer(minLength: canvas.u(20))
                 Text(countLine(logs))
                     .seleneFont(15)
                     .monospacedDigit()
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
             .padding(.horizontal, canvas.u(6))
             controls
@@ -188,12 +188,12 @@ struct ConsoleView: View {
             pill(.search) {
                 HStack(spacing: canvas.u(8)) {
                     MaterialIconView(.search, size: 16)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                     if searching {
                         TextField(L10n.text("Search"), text: $searchText)
                             .textFieldStyle(.plain)
                             .seleneFont(15)
-                            .foregroundColor(SeleneTheme.ink)
+                            .seleneInk()
                             .focused($searchFocused)
                             .onSubmit(endSearch)
                     } else {
@@ -220,17 +220,17 @@ struct ConsoleView: View {
             pill(.copy) {
                 Text(didCopy ? L10n.text("Copied") : L10n.text("Copy log"))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
             }
             pill(.diagnostics) {
                 Text(didCopyDiagnostics ? L10n.text("Copied") : L10n.text("Copy diagnostics"))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
             }
             pill(.reveal) {
                 Text(L10n.text("Show in Finder"))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
             }
             pill(.clear) {
                 Text(L10n.text("Clear"))
@@ -304,7 +304,7 @@ struct ConsoleView: View {
         HStack(alignment: .firstTextBaseline, spacing: canvas.u(16)) {
             Text(entry.formattedTimestamp)
                 .seleneFont(12, .regular, design: .monospaced)
-                .foregroundColor(SeleneTheme.ink25)
+                .seleneInk(0.25)
                 .frame(width: canvas.u(64), alignment: .leading)
             Text(entry.message)
                 .seleneFont(13, entry.level == .step ? .medium : .regular, design: .monospaced)
@@ -322,15 +322,15 @@ struct ConsoleView: View {
     private var emptyState: some View {
         VStack(spacing: canvas.u(8)) {
             MaterialIconView(.terminal, size: 30)
-                .foregroundColor(SeleneTheme.ink25)
+                .seleneInk(0.25)
             Text(viewModel.logs.isEmpty ? L10n.text("Nothing yet") : L10n.text("No lines match"))
                 .seleneFont(19, .medium)
-                .foregroundColor(SeleneTheme.ink82)
+                .seleneInk(0.82)
             Text(viewModel.logs.isEmpty
                  ? L10n.text("Portings and launches write here.")
                  : L10n.text("Try another filter or search."))
                 .seleneFont(14)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
         }
         .frame(maxWidth: .infinity, minHeight: canvas.u(360))
     }

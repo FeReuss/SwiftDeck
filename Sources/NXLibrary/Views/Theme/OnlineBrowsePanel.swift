@@ -10,9 +10,12 @@ final class OnlineBrowser: ObservableObject {
     @Published private(set) var loading = false
     @Published private(set) var failed = false
     private var task: Task<Void, Never>?
+    /// The NSFW filter as it was when the source opened.
+    private var safe = true
 
-    func open(_ source: BackgroundSourceID) {
+    func open(_ source: BackgroundSourceID, safe: Bool) {
         reset()
+        self.safe = safe
         state = OnlineBrowseState(source: source)
         loadIfWanted()
     }
@@ -48,9 +51,11 @@ final class OnlineBrowser: ObservableObject {
     private func loadIfWanted() {
         guard let state, state.wantsMore, !loading, !failed else { return }
         let key = (state.source, state.category, state.query, state.nextPage)
+        let safe = safe
         loading = true
         task = Task { [weak self] in
-            let page = try? await OnlineBackgroundService.shared.page(key.0, category: key.1, query: key.2, page: key.3)
+            let page = try? await OnlineBackgroundService.shared.page(key.0, category: key.1, query: key.2, page: key.3,
+                                                                      safe: safe)
             guard let self, !Task.isCancelled, var current = self.state, current.source == key.0,
                   current.category == key.1, current.query == key.2, current.nextPage == key.3 else { return }
             self.loading = false
@@ -132,7 +137,7 @@ struct OnlineBrowsePanel: View {
             }
             Text(status)
                 .seleneFont(13, .semibold)
-                .foregroundColor(SeleneTheme.ink.opacity(0.55))
+                .seleneInk(0.55)
                 .padding(.leading, canvas.u(10))
                 .padding(.bottom, canvas.u(10))
             grid
@@ -180,11 +185,11 @@ struct OnlineBrowsePanel: View {
 
     private var searchField: some View {
         HStack(spacing: canvas.u(10)) {
-            MaterialIconView(.search, size: 22).foregroundColor(SeleneTheme.ink60)
+            MaterialIconView(.search, size: 22).seleneInk(0.6)
             TextField("", text: $searchText, prompt: Text(L10n.format("Search %@", [String(describing: state.source.title)])).foregroundColor(SeleneTheme.ink60))
                 .textFieldStyle(.plain)
                 .seleneFont(18)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .focused(searchFocused)
                 .onSubmit(onSubmit)
         }

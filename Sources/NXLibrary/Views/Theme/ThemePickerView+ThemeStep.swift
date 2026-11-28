@@ -25,7 +25,7 @@ extension ThemePickerView {
                         .padding(.leading, canvas.u(4))
                     Text(palette.name + (palette.mode == .light ? L10n.text("  ·  light") : ""))
                         .seleneFont(26)
-                        .foregroundColor(SeleneTheme.ink)
+                        .seleneInk()
                         .padding(.top, canvas.u(12))
                         .padding(.leading, canvas.u(4))
                 }
@@ -64,7 +64,7 @@ extension ThemePickerView {
             .modifier(TileFocus(focused: focused, radius: 14, scale: 1.08))
             Text(palette.name)
                 .seleneFont(14)
-                .foregroundColor(SeleneTheme.ink75)
+                .seleneInk(0.75)
                 .lineLimit(1)
                 .frame(maxWidth: canvas.u(140))
         }

@@ -71,12 +71,12 @@ struct DesktopStripView: View {
             Group {
                 switch slot.picture {
                 case .symbol(let name):
-                    Image(systemName: name).font(.system(size: 38, weight: .medium)).foregroundColor(SeleneTheme.ink)
+                    Image(systemName: name).font(.system(size: 38, weight: .medium)).seleneInk()
                 case .image(let image):
                     if let image {
                         Image(nsImage: image).resizable().interpolation(.high).frame(width: 68, height: 68)
                     } else {
-                        Image(systemName: "app").font(.system(size: 38)).foregroundColor(SeleneTheme.ink60)
+                        Image(systemName: "app").font(.system(size: 38)).seleneInk(0.6)
                     }
                 }
             }

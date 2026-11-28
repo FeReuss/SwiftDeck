@@ -4,11 +4,11 @@ Léelo antes de seguir. Los pedidos, la arquitectura y la filosofía de botones 
 
 ## Estado (28 nov 2026)
 
-**Nada está validado del todo.** Quinta ronda (28 nov, pedidos 39–43 de PLAN.md, release 0.3.2): apps cerradas que se ven cerradas al momento, batería del Mac y reloj configurable, división apilada sin barras de título cruzadas y Acerca de sin el botón de sostener; compila, pasa todas las pruebas automáticas, está publicada e instalada en `~/Applications/SwiftDeck Dev.app`, y **espera su prueba manual** (pasos 63–72). Cuarta ronda (pedidos 35–38, release 0.3.1): cursor nuevo y personalizable, teclado en las pantallas de SwiftDeck y cursor de SwiftDeck siempre encima del de macOS, **pendiente de prueba** (pasos 53–62). Primera ronda: el maintainer dijo "parece funcionar" y pidió la segunda ronda (pedidos 15–27 de PLAN.md); tras probarla pidió la tercera (pedidos 28–34: selector del split en la mitad libre, juego sin mando bajo el menú rápido, ubicaciones de juegos, botones de los diálogos, leyenda fija, Atrás 3 s, trackpad → modo cursor). La tercera compila, pasa todas las pruebas automáticas y está instalada, pero **espera su prueba manual** (pasos 44–50 y el 11 y el 12 revisados).
+**Nada está validado del todo.** Sexta ronda (28 nov, pedidos 44–48 de PLAN.md, release 0.3.3): contraste adaptativo del texto (opcional, activado), Finder en las apps, fuentes Konachan y Danbooru Live con filtro NSFW activado por defecto; compila, pasa todas las pruebas automáticas (incluida `run_adaptive_ink.py`, de principio a fin con el código real), y **espera su prueba manual** (pasos 73–80). Quinta ronda (28 nov, pedidos 39–43 de PLAN.md, release 0.3.2): apps cerradas que se ven cerradas al momento, batería del Mac y reloj configurable, división apilada sin barras de título cruzadas y Acerca de sin el botón de sostener; compila, pasa todas las pruebas automáticas, está publicada e instalada en `~/Applications/SwiftDeck Dev.app`, y **espera su prueba manual** (pasos 63–72). Cuarta ronda (pedidos 35–38, release 0.3.1): cursor nuevo y personalizable, teclado en las pantallas de SwiftDeck y cursor de SwiftDeck siempre encima del de macOS, **pendiente de prueba** (pasos 53–62). Primera ronda: el maintainer dijo "parece funcionar" y pidió la segunda ronda (pedidos 15–27 de PLAN.md); tras probarla pidió la tercera (pedidos 28–34: selector del split en la mitad libre, juego sin mando bajo el menú rápido, ubicaciones de juegos, botones de los diálogos, leyenda fija, Atrás 3 s, trackpad → modo cursor). La tercera compila, pasa todas las pruebas automáticas y está instalada, pero **espera su prueba manual** (pasos 44–50 y el 11 y el 12 revisados).
 
 | Pieza | Estado |
 |---|---|
-| Repositorio | Público en https://github.com/FeReuss/SwiftDeck (rama `main`, con la historia de upstream debajo). Releases 0.3.0, 0.3.1 y 0.3.2 con el `.app` firmado ad hoc, sin notarizar. |
+| Repositorio | Público en https://github.com/FeReuss/SwiftDeck (rama `main`, con la historia de upstream debajo). Releases 0.3.0 a 0.3.3 con el `.app` firmado ad hoc, sin notarizar. |
 | Marca | SwiftDeck Frontend / SwiftDeck. App de desarrollo: `~/Applications/SwiftDeck Dev.app` (bundle ID `local.nxlibrary.development`, el de siempre). |
 | Pruebas automáticas | `swift test` verde en Core y Porting; `Tests/CatalogAppChecks/run_*.py` verdes; controles de publicación y de traducciones verdes; build release sin avisos. Render a PNG de la tira, el desbordamiento de la tira y el cursor grande revisados a ojo. |
 | Traducciones | 104 textos nuevos de TV en 7 idiomas; 77 textos con la marca pasaron de "Arcane" a "SwiftDeck" en los 7 idiomas. |
@@ -98,6 +98,14 @@ Preparación:
 | 70 | Un Mac sin batería (Mac mini, iMac) | No aparece ninguna pila del Mac; el resto igual. |
 | 71 | Pantalla dividida → Menú → Girar división (apilado) con dos apps con barra de título simple (TextEdit, Notas) | La app de abajo conserva su barra de título dentro de su mitad y **no tapa** la parte baja de la de arriba; la de arriba la esconde bajo la barra de estado como antes. Lado a lado, igual que siempre. |
 | 72 | Ajustes → Acerca de | Ya no está el botón de la taza de café; los créditos empiezan por **NX Library** (bium), que abre su repositorio. |
+| 73 | Ajustes → Apariencia → Contraste adaptativo del texto (activado) con un fondo claro (un fondo blanco de Konachan o un tema claro) | Los textos que caen sobre zonas claras pasan a negro o gris oscuro, los que caen sobre zonas oscuras a blanco; cada etiqueta entera de un solo tono. Los secundarios quedan algo más suaves que los principales. El cambio llega un instante (~0,3 s) después de dejar de mover el mando. |
+| 74 | Moverse rápido por el inicio o Spotlight con el contraste activado | Sin tirones visibles mientras te mueves (solo se muestrea al parar); el texto no parpadea entre blanco y negro. Si notas un tirón al parar, es la captura (~40–80 ms): anotarlo. |
+| 75 | Apagarlo en Ajustes → Apariencia | Todo vuelve al color de texto del tema al momento. |
+| 76 | Sobre una app (barra de estado, pistas, menú rápido) | El texto sobre las placas oscuras de SwiftDeck queda blanco también con un tema claro. |
+| 77 | Inicio → Todas las apps | **Finder** aparece (y en la fila Apps, que lo trae fijado por defecto); A abre una ventana de Finder colocada. |
+| 78 | Tema → fondos → Konachan | Rejilla de fondos anime con insignias de 1080p a 8K; nada adulto con el filtro activado; buscar `rating:explicit` no cambia eso. Elegir uno lo descarga y lo aplica. |
+| 79 | Tema → Live → Danbooru Live | Vídeos anime cortos y horizontales; vista previa de los pequeños; elegir uno lo descarga como fondo animado. |
+| 80 | Ajustes → Apariencia → Filtro NSFW (desactivarlo) → Konachan / Danbooru Live / Danbooru / Wallhaven | Aparece también contenido adulto (Wallhaven solo añade "sketchy": su NSFW necesita la clave de una cuenta). La línea bajo el nombre de la fuente dice qué deja pasar. Volver a activarlo lo quita al reabrir la fuente. |
 
 Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
@@ -105,6 +113,8 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
 - **Cursor oculto en segundo plano**: usa la propiedad privada del window server `SetsCursorInBackground` (buscada en tiempo de ejecución). Si macOS la ignora, el cursor del sistema solo se oculta con SwiftDeck delante y se verán los dos cursores.
 - **Volver a ocultar el cursor de macOS** (`SystemCursor.reassert`: un mostrar + ocultar seguidos) se hace solo en momentos sueltos (tras un clic, al cambiar de app o de Space, al reaparecer el cursor grande). No se ha podido comprobar sin la pantalla del maintainer si macOS llega a mostrar su cursor en esos momentos, ni si el par produce un parpadeo de un fotograma; si se ve parpadear, es lo primero que mirar.
+- **Contraste adaptativo**: `ContrastSampler` dibuja la ventana con Core Animation a 1/8 (sin permiso de Grabación de pantalla, solo lo que dibuja SwiftDeck) cuando la pantalla se queda quieta 0,3 s tras una pulsación, una etiqueta que aparece o se mueve; nunca con un temporizador. Medido en un probe con 360 etiquetas: ~80 ms en el hilo principal por captura. Las capas Metal (la luz de luna) y de vídeo (fondos animados) no salen en la captura: cuenta la base del tema que hay debajo. Cada etiqueta resta sus propias letras (cobertura supuesta 18 %) y cambia de lado solo si el otro da 1,6× más contraste. Los textos de color de estado (rojo, verde), los del color de foco seleccionado y los marcadores de los campos de texto quedan como estaban.
+- **Fuentes con contenido adulto**: Konachan y Danbooru (también Live) se piden con `rating:safe` / `rating:g` y se comprueba cada elemento otra vez; la búsqueda pierde los dos puntos, así que no puede escribir una meta-etiqueta. Wallhaven sin clave no da NSFW.
 - **Apps abiertas por ventanas**: `OpenApps` cuenta una app como abierta si el window server lista una ventana suya normal (capa 0, visible, de al menos 50 pt). Una app que guarde una ventana invisible grande seguiría saliendo como abierta; una con todas las ventanas en otro escritorio cuenta (la lista incluye todas). La lectura no pide el permiso de Grabación de pantalla (solo dueño, capa, tamaño y opacidad).
 - **Divisón apilada con apps de altura mínima grande**: si una app no puede encogerse a media pantalla (unos 520 pt), su ventana se sale de su mitad; eso no lo corrige el cambio de las barras de título.
 - **Teclado de SwiftDeck**: escribe por `insertText` en el editor de campo de AppKit; los campos de SwiftUI lo reciben como escritura normal. Un campo seguro (contraseña) o un campo de un panel nativo (Abrir/Guardar) queda fuera: en los paneles el mando hace de ratón.
@@ -120,7 +130,7 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
 ## Siguientes pasos
 
-0. Validar la quinta ronda (pasos 63–72) y la cuarta (53–62).
+0. Validar la sexta ronda (pasos 73–80), la quinta (63–72) y la cuarta (53–62). Si la captura del contraste da tirones, bajar la resolución (`ContrastSampler.pointsPerPixel`) o ampliar `settle`.
 1. Confirmar con el maintainer la receta 11 de `docs/working-on-it/conventions.md` (reglas del área Desktop), escrita como propuesta.
 
 2. Validación manual del resto de la tabla; corregir lo que falle en su capa.
@@ -142,6 +152,8 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 | Ejecución de comandos | `Services/Desktop/DesktopSession+Commands.swift` |
 | Apps abiertas, división, app al frente, cursor del sistema | `Services/Desktop/DesktopSession.swift`, `SystemCursor.swift` |
 | Panel sobre las apps y cursor grande | `Services/Desktop/DesktopOverlayController.swift`, `Views/Desktop/DesktopOverlayView.swift`, `Views/Desktop/CursorArrowView.swift` |
+| Contraste adaptativo | Core `Selene/AdaptiveInk.swift` (`LuminanceMap`, `AdaptiveInk`), `Views/Theme/SeleneInk.swift` (`ContrastSampler`, `.seleneInk`, `.seleneContrastRoot`), `Tests/CatalogAppChecks/run_adaptive_ink.py` |
+| Fuentes de fondos y filtro NSFW | Core `Selene/OnlineBackgrounds.swift` (`KonachanAPI`, `DanbooruLiveAPI`, `safe:`), `Services/OnlineBackgroundService.swift`, `AppSettings.wallpaperSafeFilter` |
 | Baterías y reloj | Core `Selene/StatusItems.swift` (`ClockText`, `BatteryStatus`), `Services/BatteryMonitor.swift`, `Views/Components/StatusItemsView.swift` |
 | Apps abiertas para la home | Core `Desktop/OpenApps.swift`, `MacAppCatalogModel` (`running`, `open`, `noteClosing`), `DesktopSession.open/activate/quit` |
 | Aspecto del cursor (estilo, forma) y su paso en Tema | Core `CursorStyle.swift` (`CursorStyle`, `CursorArrowGeometry`), `Views/Theme/ThemePickerView+CursorStep.swift`, `AppRouter.openThemePicker(at:)` |

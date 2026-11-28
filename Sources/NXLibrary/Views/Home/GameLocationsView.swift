@@ -41,9 +41,9 @@ struct GameLocationsView: View {
         ZStack(alignment: .topLeading) {
             Color.clear.preference(key: SeleneBackdropRequestKey.self, value: SeleneBackdropRequest(style: backdropStyle))
             VStack(alignment: .leading, spacing: canvas.u(14)) {
-                Text(L10n.text("Game locations")).seleneFont(52, .bold).foregroundColor(SeleneTheme.ink)
+                Text(L10n.text("Game locations")).seleneFont(52, .bold).seleneInk()
                 Text(L10n.text("SwiftDeck looks for games in these folders and apps. nxnative builds join the library; any other app found here shows in Games."))
-                    .seleneFont(20).foregroundColor(SeleneTheme.ink75)
+                    .seleneFont(20).seleneInk(0.75)
                     .frame(width: canvas.u(1300), alignment: .leading)
                 if let message {
                     Text(message).seleneFont(18, .semibold).foregroundColor(SeleneTheme.focus)
@@ -82,14 +82,14 @@ struct GameLocationsView: View {
             picture(row)
                 .frame(width: canvas.u(64), height: canvas.u(64))
             VStack(alignment: .leading, spacing: canvas.u(4)) {
-                Text(title(row)).seleneFont(24, .semibold).foregroundColor(SeleneTheme.ink).lineLimit(1)
+                Text(title(row)).seleneFont(24, .semibold).seleneInk().lineLimit(1)
                 if let detail = detail(row) {
-                    Text(detail).seleneFont(16).foregroundColor(SeleneTheme.ink60).lineLimit(1).truncationMode(.middle)
+                    Text(detail).seleneFont(16).seleneInk(0.6).lineLimit(1).truncationMode(.middle)
                 }
             }
             Spacer(minLength: 0)
             if let count = gameCount(row) {
-                Text(L10n.format("Games: %lld", [Int64(count)])).seleneFont(18).foregroundColor(SeleneTheme.ink75)
+                Text(L10n.format("Games: %lld", [Int64(count)])).seleneFont(18).seleneInk(0.75)
             }
         }
         .padding(.horizontal, canvas.u(26))
@@ -106,12 +106,12 @@ struct GameLocationsView: View {
         case .add:
             Image(systemName: "plus.circle.fill").font(.system(size: canvas.u(40))).foregroundColor(SeleneTheme.focus)
         case .library:
-            Image(systemName: "books.vertical.fill").font(.system(size: canvas.u(36))).foregroundColor(SeleneTheme.ink)
+            Image(systemName: "books.vertical.fill").font(.system(size: canvas.u(36))).seleneInk()
         case .location(let path):
             if GameLocations.kind(of: path) == .app {
                 Image(nsImage: NSWorkspace.shared.icon(forFile: path)).resizable().interpolation(.high)
             } else {
-                Image(systemName: "folder.fill").font(.system(size: canvas.u(36))).foregroundColor(SeleneTheme.ink)
+                Image(systemName: "folder.fill").font(.system(size: canvas.u(36))).seleneInk()
             }
         }
     }

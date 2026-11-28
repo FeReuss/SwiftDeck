@@ -51,7 +51,7 @@ struct AddGameRowView: View {
             Text(row.title.uppercased())
                 .seleneFont(13, .semibold)
                 .tracking(1.2)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, canvas.u(10))
                 .padding(.top, canvas.u(18))
@@ -59,7 +59,7 @@ struct AddGameRowView: View {
         case .note:
             Text(row.title)
                 .seleneFont(14)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, canvas.u(10))
@@ -89,7 +89,7 @@ struct AddGameRowView: View {
                 if let about = row.about, !about.isEmpty {
                     Text(about)
                         .seleneFont(row.compact ? 13 : 14)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .lineLimit(2)
                         .truncationMode(.middle)
                         .fixedSize(horizontal: false, vertical: true)
@@ -125,13 +125,13 @@ struct AddGameRowView: View {
             TextField(placeholder, text: text)
                 .textFieldStyle(.plain)
                 .seleneFont(14, .regular, design: .monospaced)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .multilineTextAlignment(.trailing)
                 .focused(editing, equals: row.id)
                 .frame(width: canvas.u(320))
         case .action where row.checked:
             MaterialIconView(.check, size: 20)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
         default:
             EmptyView()
         }
@@ -145,11 +145,11 @@ struct AddGameRowView: View {
             VStack(alignment: .leading, spacing: canvas.u(2)) {
                 Text(row.title)
                     .seleneFont(15, .medium)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                 if let about = row.about {
                     Text(about)
                         .seleneFont(13)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }

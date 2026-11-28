@@ -59,10 +59,10 @@ struct ControlsView: View {
                     VStack(alignment: .leading, spacing: canvas.u(12)) {
                         Text(L10n.text("Controls"))
                             .seleneFont(40)
-                            .foregroundColor(SeleneTheme.ink)
+                            .seleneInk()
                         Text(inGame ? L10n.text("Default game inputs. Older builds may differ.") : L10n.text("Navigate Arcane."))
                             .seleneFont(19)
-                            .foregroundColor(SeleneTheme.ink60)
+                            .seleneInk(0.6)
                             .padding(.bottom, canvas.u(18))
                         SeleneSegmented(selection: $inGame, options: [(false, "Library"), (true, "In game")])
                             .padding(.bottom, canvas.u(18))

@@ -11,11 +11,11 @@ extension GameOptionsView {
         return VStack(alignment: .leading, spacing: 0) {
             Text(L10n.text("GAME OPTIONS"))
                 .seleneFont(15, .semibold)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .padding(.leading, canvas.u(8))
             Text(current.name)
                 .seleneFont(40)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(1)
                 .padding(.leading, canvas.u(6))
                 // With the list's 6 top inset this keeps Selene's 20 under the name.
@@ -72,10 +72,10 @@ extension GameOptionsView {
             VStack(alignment: .leading, spacing: canvas.u(3)) {
                 Text(title)
                     .seleneFont(21, .medium)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 Text(text)
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -164,11 +164,11 @@ extension GameOptionsView {
                     SeleneValueChip(text: row == .cheats ? presentation.cheatsValue : presentation.modsValue)
                 }
                 MaterialIconView(.chevron, size: 24)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
         } else if row.opensSubmenu {
             MaterialIconView(.chevron, size: 24)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
         } else {
             EmptyView()
         }

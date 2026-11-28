@@ -174,6 +174,8 @@ extension AppShellView {
         layers
         .allowsHitTesting(!nativeMenus.isTracking)
         .background(FullscreenCursorView())
+        // Adaptive text contrast: the labels of SwiftDeck's window sample what is behind them.
+        .seleneContrastRoot(ContrastSampler.shell, enabled: settings.settings.adaptiveTextContrast)
         .background(StartupWindowView(fullscreen: settings.settings.startInFullscreen && !settings.settings.tvMode) {
             viewModel.isWindowSettling = false
         })

@@ -92849,6 +92849,664 @@
           }
         }
       }
+    },
+    "Adaptive text contrast": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptiver Textkontrast"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptive text contrast"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste adaptativo del texto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste adaptatif du texte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contrasto adattivo del testo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contraste adaptativo do texto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自适应文字对比度"
+          }
+        }
+      }
+    },
+    "Each label turns white, black or a gray between, whichever reads best on what is behind it.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Beschriftung wird weiß, schwarz oder grau, je nachdem, was auf ihrem Hintergrund am besten lesbar ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each label turns white, black or a gray between, whichever reads best on what is behind it."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada etiqueta pasa a blanco, negro o un gris intermedio, el que mejor se lea sobre lo que tiene detrás."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque libellé devient blanc, noir ou d’un gris intermédiaire, celui qui se lit le mieux sur ce qu’il y a derrière."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni etichetta diventa bianca, nera o di un grigio intermedio, quello che si legge meglio su ciò che ha dietro."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada rótulo fica branco, preto ou um cinza intermediário, o que for mais legível sobre o que está atrás."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个标签变为白色、黑色或中间的灰色，取决于在其背后内容上哪种最易读。"
+          }
+        }
+      }
+    },
+    "White to black, by what is behind": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiß bis Schwarz, je nach Hintergrund"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "White to black, by what is behind"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De blanco a negro, según el fondo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du blanc au noir, selon le fond"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dal bianco al nero, secondo lo sfondo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do branco ao preto, conforme o fundo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按背景在白与黑之间"
+          }
+        }
+      }
+    },
+    "NSFW filter": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NSFW-Filter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NSFW filter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtro NSFW"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtre NSFW"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtro NSFW"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtro NSFW"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NSFW 过滤"
+          }
+        }
+      }
+    },
+    "Online wallpaper sources show safe pictures and videos only. Turn it off to include adult content.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online-Hintergrundquellen zeigen nur unbedenkliche Bilder und Videos. Schalte ihn aus, um Inhalte für Erwachsene einzuschließen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online wallpaper sources show safe pictures and videos only. Turn it off to include adult content."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las fuentes de fondos en línea muestran solo imágenes y vídeos aptos. Desactívalo para incluir contenido adulto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les sources de fonds d’écran en ligne n’affichent que des images et vidéos sûres. Désactivez-le pour inclure du contenu adulte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le fonti di sfondi online mostrano solo immagini e video sicuri. Disattivalo per includere contenuti per adulti."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As fontes de papéis de parede online mostram só imagens e vídeos seguros. Desative para incluir conteúdo adulto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在线壁纸来源仅显示安全的图片和视频。关闭后会包含成人内容。"
+          }
+        }
+      }
+    },
+    "Online wallpapers: safe only": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online-Hintergründe: nur unbedenkliche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Online wallpapers: safe only"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fondos en línea: solo aptos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonds en ligne : sûrs uniquement"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfondi online: solo sicuri"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papéis de parede online: só seguros"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在线壁纸：仅安全内容"
+          }
+        }
+      }
+    },
+    "Scenery": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Landschaften"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scenery"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paisajes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paysages"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paesaggi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paisagens"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "风景"
+          }
+        }
+      }
+    },
+    "4K and up": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K und mehr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K and up"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K o más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K et plus"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K e oltre"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K ou mais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4K 及以上"
+          }
+        }
+      }
+    },
+    "Safe for work and sketchy, 2K and up. Every picture belongs to its owner.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbedenklich und „sketchy“, ab 2K. Jedes Bild gehört seinem Urheber."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe for work and sketchy, 2K and up. Every picture belongs to its owner."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aptas y “sketchy”, 2K o más. Cada imagen pertenece a su autor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sûres et « sketchy », 2K et plus. Chaque image appartient à son auteur."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicure e “sketchy”, 2K e oltre. Ogni immagine appartiene al suo autore."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguras e “sketchy”, 2K ou mais. Cada imagem pertence ao seu dono."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全与“擦边”内容，2K 及以上。每张图片归其所有者所有。"
+          }
+        }
+      }
+    },
+    "Every rating, adult included, 2K and up. Every picture belongs to its artist.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Einstufungen, auch für Erwachsene, ab 2K. Jedes Bild gehört seinem Künstler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every rating, adult included, 2K and up. Every picture belongs to its artist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas las clasificaciones, adulto incluido, 2K o más. Cada imagen pertenece a su artista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les classifications, adulte compris, 2K et plus. Chaque image appartient à son artiste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni classificazione, adulti inclusi, 2K e oltre. Ogni immagine appartiene al suo artista."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todas as classificações, adulto incluído, 2K ou mais. Cada imagem pertence ao seu artista."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有分级（含成人），2K 及以上。每张图片归其作者所有。"
+          }
+        }
+      }
+    },
+    "Anime wallpapers from HD to 8K, safe rating only. Every picture belongs to its artist.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anime-Hintergründe von HD bis 8K, nur unbedenkliche Einstufung. Jedes Bild gehört seinem Künstler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anime wallpapers from HD to 8K, safe rating only. Every picture belongs to its artist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fondos anime de HD a 8K, solo clasificación apta. Cada imagen pertenece a su artista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonds anime de la HD à la 8K, classification sûre uniquement. Chaque image appartient à son artiste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfondi anime da HD a 8K, solo classificazione sicura. Ogni immagine appartiene al suo artista."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papéis de parede anime de HD a 8K, só classificação segura. Cada imagem pertence ao seu artista."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 HD 到 8K 的动漫壁纸，仅安全分级。每张图片归其作者所有。"
+          }
+        }
+      }
+    },
+    "Anime wallpapers from HD to 8K, every rating, adult included. Every picture belongs to its artist.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anime-Hintergründe von HD bis 8K, alle Einstufungen, auch für Erwachsene. Jedes Bild gehört seinem Künstler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anime wallpapers from HD to 8K, every rating, adult included. Every picture belongs to its artist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fondos anime de HD a 8K, todas las clasificaciones, adulto incluido. Cada imagen pertenece a su artista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonds anime de la HD à la 8K, toutes classifications, adulte compris. Chaque image appartient à son artiste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfondi anime da HD a 8K, ogni classificazione, adulti inclusi. Ogni immagine appartiene al suo artista."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papéis de parede anime de HD a 8K, todas as classificações, adulto incluído. Cada imagem pertence ao seu artista."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从 HD 到 8K 的动漫壁纸，所有分级（含成人）。每张图片归其作者所有。"
+          }
+        }
+      }
+    },
+    "Short anime videos, landscape, general rating only. Every video belongs to its artist.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Anime-Videos im Querformat, nur allgemeine Einstufung. Jedes Video gehört seinem Künstler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short anime videos, landscape, general rating only. Every video belongs to its artist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos anime cortos, horizontales, solo clasificación general. Cada vídeo pertenece a su artista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courtes vidéos anime, à l’horizontale, classification générale uniquement. Chaque vidéo appartient à son artiste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brevi video anime, orizzontali, solo classificazione generale. Ogni video appartiene al suo artista."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos anime curtos, na horizontal, só classificação geral. Cada vídeo pertence ao seu artista."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横向的动漫短视频，仅一般分级。每个视频归其作者所有。"
+          }
+        }
+      }
+    },
+    "Short anime videos, landscape, every rating, adult included. Every video belongs to its artist.": {
+      "comment": "Settings → Look / Theme screen online sources",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Anime-Videos im Querformat, alle Einstufungen, auch für Erwachsene. Jedes Video gehört seinem Künstler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short anime videos, landscape, every rating, adult included. Every video belongs to its artist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos anime cortos, horizontales, todas las clasificaciones, adulto incluido. Cada vídeo pertenece a su artista."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courtes vidéos anime, à l’horizontale, toutes classifications, adulte compris. Chaque vidéo appartient à son artiste."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brevi video anime, orizzontali, ogni classificazione, adulti inclusi. Ogni video appartiene al suo artista."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vídeos anime curtos, na horizontal, todas as classificações, adulto incluído. Cada vídeo pertence ao seu artista."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横向的动漫短视频，所有分级（含成人）。每个视频归其作者所有。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

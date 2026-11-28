@@ -157,8 +157,8 @@ struct ThemePickerView: View {
 
     func header(_ title: String, _ sub: String) -> some View {
         VStack(spacing: canvas.u(10)) {
-            Text(title).seleneFont(44).foregroundColor(SeleneTheme.ink)
-            Text(sub).seleneFont(21).foregroundColor(SeleneTheme.ink.opacity(0.7))
+            Text(title).seleneFont(44).seleneInk()
+            Text(sub).seleneFont(21).seleneInk(0.7)
         }
         .multilineTextAlignment(.center)
         .padding(.top, canvas.u(110))

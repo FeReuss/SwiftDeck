@@ -44,7 +44,7 @@ struct DetailsTopBlock: View {
             if let developer = presentation.developerLine {
                 Text(developer)
                     .seleneFont(17)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .padding(.leading, canvas.u(2))
                     .padding(.top, canvas.u(16))
             }
@@ -58,7 +58,7 @@ struct DetailsTopBlock: View {
             if let reason = pillSet.unavailableReason {
                 Text(reason.title)
                     .seleneFont(19, .semibold)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .padding(.leading, canvas.u(4))
                     .padding(.top, canvas.u(22))
             }
@@ -94,7 +94,7 @@ struct DetailsTopBlock: View {
             } else {
                 Text(game.name)
                     .seleneFont(62)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                     .frame(maxWidth: canvas.u(1060), alignment: .leading)
@@ -112,25 +112,25 @@ struct DetailsTopBlock: View {
         switch pillSet {
         case .porting:
             if let etaText {
-                Text(etaText).seleneFont(16).foregroundColor(SeleneTheme.ink75)
+                Text(etaText).seleneFont(16).seleneInk(0.75)
             }
         case .normalAfterFailure(let failure):
             Button(action: onOpenLog) {
                 Text(PortingPillCopy.lastFailure(failure, reason: game.portingFailureReason))
-                    .seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                    .seleneFont(15).seleneInk(0.6)
             }
             .buttonStyle(.plain)
         case .failed(let failure):
             if failure == .failed, let reason = game.portingFailureReason {
-                Text(reason.title).seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                Text(reason.title).seleneFont(15).seleneInk(0.6)
             }
         case .unavailable(let reason):
-            Text(reason.detail).seleneFont(15).foregroundColor(SeleneTheme.ink60)
+            Text(reason.detail).seleneFont(15).seleneInk(0.6)
         case .normal:
             if !game.sources.isEmpty, !GameResourceState.sourcesAvailable(for: game) {
-                Text(L10n.text("Game files not found · Rebuild unavailable")).seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                Text(L10n.text("Game files not found · Rebuild unavailable")).seleneFont(15).seleneInk(0.6)
             } else if !game.isPlayableLocally {
-                Text(L10n.text("Not built yet")).seleneFont(15).foregroundColor(SeleneTheme.ink60)
+                Text(L10n.text("Not built yet")).seleneFont(15).seleneInk(0.6)
             }
         }
     }
@@ -205,7 +205,7 @@ struct DetailsTopBlock: View {
             ForEach(Array(presentation.genres.prefix(6)), id: \.self) { genre in
                 Text(genre)
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink90)
+                    .seleneInk(0.9)
                     .padding(.horizontal, canvas.u(12))
                     .padding(.vertical, canvas.u(4))
                     .background(RoundedRectangle(cornerRadius: canvas.u(14), style: .continuous)
@@ -226,12 +226,12 @@ struct DetailsTopBlock: View {
             if text.isEmpty {
                 Text(L10n.text("No description for this game yet."))
                     .seleneFont(17)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             } else {
                 if let wikipedia {
                     WikipediaCredit(pageURL: wikipedia.pageURL)
                 } else if let note = presentation.descriptionLanguageNote {
-                    Text(note).seleneFont(14).foregroundColor(SeleneTheme.ink60)
+                    Text(note).seleneFont(14).seleneInk(0.6)
                 }
                 if expanded {
                     ScrollView(.vertical, showsIndicators: false) {
@@ -261,7 +261,7 @@ struct DetailsTopBlock: View {
         Text(text)
             .seleneFont(17)
             .lineSpacing(canvas.u(3))
-            .foregroundColor(SeleneTheme.ink90)
+            .seleneInk(0.9)
             .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
     }

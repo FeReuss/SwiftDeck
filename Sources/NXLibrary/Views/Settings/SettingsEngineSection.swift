@@ -20,7 +20,7 @@ struct SettingsEngineSection: View {
                 HStack(spacing: 10) {
                     Text(setup.nxnativePath.isEmpty ? L10n.text("Not selected") : setup.nxnativePath)
                         .seleneFont(15, .medium)
-                        .foregroundColor(SeleneTheme.ink.opacity(0.62))
+                        .seleneInk(0.62)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .frame(maxWidth: 300, alignment: .trailing)
@@ -34,7 +34,7 @@ struct SettingsEngineSection: View {
                     }
                     .buttonStyle(.plain)
                     .seleneFont(14, .semibold)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .disabled(!setup.isNxnativeValid)
                 }
             }
@@ -76,7 +76,7 @@ struct SettingsEngineSection: View {
                         ProgressView().controlSize(.small)
                         Text(L10n.text("Running the compatibility check..."))
                             .seleneFont(15)
-                            .foregroundColor(SeleneTheme.ink60)
+                            .seleneInk(0.6)
                     }
                 }
 
@@ -248,7 +248,7 @@ struct SettingsEngineSection: View {
                 if setup.isSwitchingEngine {
                     Text(L10n.text("Switching…"))
                         .seleneFont(15, .semibold)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                 } else {
                     let actions = setup.newestEngineActions
                     ForEach(Array(actions.enumerated()), id: \.element) { index, action in
@@ -361,21 +361,21 @@ struct SettingsEngineSection: View {
                                 }
                                 Text(commit.subject)
                                     .seleneFont(15, .medium)
-                                    .foregroundColor(SeleneTheme.ink)
+                                    .seleneInk()
                                     .lineLimit(2)
                                     .fixedSize(horizontal: false, vertical: true)
 
                                 HStack(spacing: 6) {
                                     Text(commit.author)
                                         .seleneFont(13)
-                                        .foregroundColor(SeleneTheme.ink60)
+                                        .seleneInk(0.6)
                                     if !commit.date.isEmpty {
                                         Text("·")
                                             .seleneFont(13)
                                             .foregroundColor(SeleneTheme.ink60.opacity(0.5))
                                         Text(formattedCommitDate(commit.date))
                                             .seleneFont(13)
-                                            .foregroundColor(SeleneTheme.ink60)
+                                            .seleneInk(0.6)
                                     }
                                 }
                             }
@@ -391,7 +391,7 @@ struct SettingsEngineSection: View {
                         HStack {
                             Text(L10n.format("+ %@ more commits upstream", [String(describing: status.commits.count - shown)]))
                                 .seleneFont(14, .medium)
-                                .foregroundColor(SeleneTheme.ink60)
+                                .seleneInk(0.6)
                             Spacer()
                             Button(L10n.text("View all on GitHub")) {
                                 setup.openUpstreamCompare()
@@ -435,11 +435,11 @@ struct SettingsEngineSection: View {
                 .frame(width: 14)
             Text(title)
                 .seleneFont(15, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .frame(width: 96, alignment: .leading)
             Text(detail)
                 .seleneFont(13, .regular, design: .monospaced)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .lineLimit(2)
                 .textSelection(.enabled)
             Spacer(minLength: 0)
@@ -473,11 +473,11 @@ struct SettingsEngineSection: View {
                 .frame(width: 13)
             Text(title)
                 .seleneFont(14, .semibold)
-                .foregroundColor(SeleneTheme.ink.opacity(0.9))
+                .seleneInk(0.9)
                 .frame(width: 116, alignment: .leading)
             Text(detail)
                 .seleneFont(13, .regular, design: .monospaced)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .lineLimit(1)
                 .truncationMode(.middle)
             Spacer(minLength: 0)

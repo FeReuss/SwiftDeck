@@ -51,7 +51,7 @@ struct SpotlightScreenshotStrip: View {
             if known {
                 Text(L10n.text("No screenshots for this game"))
                     .seleneFont(18)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .shadow(color: .black.opacity(0.45), radius: canvas.u(4))
             }
         } else {

@@ -116,25 +116,25 @@ struct ModDetailPanel: View {
             Group {
                 Text(L10n.text("GAMEBANANA MOD"))
                     .seleneFont(15, .semibold)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 Text(mod.name)
                     .seleneFont(36)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                     .lineLimit(2)
                 authorLine
                 Text(versionLine)
                     .seleneFont(16)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                 if let requirementsLine {
                     Text(requirementsLine)
                         .seleneFont(16)
-                        .foregroundColor(SeleneTheme.ink75)
+                        .seleneInk(0.75)
                         .lineLimit(3)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Text(L10n.format("%@ likes · %@ downloads", [String(describing: mod.likes), String(describing: mod.downloads)]))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
             .allowsHitTesting(false)
             if !mod.description.isEmpty {
@@ -148,7 +148,7 @@ struct ModDetailPanel: View {
             VStack(alignment: .leading, spacing: canvas.u(8)) {
                 Text(mod.files.count == 1 ? L10n.text("FILE") : L10n.text("FILES"))
                     .seleneFont(15, .semibold)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .padding(.leading, canvas.u(14))
                     .allowsHitTesting(false)
                 ForEach(Array(rows.enumerated()).filter { $0.element != .readMore }, id: \.offset) { index, row in
@@ -158,7 +158,7 @@ struct ModDetailPanel: View {
             .padding(.top, canvas.u(22))
             Text(L10n.text("Mod data provided by GameBanana"))
                 .seleneFont(14)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .padding(.top, canvas.u(6))
                 .allowsHitTesting(false)
         }
@@ -200,7 +200,7 @@ struct ModDetailPanel: View {
             .overlay(alignment: .topLeading) {
                 Text(mod.description)
                     .seleneFont(16)
-                    .foregroundColor(SeleneTheme.ink82)
+                    .seleneInk(0.82)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(width: canvas.u(Self.columnWidth), alignment: .leading)
                     .background(GeometryReader { proxy in
@@ -282,7 +282,7 @@ struct ModDetailPanel: View {
             }
             Text(L10n.format("by %@", [String(describing: mod.author)]))
                 .seleneFont(18, .medium)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
         }
     }
 
@@ -363,7 +363,7 @@ struct ModDetailPanel: View {
         return VStack(alignment: .leading, spacing: canvas.u(6)) {
             HStack(spacing: canvas.u(14)) {
                 MaterialIconView(text.icon, size: 22)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .rotationEffect(.degrees(text.iconTurn))
                 VStack(alignment: .leading, spacing: canvas.u(2)) {
                     Text(text.title)
@@ -371,7 +371,7 @@ struct ModDetailPanel: View {
                         .foregroundColor(text.compact ? SeleneTheme.ink82 : SeleneTheme.ink)
                         .lineLimit(1)
                     if let detail = text.detail {
-                        Text(detail).seleneFont(14).foregroundColor(SeleneTheme.ink60).lineLimit(1)
+                        Text(detail).seleneFont(14).seleneInk(0.6).lineLimit(1)
                     }
                 }
                 Spacer(minLength: 0)

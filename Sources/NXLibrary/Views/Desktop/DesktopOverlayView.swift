@@ -44,6 +44,7 @@ struct DesktopOverlayView: View {
             }
         }
         .environment(\.seleneButtonNames, buttonNames)
+        .seleneContrastRoot(ContrastSampler.overlay, enabled: settings.settings.adaptiveTextContrast)
         .seleneCanvasRoot()
         .animation(SeleneTheme.quick, value: session.layer)
         .animation(SeleneTheme.quick, value: session.focusRing)
@@ -98,15 +99,15 @@ struct DesktopOverlayView: View {
             if let icon = session.frontIcon {
                 Image(nsImage: icon).resizable().frame(width: 18, height: 18)
             }
-            Text(session.frontName).font(.system(size: 13, weight: .semibold)).foregroundColor(SeleneTheme.ink)
+            Text(session.frontName).font(.system(size: 13, weight: .semibold)).seleneInk()
             if session.panes.count == 2 {
-                Text(L10n.text("Split screen")).font(.system(size: 12)).foregroundColor(SeleneTheme.ink60)
+                Text(L10n.text("Split screen")).font(.system(size: 12)).seleneInk(0.6)
             }
             if session.shiftHeld {
                 Text(L10n.text("Selecting")).font(.system(size: 12, weight: .semibold)).foregroundColor(SeleneTheme.focus)
             }
             Spacer()
-            Text(session.pointerMode.title).font(.system(size: 12)).foregroundColor(SeleneTheme.ink60)
+            Text(session.pointerMode.title).font(.system(size: 12)).seleneInk(0.6)
             StatusItemsView(settings: settings, battery: 11, spacing: 10)
                 .font(.system(size: 13, weight: .semibold))
         }
@@ -215,7 +216,7 @@ struct DesktopOverlayView: View {
             }
             .frame(width: 28, height: 28)
             Text(L10n.format("Hold to close %@", [session.frontName])).font(.system(size: 17, weight: .semibold))
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
         }
         .padding(.horizontal, 18).padding(.vertical, 10)
         .background(Capsule().fill(Color.black.opacity(0.75)))
@@ -223,7 +224,7 @@ struct DesktopOverlayView: View {
     }
 
     private func toastView(_ text: String, area: CGRect) -> some View {
-        Text(text).font(.system(size: 17, weight: .semibold)).foregroundColor(SeleneTheme.ink)
+        Text(text).font(.system(size: 17, weight: .semibold)).seleneInk()
             .padding(.horizontal, 18).padding(.vertical, 10)
             .background(Capsule().fill(Color.black.opacity(0.75)))
             // Above the hints, clear of the Back hold's ring at the top.
@@ -321,9 +322,9 @@ private struct VolumeBar: View {
             }
             .frame(width: 220, height: 6)
             Image(systemName: "arrow.up.arrow.down").font(.system(size: 13, weight: .semibold))
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
         }
-        .foregroundColor(SeleneTheme.ink)
+        .seleneInk()
         .padding(.horizontal, 18).padding(.vertical, 10)
         .background(Capsule().fill(Color.black.opacity(0.6)))
         .animation(SeleneTheme.quick, value: level)

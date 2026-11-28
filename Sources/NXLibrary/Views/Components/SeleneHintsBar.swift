@@ -104,10 +104,10 @@ struct SeleneHintsBar: View {
                     ForEach(reserve, id: \.self) { Text(L10n.text($0, context: localization)).seleneFont(19).hidden() }
                     Text(L10n.text(item.label, context: localization))
                         .seleneFont(19)
-                        .foregroundColor(SeleneTheme.ink)
+                        .seleneInk()
                 }
                 if let hold = item.hold {
-                    Text(hold).seleneFont(13).foregroundColor(SeleneTheme.ink75)
+                    Text(hold).seleneFont(13).seleneInk(0.75)
                 }
             }
         }

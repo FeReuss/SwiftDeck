@@ -40,6 +40,10 @@ extension View {
     func seleneFont(_ size: CGFloat) -> some View { font(.system(size: size)) }
 }
 enum SeleneTheme { static let ink60 = Color.gray }
+/// `SeleneInk.swift`'s modifier as it draws with adaptive contrast off: the theme's ink.
+extension View {
+    func seleneInk(_ emphasis: Double = 1) -> some View { foregroundColor(Color.white.opacity(emphasis)) }
+}
 enum DetailScroll { static let glide = Animation.spring(response: 0.3, dampingFraction: 1) }
 enum AchievementsScreen {
     static let rowHeight: CGFloat = 96, rowSpacing: CGFloat = 16, ring: CGFloat = 6

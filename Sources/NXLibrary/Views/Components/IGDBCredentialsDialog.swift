@@ -26,13 +26,13 @@ struct IGDBCredentialsDialog: View {
                 VStack(alignment: .leading, spacing: canvas.u(14)) {
                     setupSteps
                     VStack(alignment: .leading, spacing: canvas.u(6)) {
-                        Text(L10n.text("Client ID")).seleneFont(14).foregroundColor(SeleneTheme.ink60)
+                        Text(L10n.text("Client ID")).seleneFont(14).seleneInk(0.6)
                         TextField(L10n.text("Client ID"), text: $clientID)
                             .focused($field, equals: .client).onSubmit { field = .secret }
                     }
                     .disabled(checking)
                     VStack(alignment: .leading, spacing: canvas.u(6)) {
-                        Text(L10n.text("Client Secret")).seleneFont(14).foregroundColor(SeleneTheme.ink60)
+                        Text(L10n.text("Client Secret")).seleneFont(14).seleneInk(0.6)
                         SecureField(L10n.text("Client Secret"), text: $secret)
                             .focused($field, equals: .secret).onSubmit(save)
                     }
@@ -54,7 +54,7 @@ struct IGDBCredentialsDialog: View {
                 }
                 .textFieldStyle(.plain)
                 .font(.system(size: max(13, canvas.u(17)), design: .monospaced))
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .padding(canvas.u(16))
                 .background(RoundedRectangle(cornerRadius: canvas.u(12)).fill(SeleneTheme.glassLight))
                 .padding(.top, canvas.u(24))
@@ -91,13 +91,13 @@ struct IGDBCredentialsDialog: View {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, text in
                 HStack(alignment: .top, spacing: canvas.u(9)) {
                     Text("\(index + 1).")
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .frame(width: canvas.u(18), alignment: .leading)
-                    Text(text).foregroundColor(SeleneTheme.ink90)
+                    Text(text).seleneInk(0.9)
                 }
             }
             Text(L10n.text("Twitch requires a verified email and two-factor authentication."))
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .padding(.top, canvas.u(3))
         }
         .seleneFont(14)

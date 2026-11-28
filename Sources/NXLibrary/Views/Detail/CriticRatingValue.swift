@@ -14,10 +14,10 @@ struct CriticRatingValue: View {
                     HStack(spacing: canvas.u(2)) {
                         ForEach(Array(rating.starFills.enumerated()), id: \.offset) { _, fill in
                             Image(systemName: "star.fill")
-                                .foregroundColor(SeleneTheme.ink.opacity(0.18))
+                                .seleneInk(0.18)
                                 .overlay(alignment: .leading) {
                                     Image(systemName: "star.fill")
-                                        .foregroundColor(SeleneTheme.ink90)
+                                        .seleneInk(0.9)
                                         .mask(alignment: .leading) {
                                             GeometryReader { geometry in
                                                 Rectangle().frame(width: geometry.size.width * fill)
@@ -31,12 +31,12 @@ struct CriticRatingValue: View {
                     .accessibilityHidden(true)
                     Text(rating.number(locale: localization.formatLocale))
                         .seleneFont(15, .semibold)
-                        .foregroundColor(SeleneTheme.ink90)
+                        .seleneInk(0.9)
                         .monospacedDigit()
                         .fixedSize()
                     Text(rating.attribution(context: localization))
                         .seleneFont(11)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .lineLimit(1)
                         .truncationMode(.tail)
                 }
@@ -46,7 +46,7 @@ struct CriticRatingValue: View {
             } else {
                 Text(result == nil ? L10n.text("Loading…") : L10n.text("Rating unavailable"))
                     .seleneFont(15)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
             }
         }
     }

@@ -133,7 +133,7 @@ struct AchievementsScreen: View {
                 } else {
                     Text(game.name)
                         .seleneFont(40, .semibold)
-                        .foregroundColor(SeleneTheme.ink)
+                        .seleneInk()
                         .lineLimit(1)
                 }
             }
@@ -144,7 +144,7 @@ struct AchievementsScreen: View {
                 VStack(alignment: .leading, spacing: canvas.u(12)) {
                     Text(L10n.text("Recently unlocked"))
                         .seleneFont(19, .semibold)
-                        .foregroundColor(SeleneTheme.ink90)
+                        .seleneInk(0.9)
                         .accessibilityAddTraits(.isHeader)
                     HStack(spacing: canvas.u(14)) {
                         ForEach(Array(recent.enumerated()), id: \.offset) { _, icon in
@@ -178,7 +178,7 @@ struct AchievementsScreen: View {
             Text(Self.wholePercent(summary.percentComplete))
                 .seleneFont(44, .semibold)
                 .monospacedDigit()
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(1)
             // As wide as the trophies above, the width `TrophyColumn` gives the gauge.
             AchievementProgressBar(fraction: fraction, height: 4, track: SeleneTheme.ink25)
@@ -224,7 +224,7 @@ struct AchievementsScreen: View {
             arcaneOrb
             Text(AchievementTier.arcane.displayName())
                 .seleneFont(40, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(1)
                 .padding(.top, canvas.u(10))
             countLineText(lines: 1)
@@ -270,8 +270,8 @@ struct AchievementsScreen: View {
 
     /// "36 / 36": the unlocked count bright, the total dimmer.
     private func countText(_ count: TierCount, size: CGFloat) -> some View {
-        let unlocked = Text("\(count.unlocked)").foregroundColor(SeleneTheme.ink)
-        let total = Text(" / \(count.total)").foregroundColor(SeleneTheme.ink75)
+        let unlocked = Text("\(count.unlocked)").seleneInk()
+        let total = Text(" / \(count.total)").seleneInk(0.75)
         return Text("\(unlocked)\(total)")
             .seleneFont(size, .semibold)
             .monospacedDigit()
@@ -283,7 +283,7 @@ struct AchievementsScreen: View {
     private func countLineText(lines: Int) -> some View {
         Text(countLine)
             .seleneFont(16)
-            .foregroundColor(SeleneTheme.ink75)
+            .seleneInk(0.75)
             .monospacedDigit()
             .lineLimit(lines)
             .fixedSize(horizontal: false, vertical: true)
@@ -401,7 +401,7 @@ private struct AchievementsScreenRow: View {
                     .lineLimit(1)
                 Text(row.description)
                     .seleneFont(14)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                     .lineLimit(2)
                     .truncationMode(.tail)
                     .fixedSize(horizontal: false, vertical: true)
@@ -415,7 +415,7 @@ private struct AchievementsScreenRow: View {
                         Text(tier.displayName())
                             .foregroundColor(unlocked ? SeleneTheme.ink : SeleneTheme.ink75)
                         Text("· \(AchievementsScreen.percent(percent))")
-                            .foregroundColor(SeleneTheme.ink60)
+                            .seleneInk(0.6)
                             .monospacedDigit()
                     }
                 }
@@ -426,10 +426,10 @@ private struct AchievementsScreenRow: View {
                         Image(systemName: "checkmark.circle.fill")
                     }
                     .labelStyle(.titleAndIcon)
-                    .foregroundColor(SeleneTheme.ink82)
+                    .seleneInk(0.82)
                 } else {
                     Text(L10n.text("Not unlocked"))
-                        .foregroundColor(SeleneTheme.ink.opacity(0.45))
+                        .seleneInk(0.45)
                 }
             }
             .seleneFont(13, .semibold)
@@ -484,7 +484,7 @@ private struct AchievementsList: View {
                 if rows.isEmpty {
                     Text(L10n.text("No achievements here yet."))
                         .seleneFont(17)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                         .padding(.top, canvas.u(20))
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 } else {

@@ -93,11 +93,11 @@ public enum ThemeBackgroundChoice: Equatable, Hashable {
 }
 
 public enum ThemeBackgrounds {
-    /// Both tabs open on a row of the online sources and + Add. Wallpapers: then the
+    /// Both tabs open on a row of the online sources (three each), then + Add. Wallpapers: then the
     /// downloads, your own, the theme's own (only when it has one: otherwise it would be
     /// the moonlight twice) and none, the theme's other wallpapers, every other one.
     /// Live: then the moonlight, the downloads, your videos, every other video.
-    /// The background in use (`current`, the setting) leads the second row.
+    /// The background in use (`current`, the setting) comes right after + Add.
     public static func list(_ tab: BackgroundTab = .wallpapers, themeID: String, wallpapers: [Wallpaper],
                             current: String? = nil) -> [ThemeBackgroundChoice] {
         let ordered = baseList(tab, themeID: themeID, wallpapers: wallpapers)

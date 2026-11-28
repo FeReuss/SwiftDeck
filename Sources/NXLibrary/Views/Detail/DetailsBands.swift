@@ -14,7 +14,7 @@ struct DetailsBandTitle: View {
     var body: some View {
         Text(L10n.text(text))
             .seleneFont(size, .semibold)
-            .foregroundColor(SeleneTheme.ink)
+            .seleneInk()
             .padding(.top, canvas.u(2))
             .padding(.bottom, canvas.u(14))
     }
@@ -165,13 +165,13 @@ struct DetailsModsBand: View {
                 if let line = gameBanana.statusLine {
                     Text(line)
                         .seleneFont(16, .medium)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                 }
                 Spacer(minLength: 0)
                 if gameBanana.phase != .idle {
                     Text(L10n.text("Mod data provided by GameBanana"))
                         .seleneFont(14)
-                        .foregroundColor(SeleneTheme.ink60)
+                        .seleneInk(0.6)
                 }
             }
             .frame(width: canvas.u(1700), alignment: .leading)
@@ -232,7 +232,7 @@ struct DetailsModsBand: View {
             Spacer(minLength: 0)
             Text(mod.folderName)
                 .seleneFont(19, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(2)
             Text(Self.state(mod))
                 .seleneFont(15, .medium)
@@ -243,14 +243,14 @@ struct DetailsModsBand: View {
     private var manageFace: some View {
         VStack(alignment: .leading, spacing: canvas.u(8)) {
             MaterialIconView(mods.isEmpty ? .add : .settings, size: 26)
-                .foregroundColor(SeleneTheme.ink75)
+                .seleneInk(0.75)
             Spacer(minLength: 0)
             Text(mods.isEmpty ? L10n.text("Add mods") : L10n.text("Manage mods"))
                 .seleneFont(19, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
             Text(mods.isEmpty ? L10n.text("File mods, no rebuild") : mods.count > ModsBandLayout.maxInstalled ? L10n.format("All %@ mods", [String(describing: mods.count)]) : L10n.text("Order, folder, Remove"))
                 .seleneFont(15, .medium)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
         }
     }
 
@@ -274,7 +274,7 @@ struct DetailsModsBand: View {
                 if let chip = chip(for: mod) {
                     Text(chip)
                         .seleneFont(13, .semibold)
-                        .foregroundColor(SeleneTheme.ink)
+                        .seleneInk()
                         .padding(.horizontal, canvas.u(10))
                         .padding(.vertical, canvas.u(4))
                         .background(Capsule().fill(SeleneTheme.glassSolid))
@@ -282,11 +282,11 @@ struct DetailsModsBand: View {
                 }
                 Text(mod.name)
                     .seleneFont(18, .semibold)
-                    .foregroundColor(SeleneTheme.ink)
+                    .seleneInk()
                     .lineLimit(1)
                 Text(L10n.format("by %@", [String(describing: mod.author)]))
                     .seleneFont(14, .medium)
-                    .foregroundColor(SeleneTheme.ink75)
+                    .seleneInk(0.75)
                     .lineLimit(1)
             }
             .padding(canvas.u(16))
@@ -309,15 +309,15 @@ struct DetailsModsBand: View {
         let text = statusText(action)
         return VStack(alignment: .leading, spacing: canvas.u(8)) {
             MaterialIconView(text.icon, size: 26)
-                .foregroundColor(SeleneTheme.ink75)
+                .seleneInk(0.75)
             Spacer(minLength: 0)
             Text(text.title)
                 .seleneFont(19, .semibold)
-                .foregroundColor(SeleneTheme.ink)
+                .seleneInk()
                 .lineLimit(2)
             Text(text.about)
                 .seleneFont(15, .medium)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .lineLimit(1)
         }
     }

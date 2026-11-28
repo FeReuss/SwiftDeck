@@ -18,7 +18,7 @@ struct SettingsLibrarySection: View {
                 HStack(spacing: 10) {
                     Text(viewModel.libraryFolder?.path ?? L10n.text("Not selected"))
                         .seleneFont(15, .medium)
-                        .foregroundColor(SeleneTheme.ink.opacity(0.62))
+                        .seleneInk(0.62)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .frame(maxWidth: 320, alignment: .trailing)
@@ -33,7 +33,7 @@ struct SettingsLibrarySection: View {
                     }
                     .buttonStyle(.plain)
                     .seleneFont(14, .semibold)
-                    .foregroundColor(SeleneTheme.ink60)
+                    .seleneInk(0.6)
                 }
             }
 
@@ -43,7 +43,7 @@ struct SettingsLibrarySection: View {
                 HStack(spacing: 10) {
                     Text(porting.gameFilesFolder?.path ?? L10n.text("Not selected · Optional"))
                         .seleneFont(15, .medium)
-                        .foregroundColor(SeleneTheme.ink.opacity(0.62))
+                        .seleneInk(0.62)
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .frame(maxWidth: 320, alignment: .trailing)
@@ -77,7 +77,7 @@ struct SettingsLibrarySection: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 24)
                 .padding(.vertical, 8)

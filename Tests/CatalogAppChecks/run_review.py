@@ -207,6 +207,11 @@ final class NativeMenus { var isTracking = false }
     var tvMode = false
 }
 @MainActor final class InputRecorder { var actions: [GamepadAction] = [] }
+/// Adaptive text contrast's sampler: a press asks it to look again.
+@MainActor final class ContrastSampler {
+    static let shell = ContrastSampler()
+    func request() {}
+}
 /// The shell's keyboard over SwiftDeck's own text fields: open, it takes the controller; Home and Menu go on.
 @MainActor final class ShellKeyboardModel {
     var isOpen = false

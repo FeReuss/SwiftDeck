@@ -118,6 +118,14 @@ struct SettingsLookSection: View {
                 settings.settings.clockContent = settings.settings.clockContent.stepped(step)
             }
 
+            SeleneToggleRow("Adaptive text contrast",
+                            subtitle: "White to black, by what is behind",
+                            isOn: $settings.settings.adaptiveTextContrast)
+
+            SeleneToggleRow("NSFW filter",
+                            subtitle: "Online wallpapers: safe only",
+                            isOn: $settings.settings.wallpaperSafeFilter)
+
             SeleneToggleRow("Reduce motion",
                             subtitle: "Reduced transitions",
                             isOn: $settings.settings.reduceMotion)
@@ -155,6 +163,12 @@ struct SettingsLookSection: View {
             },
             .value("clockContent", "Clock shows") { step in
                 settings.settings.clockContent = settings.settings.clockContent.stepped(step)
+            },
+            .init(id: "adaptiveContrast", title: "Adaptive text contrast") {
+                settings.settings.adaptiveTextContrast.toggle()
+            },
+            .init(id: "safeFilter", title: "NSFW filter") {
+                settings.settings.wallpaperSafeFilter.toggle()
             },
             .init(id: "motion", title: "Reduce motion") {
                 settings.settings.reduceMotion.toggle()

@@ -34,6 +34,7 @@ final class DesktopAppsTests: XCTestCase {
         try makeApp("Apps/Agent.app", ["CFBundleIdentifier": "com.example.agent", "LSUIElement": true])
         try makeApp("Apps/Daemon.app", ["CFBundleIdentifier": "com.example.daemon", "LSBackgroundOnly": "1"])
         try makeApp("Apps/NoID.app", ["CFBundleName": "No ID"])
+        try makeApp("Apps/Plugin.app", ["CFBundleIdentifier": "com.example.plugin", "CFBundlePackageType": "BNDL"])
         // An app inside another app's bundle is part of it, not an app of the Mac.
         try makeApp("Apps/Host.app/Contents/Helpers/Helper.app", ["CFBundleIdentifier": "com.example.helper"])
         try makeApp("Apps/Host.app", ["CFBundleIdentifier": "com.example.host"])
@@ -52,7 +53,8 @@ final class DesktopAppsTests: XCTestCase {
         try makeApp("System/Music.app", ["CFBundleIdentifier": "com.apple.Music"])
         try makeApp("User/Music.app", ["CFBundleIdentifier": "com.apple.Music"])
         try makeApp("User/Game.app", ["CFBundleIdentifier": "local.game"])
-        let extra = try makeApp("Core/Finder.app", ["CFBundleIdentifier": "com.apple.finder"])
+        // Finder's Info.plist names its own package type, FNDR, not APPL.
+        let extra = try makeApp("Core/Finder.app", ["CFBundleIdentifier": "com.apple.finder", "CFBundlePackageType": "FNDR"])
 
         let apps = scanner.scan(roots: [root.appendingPathComponent("System"), root.appendingPathComponent("User")],
                                 extras: [extra], excluding: ["local.game"])

@@ -7,6 +7,14 @@ Come si aggiorna:
 - Ogni lavoro nuovo aggiunge la sua riga **in attesa**, con le prove manuali da fare.
 - Le guide ([architecture.md](../how-it-works/architecture.md), [steam.md](../how-it-works/steam.md)) descrivono come funziona; lo stato sta solo qui.
 
+## 0.3.3 · Contrasto adattivo, Finder, nuove fonti e filtro NSFW (fork, 28 nov 2026)
+
+| Parte | Stato | Prove ancora da fare |
+|---|---|---|
+| Contrasto adattivo del testo (finestra di SwiftDeck e sovrapposizione sopra le app) | in attesa | Passi 73–76 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Finder in Tutte le app e nella riga App | in attesa | Passo 77 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Konachan e Danbooru Live; filtro NSFW attivo finché il giocatore non lo spegne | in attesa | Passi 78–80 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+
 ## 0.3.2 · Batterie, orologio, app chiuse e divisione impilata (fork, 28 nov 2026)
 
 | Parte | Stato | Prove ancora da fare |

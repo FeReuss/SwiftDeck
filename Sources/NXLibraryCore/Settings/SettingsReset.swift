@@ -65,6 +65,8 @@ public enum SettingsReset {
             next.showClock = defaults.showClock
             next.clockFormat = defaults.clockFormat
             next.clockContent = defaults.clockContent
+            next.adaptiveTextContrast = defaults.adaptiveTextContrast
+            next.wallpaperSafeFilter = defaults.wallpaperSafeFilter
             next.reduceMotion = defaults.reduceMotion
         case .libraryGames:
             next.launchStyle = defaults.launchStyle

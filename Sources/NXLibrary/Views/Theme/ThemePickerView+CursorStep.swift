@@ -49,7 +49,7 @@ extension ThemePickerView {
             stepCursor(delta)
         } label: {
             MaterialIconView(icon, size: 20)
-                .foregroundColor(SeleneTheme.ink60)
+                .seleneInk(0.6)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -91,7 +91,7 @@ extension ThemePickerView {
                                 y: height / 2 - CursorArrowView.margin - arrow.height / 2)
                 }
                 .clipShape(shape)
-            Text(title).seleneFont(15).foregroundColor(SeleneTheme.ink75)
+            Text(title).seleneFont(15).seleneInk(0.75)
         }
     }
 

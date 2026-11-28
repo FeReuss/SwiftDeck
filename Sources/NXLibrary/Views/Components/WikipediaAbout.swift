@@ -51,7 +51,7 @@ struct WikipediaCredit: View {
                 Image(systemName: "arrow.up.right")
             }
             .seleneFont(14)
-            .foregroundColor(SeleneTheme.ink60)
+            .seleneInk(0.6)
         }
         .buttonStyle(.plain)
         .help(pageURL.absoluteString)

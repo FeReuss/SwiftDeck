@@ -71,6 +71,8 @@ extension AppShellView {
         startTVMode()
         GameControllerService.shared.onAction = { [weak viewModel, weak router, desktop] action in
             guard let viewModel, let router else { return }
+            // A press changes the screen: its labels look again at what is behind them once it settles.
+            ContrastSampler.shell.request()
             guard !nativeMenus.isTracking, !nativeDialogOwnsInput else { return }
             // SwiftDeck holds a game under the quick menu: it is the active app, but the controller is the menu's.
             guard desktop.heldGame == nil else { return }

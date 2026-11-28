@@ -142,13 +142,16 @@ public struct MacAppScanner {
 
     private func read(_ url: URL, info: [String: Any]) -> MacApp? {
         guard let bundleID = info["CFBundleIdentifier"] as? String, !bundleID.isEmpty else { return nil }
-        if let type = info["CFBundlePackageType"] as? String, type != "APPL" { return nil }
+        // Finder is the one app whose package type is its own (FNDR); anything else that is not APPL is no app.
+        if let type = info["CFBundlePackageType"] as? String, !Self.appPackageTypes.contains(type) { return nil }
         if Self.flag(info["LSUIElement"]) || Self.flag(info["LSBackgroundOnly"]) { return nil }
         let name = displayName(url)
         return MacApp(bundleID: bundleID, name: name.isEmpty ? url.deletingPathExtension().lastPathComponent : name,
                       url: url, isGame: MacApp.isGame(bundleID: bundleID,
                                                       category: info["LSApplicationCategoryType"] as? String))
     }
+
+    static let appPackageTypes: Set<String> = ["APPL", "FNDR"]
 
     /// Info.plist booleans come as Bool, number or string ("1", "YES").
     private static func flag(_ value: Any?) -> Bool {

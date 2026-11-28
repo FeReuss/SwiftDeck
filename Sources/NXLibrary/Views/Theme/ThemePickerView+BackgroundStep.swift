@@ -12,7 +12,7 @@ extension ThemePickerView {
         let focused = focusedBackground
         return ZStack(alignment: .top) {
             if let browse = browser.state {
-                header(browse.source.title, Self.about(browse.source))
+                header(browse.source.title, Self.about(browse.source, safe: settings.settings.wallpaperSafeFilter))
             } else {
                 header(L10n.text("Choose your background"), L10n.text("Behind the menus and the home when no game is selected."))
             }
@@ -29,7 +29,7 @@ extension ThemePickerView {
                         .padding(.bottom, canvas.u(18))
                     Text(ThemeBackgrounds.group(focused, tab: state.tab))
                         .seleneFont(13, .semibold)
-                        .foregroundColor(SeleneTheme.ink.opacity(0.55))
+                        .seleneInk(0.55)
                         .padding(.leading, canvas.u(10))
                         .padding(.bottom, canvas.u(10))
                     ScrollViewReader { proxy in
@@ -62,7 +62,7 @@ extension ThemePickerView {
                                  animated: settings.settings.animatedBackground)
                     Text(creditLine(focused) ?? " ")
                         .seleneFont(17)
-                        .foregroundColor(SeleneTheme.ink75)
+                        .seleneInk(0.75)
                         .lineLimit(1)
                         .padding(.top, canvas.u(16))
                         .padding(.leading, canvas.u(4))
@@ -109,13 +109,19 @@ extension ThemePickerView {
         .padding(.leading, canvas.u(6))
     }
 
-    /// The line under a source's name while browsing it.
-    static func about(_ source: BackgroundSourceID) -> String {
-        switch source {
-        case .wallhaven: return L10n.text("Safe for work, 2K and up. Every picture belongs to its owner.")
-        case .danbooru: return L10n.text("General rating only, 2K and up. Every picture belongs to its artist.")
-        case .motionbgs: return L10n.text("Looping live wallpapers in 4K and HD. Every video belongs to its owner.")
-        case .steam: return L10n.text("Animated profile backgrounds, made by the games' studios for Steam.")
+    /// The line under a source's name while browsing it; it says what the NSFW filter lets through.
+    static func about(_ source: BackgroundSourceID, safe: Bool) -> String {
+        switch (source, safe) {
+        case (.wallhaven, true): return L10n.text("Safe for work, 2K and up. Every picture belongs to its owner.")
+        case (.wallhaven, false): return L10n.text("Safe for work and sketchy, 2K and up. Every picture belongs to its owner.")
+        case (.danbooru, true): return L10n.text("General rating only, 2K and up. Every picture belongs to its artist.")
+        case (.danbooru, false): return L10n.text("Every rating, adult included, 2K and up. Every picture belongs to its artist.")
+        case (.konachan, true): return L10n.text("Anime wallpapers from HD to 8K, safe rating only. Every picture belongs to its artist.")
+        case (.konachan, false): return L10n.text("Anime wallpapers from HD to 8K, every rating, adult included. Every picture belongs to its artist.")
+        case (.danbooruLive, true): return L10n.text("Short anime videos, landscape, general rating only. Every video belongs to its artist.")
+        case (.danbooruLive, false): return L10n.text("Short anime videos, landscape, every rating, adult included. Every video belongs to its artist.")
+        case (.motionbgs, _): return L10n.text("Looping live wallpapers in 4K and HD. Every video belongs to its owner.")
+        case (.steam, _): return L10n.text("Animated profile backgrounds, made by the games' studios for Steam.")
         }
     }
 
@@ -173,8 +179,8 @@ extension ThemePickerView {
             case .add:
                 SeleneTheme.glassSolid
                 VStack(spacing: canvas.u(6)) {
-                    MaterialIconView(.add, size: 34).foregroundColor(SeleneTheme.ink)
-                    Text(state.tab == .live ? L10n.text("Add your video…") : L10n.text("Add your own…")).seleneFont(15).foregroundColor(SeleneTheme.ink90)
+                    MaterialIconView(.add, size: 34).seleneInk()
+                    Text(state.tab == .live ? L10n.text("Add your video…") : L10n.text("Add your own…")).seleneFont(15).seleneInk(0.9)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .wallpaper(let id):
@@ -218,9 +224,9 @@ extension ThemePickerView {
         ZStack {
             SeleneTheme.glassSolid
             VStack(spacing: canvas.u(6)) {
-                MaterialIconView(.language, size: 30).foregroundColor(SeleneTheme.ink)
-                Text(source.title).seleneFont(18, .semibold).foregroundColor(SeleneTheme.ink)
-                Text(L10n.text("Browse online")).seleneFont(13).foregroundColor(SeleneTheme.ink60)
+                MaterialIconView(.language, size: 30).seleneInk()
+                Text(source.title).seleneFont(18, .semibold).seleneInk()
+                Text(L10n.text("Browse online")).seleneFont(13).seleneInk(0.6)
             }
         }
     }

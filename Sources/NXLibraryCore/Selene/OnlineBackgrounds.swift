@@ -3,22 +3,24 @@ import CryptoKit
 
 /// Where an online background comes from.
 public enum BackgroundSourceID: String, CaseIterable, Codable, Sendable {
-    case wallhaven, danbooru, motionbgs, steam
+    case wallhaven, danbooru, konachan, motionbgs, steam, danbooruLive
 
     public var title: String {
         switch self {
         case .wallhaven: return "Wallhaven"
         case .danbooru: return "Danbooru"
+        case .konachan: return "Konachan"
         case .motionbgs: return "MotionBGs"
         case .steam: return "Steam"
+        case .danbooruLive: return "Danbooru Live"
         }
     }
 
     /// Stills on the Wallpapers tab, videos on Live.
     public var kind: BackgroundKind {
         switch self {
-        case .wallhaven, .danbooru: return .image
-        case .motionbgs, .steam: return .video
+        case .wallhaven, .danbooru, .konachan: return .image
+        case .motionbgs, .steam, .danbooruLive: return .video
         }
     }
 
@@ -27,8 +29,18 @@ public enum BackgroundSourceID: String, CaseIterable, Codable, Sendable {
         switch self {
         case .wallhaven: return WallhavenAPI.categories
         case .danbooru: return DanbooruAPI.categories
+        case .konachan: return KonachanAPI.categories
         case .motionbgs: return MotionBGsAPI.categories
         case .steam: return SteamAPI.categories
+        case .danbooruLive: return DanbooruLiveAPI.categories
+        }
+    }
+
+    /// Whether the source has adult content for the NSFW filter (Settings → Look) to keep out.
+    public var hasAdultContent: Bool {
+        switch self {
+        case .wallhaven, .danbooru, .konachan, .danbooruLive: return true
+        case .motionbgs, .steam: return false
         }
     }
 }
@@ -102,9 +114,18 @@ public enum ResolutionBadge {
         case 5120...: return "5K"
         case 3840...: return "4K"
         case 2560...: return "2K"
-        default: return "1080p"
+        case 1920...: return "1080p"
+        default: return "HD"
         }
     }
+}
+
+/// One plain tag from a player's words, for the boorus: letters, digits, apostrophes and brackets joined by "_".
+/// A typed metatag (rating:e) loses its colon, so a search can never loosen the NSFW filter.
+func booruTag(_ query: String?) -> String {
+    (query ?? "").lowercased()
+        .split { !($0.isLetter || $0.isNumber || $0 == "'" || $0 == "(" || $0 == ")") }
+        .joined(separator: "_")
 }
 
 /// Words to a readable title: "genshin_impact" → "Genshin impact".
@@ -115,7 +136,8 @@ func readableTag(_ tag: String) -> String {
 
 // MARK: - Wallhaven
 
-/// wallhaven.cc's JSON API. Safe for work only, 16:9, at least 2560×1440.
+/// wallhaven.cc's JSON API, 16:9, at least 2560×1440. With the NSFW filter on (`safe`), safe for work only; off,
+/// also "sketchy" (Wallhaven's NSFW needs an account's key, which SwiftDeck does not ask for).
 public enum WallhavenAPI {
     public static let categories = [
         BackgroundCategory(id: "featured", title: "Featured"),
@@ -128,7 +150,7 @@ public enum WallhavenAPI {
     ]
 
     /// nil for Search without words.
-    public static func searchURL(_ category: BackgroundCategory, query: String?, page: Int) -> URL? {
+    public static func searchURL(_ category: BackgroundCategory, query: String?, page: Int, safe: Bool = true) -> URL? {
         var items: [URLQueryItem]
         switch category.id {
         case "featured":
@@ -148,7 +170,7 @@ public enum WallhavenAPI {
                      .init(name: "sorting", value: "relevance")]
         }
         var components = URLComponents(string: "https://wallhaven.cc/api/v1/search")!
-        components.queryItems = items + [.init(name: "purity", value: "100"),
+        components.queryItems = items + [.init(name: "purity", value: safe ? "100" : "110"),
                                          .init(name: "atleast", value: "2560x1440"),
                                          .init(name: "ratios", value: "16x9"),
                                          .init(name: "page", value: String(page))]
@@ -176,10 +198,10 @@ public enum WallhavenAPI {
         let meta: Meta
     }
 
-    public static func parseSearch(_ data: Data) throws -> OnlinePage {
+    public static func parseSearch(_ data: Data, safe: Bool = true) throws -> OnlinePage {
         let search = try JSONDecoder().decode(Search.self, from: data)
         let items = search.data.compactMap { item -> OnlineBackground? in
-            guard item.purity == "sfw", let page = URL(string: item.url), let file = URL(string: item.path),
+            guard item.purity == "sfw" || (!safe && item.purity == "sketchy"), let page = URL(string: item.url), let file = URL(string: item.path),
                   let thumb = URL(string: item.thumbs.large ?? item.path) else { return nil }
             return OnlineBackground(source: .wallhaven, sourceID: item.id, kind: .image,
                                     title: readableTag(item.category ?? "Wallhaven"), author: nil,
@@ -208,7 +230,7 @@ public enum WallhavenAPI {
 
 // MARK: - Danbooru
 
-/// danbooru.donmai.us's JSON API. General rating only, 16:9, at least 2560 wide.
+/// danbooru.donmai.us's JSON API, 16:9, at least 2560 wide. With the NSFW filter on (`safe`), general rating only.
 /// Anonymous searches count two plain tags; rating, ratio and width are free.
 public enum DanbooruAPI {
     public static let pageSize = 30
@@ -219,11 +241,11 @@ public enum DanbooruAPI {
         BackgroundCategory(id: "night", title: "Night"),
         BackgroundCategory(id: BackgroundCategory.searchID, title: "Search"),
     ]
-    static let fixedTags = ["rating:g", "ratio:16:9", "width:>=2560"]
+    static let fixedTags = ["ratio:16:9", "width:>=2560"]
     static let imageExtensions: Set<String> = ["jpg", "jpeg", "png", "webp"]
 
     /// nil for Search without words. Search is one tag of the player's, with no people in it.
-    public static func postsURL(_ category: BackgroundCategory, query: String?, page: Int) -> URL? {
+    public static func postsURL(_ category: BackgroundCategory, query: String?, page: Int, safe: Bool = true) -> URL? {
         let tags: [String]
         switch category.id {
         case "scenery": tags = ["scenery", "no_humans"]
@@ -231,15 +253,12 @@ public enum DanbooruAPI {
         case "city": tags = ["cityscape", "no_humans"]
         case "night": tags = ["night", "no_humans"]
         default:
-            // One tag from the words; a typed metatag (rating:e) loses its colon and can loosen nothing.
-            let tag = (query ?? "").lowercased()
-                .split { !($0.isLetter || $0.isNumber || $0 == "'" || $0 == "(" || $0 == ")") }
-                .joined(separator: "_")
+            let tag = booruTag(query)
             guard !tag.isEmpty else { return nil }
             tags = [tag, "no_humans"]
         }
         var components = URLComponents(string: "https://danbooru.donmai.us/posts.json")!
-        components.queryItems = [.init(name: "tags", value: (fixedTags + tags).joined(separator: " ")),
+        components.queryItems = [.init(name: "tags", value: ((safe ? ["rating:g"] : []) + fixedTags + tags).joined(separator: " ")),
                                  .init(name: "limit", value: String(pageSize)),
                                  .init(name: "page", value: String(page))]
         return components.url
@@ -259,10 +278,10 @@ public enum DanbooruAPI {
         let is_banned: Bool?
     }
 
-    public static func parsePosts(_ data: Data) throws -> OnlinePage {
+    public static func parsePosts(_ data: Data, safe: Bool = true) throws -> OnlinePage {
         let posts = try JSONDecoder().decode([Post].self, from: data)
         let items = posts.compactMap { post -> OnlineBackground? in
-            guard post.rating == "g", post.is_deleted != true, post.is_banned != true,
+            guard post.rating == "g" || !safe, post.is_deleted != true, post.is_banned != true,
                   let width = post.image_width, let height = post.image_height, width >= 2560,
                   abs(Double(width) / Double(height) - 16.0 / 9) < 0.03,
                   let ext = post.file_ext?.lowercased(), imageExtensions.contains(ext),
@@ -275,6 +294,155 @@ public enum DanbooruAPI {
                                     width: width, height: height, thumbnailURL: thumb,
                                     pageURL: URL(string: "https://danbooru.donmai.us/posts/\(post.id)")!,
                                     fileURL: file)
+        }
+        return OnlinePage(items: items, hasMore: posts.count >= pageSize)
+    }
+}
+
+// MARK: - Konachan
+
+/// konachan.com's JSON API (Moebooru): anime wallpapers from 1280 wide to 8K, landscape only. With the NSFW filter
+/// on (`safe`), safe rating only, asked in the query and checked again on every post.
+public enum KonachanAPI {
+    public static let pageSize = 30
+    public static let categories = [
+        BackgroundCategory(id: "popular", title: "Popular"),
+        BackgroundCategory(id: "latest", title: "Latest"),
+        BackgroundCategory(id: "scenery", title: "Scenery"),
+        BackgroundCategory(id: "uhd", title: "4K and up"),
+        BackgroundCategory(id: BackgroundCategory.searchID, title: "Search"),
+    ]
+    static let site = "https://konachan.com"
+    static let minimumWidth = 1280
+
+    /// nil for Search without words. Search is one tag of the player's.
+    public static func postsURL(_ category: BackgroundCategory, query: String?, page: Int, safe: Bool = true) -> URL? {
+        var tags = ["width:>=\(minimumWidth)"]
+        switch category.id {
+        case "popular": tags.append("order:score")
+        case "latest": break
+        case "scenery": tags.append("landscape")
+        case "uhd": tags = ["width:>=3840", "order:score"]
+        default:
+            let tag = booruTag(query)
+            guard !tag.isEmpty else { return nil }
+            tags.append(tag)
+        }
+        if safe { tags.append("rating:safe") }
+        var components = URLComponents(string: site + "/post.json")!
+        components.queryItems = [.init(name: "tags", value: tags.joined(separator: " ")),
+                                 .init(name: "limit", value: String(pageSize)),
+                                 .init(name: "page", value: String(page))]
+        return components.url
+    }
+
+    private struct Post: Decodable {
+        let id: Int
+        let tags: String?
+        let author: String?
+        let rating: String?
+        let width: Int?
+        let height: Int?
+        let file_url: String?
+        let sample_url: String?
+    }
+
+    public static func parsePosts(_ data: Data, safe: Bool = true) throws -> OnlinePage {
+        let posts = try JSONDecoder().decode([Post].self, from: data)
+        let items = posts.compactMap { post -> OnlineBackground? in
+            guard post.rating == "s" || !safe,
+                  let width = post.width, let height = post.height, width >= minimumWidth, width > height,
+                  let file = post.file_url.flatMap(URL.init(string:)),
+                  DanbooruAPI.imageExtensions.contains(file.pathExtension.lowercased()),
+                  let thumb = (post.sample_url ?? post.file_url).flatMap(URL.init(string:)) else { return nil }
+            let title = post.tags?.split(separator: " ").first.map { readableTag(String($0)) }
+            return OnlineBackground(source: .konachan, sourceID: String(post.id), kind: .image,
+                                    title: title ?? "Konachan", author: post.author,
+                                    width: width, height: height, thumbnailURL: thumb,
+                                    pageURL: URL(string: site + "/post/show/\(post.id)")!, fileURL: file)
+        }
+        return OnlinePage(items: items, hasMore: posts.count >= pageSize)
+    }
+}
+
+// MARK: - Danbooru Live
+
+/// Danbooru's video posts as live wallpapers: MP4 (what AVFoundation plays), landscape, at least 1280 wide, up to
+/// 90 seconds and 80 MB. With the NSFW filter on (`safe`), general rating only. "video" is one of the two plain tags
+/// an anonymous search may use.
+public enum DanbooruLiveAPI {
+    public static let pageSize = 30
+    public static let categories = [
+        BackgroundCategory(id: "popular", title: "Popular"),
+        BackgroundCategory(id: "latest", title: "Latest"),
+        BackgroundCategory(id: "scenery", title: "Scenery"),
+        BackgroundCategory(id: BackgroundCategory.searchID, title: "Search"),
+    ]
+    static let minimumWidth = 1280
+    static let longest: Double = 90
+    static let largest = 80 * 1_000_000
+    /// A preview streams the file itself, so only small ones play before the download.
+    static let previewLimit = 20 * 1_000_000
+
+    /// nil for Search without words.
+    public static func postsURL(_ category: BackgroundCategory, query: String?, page: Int, safe: Bool = true) -> URL? {
+        var tags = ["video"]
+        switch category.id {
+        case "popular": tags.append("order:score")
+        case "latest": break
+        case "scenery": tags.append("scenery")
+        default:
+            let tag = booruTag(query)
+            guard !tag.isEmpty else { return nil }
+            tags.append(tag)
+        }
+        if safe { tags.append("rating:g") }
+        var components = URLComponents(string: "https://danbooru.donmai.us/posts.json")!
+        components.queryItems = [.init(name: "tags", value: tags.joined(separator: " ")),
+                                 .init(name: "limit", value: String(pageSize)),
+                                 .init(name: "page", value: String(page))]
+        return components.url
+    }
+
+    private struct Post: Decodable {
+        struct Asset: Decodable {
+            struct Variant: Decodable { let type: String?; let url: String? }
+            let duration: Double?
+            let variants: [Variant]?
+        }
+        let id: Int
+        let rating: String?
+        let image_width: Int?
+        let image_height: Int?
+        let file_ext: String?
+        let file_size: Int?
+        let file_url: String?
+        let preview_file_url: String?
+        let tag_string_artist: String?
+        let tag_string_copyright: String?
+        let is_deleted: Bool?
+        let is_banned: Bool?
+        let media_asset: Asset?
+    }
+
+    public static func parsePosts(_ data: Data, safe: Bool = true) throws -> OnlinePage {
+        let posts = try JSONDecoder().decode([Post].self, from: data)
+        let items = posts.compactMap { post -> OnlineBackground? in
+            guard post.rating == "g" || !safe, post.is_deleted != true, post.is_banned != true,
+                  post.file_ext?.lowercased() == "mp4",
+                  let width = post.image_width, let height = post.image_height, width >= minimumWidth, width > height,
+                  let size = post.file_size, size <= largest,
+                  (post.media_asset?.duration ?? 0) <= longest,
+                  let file = post.file_url.flatMap(URL.init(string:)) else { return nil }
+            let sample = post.media_asset?.variants?.first { $0.type == "720x720" }?.url
+            guard let thumb = (sample ?? post.preview_file_url).flatMap(URL.init(string:)) else { return nil }
+            let artist = post.tag_string_artist?.split(separator: " ").first.map { readableTag(String($0)).lowercased() }
+            let title = post.tag_string_copyright?.split(separator: " ").first.map { readableTag(String($0)) }
+            return OnlineBackground(source: .danbooruLive, sourceID: String(post.id), kind: .video,
+                                    title: title ?? "Danbooru", author: artist,
+                                    width: width, height: height, thumbnailURL: thumb,
+                                    pageURL: URL(string: "https://danbooru.donmai.us/posts/\(post.id)")!,
+                                    fileURL: file, previewURL: size <= previewLimit ? file : nil)
         }
         return OnlinePage(items: items, hasMore: posts.count >= pageSize)
     }
@@ -512,8 +680,8 @@ public struct BackgroundCredit: Codable, Equatable, Sendable {
     public var line: String {
         guard let author, !author.isEmpty else { return source.title }
         switch source {
-        case .wallhaven: return "\(source.title) · uploaded by \(author)"
-        case .danbooru: return "\(source.title) · art by \(author)"
+        case .wallhaven, .konachan: return "\(source.title) · uploaded by \(author)"
+        case .danbooru, .danbooruLive: return "\(source.title) · art by \(author)"
         case .motionbgs, .steam: return "\(source.title) · \(author)"
         }
     }

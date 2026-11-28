@@ -76,6 +76,16 @@ Quinta ronda (28 nov 2026, tras la 0.3.1):
 | 42 | La pantalla dividida apilada no se divide bien comparada con lado a lado | La barra de título solo se esconde bajo la barra de estado en los paneles que la tocan (`DesktopLayout.tucksTitleBar`): antes el panel de abajo subía su barra ~28 pt dentro del de arriba. |
 | 43 | Quitar el botón de contribuir (taza de café) de Ajustes y añadir NX Library a los agradecimientos | Botón y su imagen fuera; NX Library de bium encabeza los créditos de Acerca de. |
 
+Sexta ronda (28 nov 2026, tras la 0.3.2):
+
+| # | Pedido | Respuesta |
+|---|---|---|
+| 44 | Todo el texto en una escala de grises de blanco a negro según el mayor contraste con lo que tenga debajo, por etiqueta entera | `.seleneInk` sustituye a las 401 tintas fijas del tema; `ContrastSampler` captura lo que dibuja la propia ventana a 1/8 cuando la pantalla se asienta y cada etiqueta elige su gris (`AdaptiveInk`), con jerarquía para los secundarios e histéresis. |
+| 45 | Que el contraste adaptativo sea opcional | Ajustes → Apariencia → Contraste adaptativo del texto (activado por defecto); apagado pinta exactamente la tinta de antes. |
+| 46 | Finder no aparecía en las apps | Su Info.plist declara `CFBundlePackageType = FNDR`; el escáner aceptaba solo `APPL`. |
+| 47 | Otra fuente de fondos con muchas resoluciones y contenido NSFW, estáticos o dinámicos | Konachan (estáticos, HD a 8K) y Danbooru Live (vídeos MP4 horizontales ≤ 90 s). |
+| 48 | Filtro NSFW activado salvo que el usuario lo desactive en Ajustes | `wallpaperSafeFilter` (activado; cualquier valor que no sea un `false` explícito lo mantiene) en todas las fuentes con contenido adulto. |
+
 ## 2. Arquitectura
 
 | Capa | Dónde | Qué |
@@ -146,6 +156,7 @@ En un juego SwiftDeck solo escucha **Home** (y la combinación Vista + Menú).
 | **M10 – Tercera ronda** | Pedidos 28–34 | código en esta rama, pendiente de validación |
 | **M11 – Cuarta ronda** | Pedidos 35–38 (cursor nuevo y personalizable, teclado en SwiftDeck, cursor siempre encima); release 0.3.1 | código publicado, pendiente de validación |
 | **M12 – Quinta ronda** | Pedidos 39–43 (apps cerradas al momento, baterías y reloj, split apilado, Acerca de); release 0.3.2 | código publicado, pendiente de validación |
+| **M13 – Sexta ronda** | Pedidos 44–48 (contraste adaptativo, Finder, Konachan y Danbooru Live, filtro NSFW); release 0.3.3 | código publicado, pendiente de validación |
 | **M7 – Pulido** | Canal de actualizaciones propio si se publica; Atrás por app donde ni ⌘[ ni un botón Atrás sirvan. Teclado radial: descartado salvo petición (la rueda de herramientas no convenció) | propuesto |
 
 ## 5. Criterios de aceptación (manuales)

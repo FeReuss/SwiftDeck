@@ -59,7 +59,7 @@ struct AppDetailView: View {
                 header
                 buttons
                 if let text = model.listing?.description {
-                    Text(text).seleneFont(20).foregroundColor(SeleneTheme.ink82)
+                    Text(text).seleneFont(20).seleneInk(0.82)
                         .lineLimit(6).frame(width: canvas.u(1200), alignment: .leading)
                 }
                 if !model.screenshots.isEmpty {
@@ -105,9 +105,9 @@ struct AppDetailView: View {
             .frame(width: canvas.u(240), height: canvas.u(240))
             .shadow(color: .black.opacity(0.45), radius: canvas.u(12))
             VStack(alignment: .leading, spacing: canvas.u(12)) {
-                Text(app.name).seleneFont(56, .bold).foregroundColor(SeleneTheme.ink).lineLimit(1)
+                Text(app.name).seleneFont(56, .bold).seleneInk().lineLimit(1)
                 if let developer = model.developer {
-                    Text(developer).seleneFont(24).foregroundColor(SeleneTheme.ink75)
+                    Text(developer).seleneFont(24).seleneInk(0.75)
                 }
                 HStack(spacing: canvas.u(26)) {
                     fact(L10n.text("Version"), model.version)
@@ -131,8 +131,8 @@ struct AppDetailView: View {
     private func fact(_ label: String, _ value: String?) -> some View {
         if let value {
             VStack(alignment: .leading, spacing: canvas.u(4)) {
-                Text(label).seleneFont(15).foregroundColor(SeleneTheme.ink60)
-                Text(value).seleneFont(20, .semibold).foregroundColor(SeleneTheme.ink)
+                Text(label).seleneFont(15).seleneInk(0.6)
+                Text(value).seleneFont(20, .semibold).seleneInk()
             }
         }
     }
@@ -160,9 +160,9 @@ struct AppDetailView: View {
         ZStack {
             SeleneTheme.scrim65
             VStack(spacing: canvas.u(18)) {
-                Text(L10n.format("Move %@ to the Trash?", [app.name])).seleneFont(30, .semibold).foregroundColor(SeleneTheme.ink)
+                Text(L10n.format("Move %@ to the Trash?", [app.name])).seleneFont(30, .semibold).seleneInk()
                 Text(L10n.text("You can bring it back from the Trash until you empty it. Its settings and documents stay on the Mac."))
-                    .seleneFont(19).foregroundColor(SeleneTheme.ink75).multilineTextAlignment(.center)
+                    .seleneFont(19).seleneInk(0.75).multilineTextAlignment(.center)
                     .frame(width: canvas.u(760))
                 SeleneHintsBar(left: [HintItem(.a, L10n.text("Move to Trash")), HintItem(.b, L10n.text("Cancel"))],
                                right: [], bottom: 0)

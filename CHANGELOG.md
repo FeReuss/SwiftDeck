@@ -2,6 +2,21 @@
 
 User-visible changes to SwiftDeck, and before it to Arcane (formerly NX Library), are recorded here. Entries are grouped by release, with the newest first. Engine changes also have their own [upgrade notes](docs/history/engine-upgrades/README.md).
 
+## 0.3.3 — 2026-11-28
+
+Text that reads on anything, Finder among the apps, and two more wallpaper sources behind an NSFW filter. Awaiting manual validation ([checklist](docs/tv-mode/HANDOFF.md)).
+
+### Added
+
+- **Adaptive text contrast** (Settings → Look, on by default): each label in SwiftDeck's window and over apps turns white, black or a gray between, whichever reads best on what is behind it. One gray per label, never per letter; secondary labels keep a softer gray.
+- **Konachan** (still wallpapers from HD to 8K) and **Danbooru Live** (short landscape anime videos) as online wallpaper sources.
+- **NSFW filter** (Settings → Look, on by default): every online source shows safe pictures and videos only until it is turned off; a search cannot loosen it.
+
+### Changed
+
+- **Finder** shows in All apps and on the Apps row (its bundle has a package type of its own, which the scan skipped).
+- The Theme screen's first row holds three sources per tab; + Add opens the second row, with the background in use right after it.
+
 ## 0.3.2 — 2026-11-28
 
 Batteries and a configurable clock, apps that show as closed when they close, and a cleaner stacked split. Awaiting manual validation ([checklist](docs/tv-mode/HANDOFF.md)).

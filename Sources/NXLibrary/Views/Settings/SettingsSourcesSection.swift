@@ -50,12 +50,12 @@ struct SettingsSourcesSection: View {
             }
             if sources.reviewCount > 0 {
                 Text(L10n.count("%lld Steam games need review", sources.reviewCount, context: localization))
-                    .seleneFont(15).foregroundColor(SeleneTheme.ink60).padding(.vertical, 10)
+                    .seleneFont(15).seleneInk(0.6).padding(.vertical, 10)
             }
             if !review.isEmpty {
                 SettingsSubheading("Review installations")
                 Text(L10n.text("Check these installations in Steam, then refresh this source. Only recognized native Mac games appear in the library.", context: localization))
-                    .seleneFont(14).foregroundColor(SeleneTheme.ink60).fixedSize(horizontal: false, vertical: true)
+                    .seleneFont(14).seleneInk(0.6).fixedSize(horizontal: false, vertical: true)
                 ForEach(review) { game in
                     SeleneRow(game.name, id: "review-\(game.id)", subtitle: "Needs review", verbatimTitle: true) {
                         Button(L10n.text("Reveal", context: localization)) { reveal(game) }.buttonStyle(.plain).foregroundColor(SeleneTheme.glyph)
