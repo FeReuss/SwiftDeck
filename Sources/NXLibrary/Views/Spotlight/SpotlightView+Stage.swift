@@ -60,7 +60,7 @@ extension SpotlightView {
     func stage(_ model: Snapshot, state: SpotlightState) -> some View {
         let items = model.items
         return ZStack(alignment: .topLeading) {
-            SpotlightTopBar(filter: filter, showClock: settings.settings.showClock,
+            SpotlightTopBar(filter: filter, settings: settings,
                             onSelect: { if !state.isLifted { setFilter($0) } })
                 // Comes in last with the hints (`finishEntrance`).
                 .opacity(rowShown && controlsShown ? 1 : 0)

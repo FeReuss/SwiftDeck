@@ -73,7 +73,7 @@ struct TVHomeView: View {
     private func isRunning(_ tile: TVHomeTile) -> Bool {
         switch tile {
         case .game(let id): return runningGames.runningGameIDs.contains(id)
-        case .app(let bundleID): return macApps.running.contains(bundleID)
+        case .app(let bundleID): return macApps.open.contains(bundleID)
         default: return false
         }
     }
@@ -136,14 +136,8 @@ struct TVHomeView: View {
             HStack {
                 Text(AppIdentity.name).seleneFont(30, .semibold).foregroundColor(SeleneTheme.ink)
                 Spacer()
-                ControllerBatteryView(size: canvas.u(22))
-                    .padding(.trailing, canvas.u(18))
-                if settings.settings.showClock {
-                    TimelineView(.everyMinute) { context in
-                        Text(context.date, format: .dateTime.hour().minute()).seleneFont(30, .semibold)
-                            .foregroundColor(SeleneTheme.ink)
-                    }
-                }
+                StatusItemsView(settings: settings, battery: canvas.u(22), spacing: canvas.u(18))
+                    .seleneFont(30, .semibold)
             }
             Spacer().frame(height: canvas.u(40))
             Text(selected.map(title) ?? "").seleneFont(56, .bold).foregroundColor(SeleneTheme.ink).lineLimit(1)
@@ -335,11 +329,11 @@ struct TVHomeView: View {
             }
         case .app(let bundleID):
             if let app = macApps.byID[bundleID] {
-                actions.append(.init(title: macApps.running.contains(bundleID) ? L10n.text("Return to app") : L10n.text("Open")) {
-                    macApps.running.contains(bundleID) ? desktop.activate(bundleID: bundleID) : desktop.open(app)
+                actions.append(.init(title: macApps.open.contains(bundleID) ? L10n.text("Return to app") : L10n.text("Open")) {
+                    macApps.open.contains(bundleID) ? desktop.activate(bundleID: bundleID) : desktop.open(app)
                 })
             }
-            if macApps.running.contains(bundleID) {
+            if macApps.running.contains(bundleID), !macApps.isClosing(bundleID) {
                 actions.append(.init(title: L10n.text("Close app")) { desktop.quit(bundleID: bundleID) })
             }
             let pinned = settings.settings.tvPinnedApps.contains(bundleID)

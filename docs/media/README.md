@@ -26,6 +26,9 @@ The apps "Atlas" and "Jot", the full-screen game and every game title and cover 
 | [split-picker.webp](split-picker.webp) | The split picker in the free half. |
 | [split-screen.webp](split-screen.webp) | Two apps side by side. |
 | [game-locations.webp](game-locations.webp) | Game locations. |
+| [battery-status.webp](battery-status.webp) | The Mac's battery: charging, on battery, below 20 %. |
+
+The status bars show demo batteries (controller 58 %, Mac 76 %) and a fixed 9:41 with the date, so no real battery level or time of the rendering Mac appears.
 
 Each clip also has an H.264 MP4 at 1280×720 (`demo-*.mp4`), linked under it for a sharper copy. Stills are 1600×900 WebP; clips are animated WebP, because GitHub does not play videos stored in a repository inline.
 

@@ -2,6 +2,24 @@
 
 User-visible changes to SwiftDeck, and before it to Arcane (formerly NX Library), are recorded here. Entries are grouped by release, with the newest first. Engine changes also have their own [upgrade notes](docs/history/engine-upgrades/README.md).
 
+## 0.3.2 — 2026-11-28
+
+Batteries and a configurable clock, apps that show as closed when they close, and a cleaner stacked split. Awaiting manual validation ([checklist](docs/tv-mode/HANDOFF.md)).
+
+### Added
+
+- **The Mac's battery** on the TV home, in the library's top bar, in the status bar over apps and over a full-screen game's quick menu: a bolt on a green fill while it charges, the percentage beside it, red below 20 %. Nothing shows on a Mac without a battery. The controller's battery sits beside a controller glyph.
+- **Clock options** in Settings → Look: *Clock format* (as the region says, 12-hour or 24-hour) and *Clock shows* (the time only, or the date and the time).
+- The time and the batteries show over a full-screen game while the quick menu is open.
+
+### Changed
+
+- An app SwiftDeck closes shows as closed on the home at once, even while it takes its time to quit (Chrome); opening it again waits for it to finish quitting. An app counts as open only while it has a window, and Open / Return to app reopen it as the Dock does, so an app left running without windows shows a new one.
+- Stacked split screen: the lower app keeps its title bar instead of pushing it into the upper half.
+- The batteries are read again whenever macOS or the controller reports a change, and every 30 seconds anyway, so the figure no longer sticks.
+- Battery and clock colors follow the theme (its ink, its green and its red).
+- Settings → About: the support button is gone, and the credits start with NX Library by bium.
+
 ## 0.3.1 — 2026-11-28
 
 A new pointer you can make your own, and the on-screen keyboard in SwiftDeck's own screens. Awaiting manual validation ([checklist](docs/tv-mode/HANDOFF.md)).

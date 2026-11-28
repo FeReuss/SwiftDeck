@@ -6,8 +6,9 @@ import NXLibraryCore
 /// app that refuses is left where it is.
 enum WindowPlacer {
     enum Target: Equatable {
-        /// A pane in AppKit coordinates.
-        case pane(CGRect)
+        /// A pane in AppKit coordinates; `tucksTitleBar` when it starts under SwiftDeck's status bar, where a plain
+        /// title bar can ride above it (`DesktopLayout.tucksTitleBar`).
+        case pane(CGRect, tucksTitleBar: Bool)
         case fullScreen
     }
 
@@ -50,7 +51,7 @@ enum WindowPlacer {
         case .fullScreen:
             if window.bool("AXFullScreen") == true { return true }
             return window.isSettable("AXFullScreen") && window.set("AXFullScreen", kCFBooleanTrue)
-        case .pane(let pane):
+        case .pane(let pane, let tucksTitleBar):
             // A full-screen window lives in its own Space: bring it back first.
             if window.bool("AXFullScreen") == true { window.set("AXFullScreen", kCFBooleanFalse) }
             let axPane = DesktopLayout.axRect(fromAppKit: pane, mainHeight: mainHeight)
@@ -59,7 +60,8 @@ enum WindowPlacer {
                 guard let size = window.frame?.size, window.isSettable(kAXPositionAttribute) else { return false }
                 return window.setFrame(DesktopLayout.centred(size: size, in: axPane))
             }
-            return window.setFrame(concealed(axPane, window: window) ?? axPane)
+            let frame = tucksTitleBar ? concealed(axPane, window: window) : nil
+            return window.setFrame(frame ?? axPane)
         }
     }
 

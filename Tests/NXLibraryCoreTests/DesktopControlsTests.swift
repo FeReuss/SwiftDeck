@@ -274,6 +274,15 @@ final class DesktopControlsTests: XCTestCase {
         XCTAssertEqual(DesktopLayout.concealingTitleBar(pane: pane, titleBar: 28),
                        CGRect(x: 100, y: 72, width: 800, height: 628))
         XCTAssertNil(DesktopLayout.concealingTitleBar(pane: pane, titleBar: 52), "a toolbar stays visible")
+        // Only a pane under the status bar hides its title bar: in a stacked split the lower pane keeps its own,
+        // which would otherwise ride into the upper pane.
+        let area = CGRect(x: 0, y: 0, width: 1920, height: 1048)
+        let sideBySide = DesktopLayout.panes(in: area, count: 2, orientation: .horizontal)
+        XCTAssertEqual(sideBySide.map { DesktopLayout.tucksTitleBar(pane: $0, area: area) }, [true, true])
+        let stacked = DesktopLayout.panes(in: area, count: 2, orientation: .vertical)
+        XCTAssertEqual(stacked.map { DesktopLayout.tucksTitleBar(pane: $0, area: area) }, [true, false])
+        XCTAssertTrue(DesktopLayout.tucksTitleBar(pane: area, area: area))
+        XCTAssertLessThanOrEqual(stacked[1].maxY + DesktopLayout.splitGap, stacked[0].minY + 1, "the halves never overlap")
         XCTAssertEqual(DesktopLayout.titleBarHeight(window: CGRect(x: 0, y: 200, width: 500, height: 400),
                                                     closeButton: CGRect(x: 8, y: 208, width: 12, height: 12)), 28)
     }

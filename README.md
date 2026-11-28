@@ -63,7 +63,7 @@ SwiftDeck opens full screen over macOS. The Dock hides itself and the menu bar g
 
 ### Every app, with a controller
 
-Open an app and it fills the screen, with square corners, under a slim status bar showing the app, the control mode, the controller's battery and the time. The button hints show for a moment and then step aside. Pin them in Tools → *Button hints* if you like them there.
+Open an app and it fills the screen, with square corners, under a slim status bar showing the app, the control mode, the controller's and the Mac's batteries and the time. The button hints show for a moment and then step aside. Pin them in Tools → *Button hints* if you like them there.
 
 - **Focus mode.** The left stick moves a focus ring between the app's controls. ✕ presses, □ opens the context menu, the right stick scrolls, L1/R1 switch tabs. At the last link in view, the page scrolls and the focus carries on.
 - **Cursor mode.** Press L3 or touch the DualSense touchpad and a large pointer takes over. ✕ or L1 clicks, R1 right-clicks, hold ✕ to drag, and the arrow takes the click's color while the button is down. It's drawn above every window, menu and alert, and macOS's own pointer hides while you use it (move a real mouse and macOS's comes back). Apps with nothing to focus (a canvas, a game launcher) switch to the pointer by themselves, and every app remembers the mode you chose for it.
@@ -90,7 +90,7 @@ Pick a theme and a background in **Menu → Theme**, and the last step is the po
 
 ### A quick menu over everything
 
-**Home** (the PS / Xbox / Home button) opens the quick menu over any app *or* full-screen game: the open apps (switch with ✕), SwiftDeck's home, **Close** and **Sleep** (each asks for a second ✕), and up/down for the Mac's volume. While it's open SwiftDeck takes the controller, so the game behind it doesn't move. Close the menu and the game has the controller back. Hold Home to go straight home. If macOS keeps your controller's Home button for itself, hold **View + Menu** together.
+**Home** (the PS / Xbox / Home button) opens the quick menu over any app *or* full-screen game: the open apps (switch with ✕), SwiftDeck's home, **Close** and **Sleep** (each asks for a second ✕), and up/down for the Mac's volume. While it's open SwiftDeck takes the controller, so the game behind it doesn't move. Close the menu and the game has the controller back. Hold Home to go straight home. If macOS keeps your controller's Home button for itself, hold **View + Menu** together. Over a full-screen game, which has no status bar, the time and the batteries show in the top corner while the menu is open.
 
 <p align="center"><img src="docs/media/demo-quick-menu.webp" alt="The quick menu sliding over a full-screen game, moving from the game to Safari, Music, Home and Close" width="100%"></p>
 <p align="center"><sub><a href="docs/media/demo-quick-menu.mp4">Watch in HD (MP4)</a></sub></p>
@@ -140,10 +140,12 @@ The last tile of the Games row, **Add games**, lists the folders and apps SwiftD
 
 - **Vibration** as you move between items, firmer when you choose (Settings → Controllers → Vibration).
 - **Interface sounds** on every strip and screen.
-- **Controller battery** in the status bar and on the home, red when it runs low; notices when a controller connects or disconnects.
+- **Batteries and clock** on the home, over every app and over games' quick menu: the Mac's battery with a bolt on a green fill while it charges, the percentage beside it, red below 20 %, and the controller's battery beside a controller glyph. The clock can be 12-hour or 24-hour and show the date too (Settings → Look). The colors follow your theme, and a Mac without a battery simply shows no battery. Notices tell you when a controller connects or disconnects.
 - **Pick the screen**: with a TV beside the Mac, Settings → TV mode → *Screen* chooses where SwiftDeck lives.
 - **DualSense touchpad** with five sensitivity levels; two fingers scroll.
 - **Seven languages**: English, Italiano, Français, Deutsch, Español, Português (Brasil) and 简体中文.
+
+<p align="center"><img src="docs/media/battery-status.webp" alt="The Mac's battery charging with a bolt on green, on battery with its percentage, and red below 20 percent" width="80%"></p>
 
 ### Still a great game library
 

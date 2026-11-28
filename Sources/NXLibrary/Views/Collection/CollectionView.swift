@@ -103,7 +103,7 @@ struct CollectionView: View {
 
     private func stage(games: [CatalogGame], game: PortedGame?) -> some View {
         ZStack(alignment: .topLeading) {
-            SpotlightTopBar(filter: filter, showClock: settings.settings.showClock,
+            SpotlightTopBar(filter: filter, settings: settings,
                             onSelect: { setFilter($0) })
 
             if let game {

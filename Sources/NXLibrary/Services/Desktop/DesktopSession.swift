@@ -216,12 +216,30 @@ final class DesktopSession: ObservableObject {
             AccessibilityAccess.request()
             show(L10n.text("Allow Accessibility for SwiftDeck to control apps"))
         }
+        // Still quitting since SwiftDeck closed it: opening now would reach the instance on its way out (and come
+        // to nothing when it ends). It gets a few seconds to end first.
+        let quitting = catalog?.isClosing(app.bundleID) == true
+            ? NSRunningApplication.runningApplications(withBundleIdentifier: app.bundleID).first { !$0.isTerminated }
+            : nil
         catalog?.noteOpened(app.bundleID)
         let primary = panes.first
         let splitting = requested && panes.count == 1 && primary?.bundleID != app.bundleID
         opening = app.bundleID
         let configuration = NSWorkspace.OpenConfiguration()
         configuration.activates = true
+        guard let quitting else { return launch(app, configuration: configuration, primary: primary, splitting: splitting) }
+        Task { @MainActor [weak self] in
+            var waited = 0
+            while !quitting.isTerminated, waited < 50 {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+                waited += 1
+            }
+            self?.launch(app, configuration: configuration, primary: primary, splitting: splitting)
+        }
+    }
+
+    /// Opens the app (or reopens it, running: it gets a window if it has none) and places it.
+    private func launch(_ app: MacApp, configuration: NSWorkspace.OpenConfiguration, primary: Pane?, splitting: Bool) {
         NSWorkspace.shared.openApplication(at: app.url, configuration: configuration) { [weak self] running, _ in
             Task { @MainActor [weak self] in
                 guard let self else { return }
@@ -243,16 +261,24 @@ final class DesktopSession: ObservableObject {
         }
     }
 
-    /// A running app's tile on the home: bring it back, in its pane when it is part of the split.
+    /// A running app's tile on the home: bring it back, in its pane when it is part of the split. It is reopened as
+    /// the Dock does, so an app whose windows were closed shows a new one.
     func activate(bundleID: String) {
-        guard let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).first else { return }
+        guard let running = NSRunningApplication.runningApplications(withBundleIdentifier: bundleID)
+            .first(where: { !$0.isTerminated }) else { return }
         if let index = panes.firstIndex(where: { $0.bundleID == bundleID }) {
             activePane = index
         } else {
             panes = [Pane(pid: running.processIdentifier, bundleID: bundleID, name: running.localizedName ?? bundleID)]
             activePane = 0
         }
-        running.activate()
+        if let url = running.bundleURL {
+            let configuration = NSWorkspace.OpenConfiguration()
+            configuration.activates = true
+            NSWorkspace.shared.openApplication(at: url, configuration: configuration) { _, _ in }
+        } else {
+            running.activate()
+        }
         arrange(fullScreen: catalog?.byID[bundleID]?.isGame == true && panes.count == 1)
     }
 
@@ -270,6 +296,8 @@ final class DesktopSession: ObservableObject {
             if panes.isEmpty { goHome() }
             return
         }
+        // The home shows it closed at once, however long the app takes to end.
+        if let id = running.bundleIdentifier { catalog?.noteClosing(id) }
         running.terminate()
         // A game that ignores the request is force-quit after 5 s, as the library's Close Game does. Never an app:
         // it may be asking whether to save a document.
@@ -326,7 +354,8 @@ final class DesktopSession: ObservableObject {
         let mainHeight = NSScreen.screens.first?.frame.height ?? 0
         let rects = paneRects
         for (index, (pane, rect)) in zip(panes, rects).enumerated() {
-            WindowPlacer.place(pid: pane.pid, target: fullScreen ? .fullScreen : .pane(rect),
+            let target = WindowPlacer.Target.pane(rect, tucksTitleBar: DesktopLayout.tucksTitleBar(pane: rect, area: appArea))
+            WindowPlacer.place(pid: pane.pid, target: fullScreen ? .fullScreen : target,
                                mainHeight: mainHeight) { [weak self] placed in
                 guard let self else { return }
                 if !placed && !self.accessibilityGranted {
@@ -532,7 +561,8 @@ final class DesktopSession: ObservableObject {
         guard rects.indices.contains(index) else { return }
         let rect = rects[index]
         let mainHeight = NSScreen.screens.first?.frame.height ?? 0
-        DesktopAX.queue.async { WindowPlacer.placeNow(window, target: .pane(rect), mainHeight: mainHeight) }
+        let target = WindowPlacer.Target.pane(rect, tucksTitleBar: DesktopLayout.tucksTitleBar(pane: rect, area: appArea))
+        DesktopAX.queue.async { WindowPlacer.placeNow(window, target: target, mainHeight: mainHeight) }
     }
 
     /// The focus reached the last control in view: the page scrolls half a pane and the focus carries on from

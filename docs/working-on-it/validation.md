@@ -7,6 +7,15 @@ Come si aggiorna:
 - Ogni lavoro nuovo aggiunge la sua riga **in attesa**, con le prove manuali da fare.
 - Le guide ([architecture.md](../how-it-works/architecture.md), [steam.md](../how-it-works/steam.md)) descrivono come funziona; lo stato sta solo qui.
 
+## 0.3.2 · Batterie, orologio, app chiuse e divisione impilata (fork, 28 nov 2026)
+
+| Parte | Stato | Prove ancora da fare |
+|---|---|---|
+| App chiuse mostrate subito come chiuse; Torna all'app solo con una finestra; Apri/Torna riaprono l'app | in attesa | Passi 63–65 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Batteria del Mac e del controller con l'orologio (home, barra sopra le app, menu rapido sopra un gioco); formato 12/24 ore e data | in attesa | Passi 66–70 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Divisione impilata: il pannello di sotto non spinge la sua barra del titolo in quello di sopra | in attesa | Passo 71 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Settings → About senza il pulsante di sostegno, con NX Library nei crediti | in attesa | Passo 72 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+
 ## 0.3.1 · Puntatore nuovo e tastiera in SwiftDeck (fork, 28 nov 2026)
 
 | Parte | Stato | Prove ancora da fare |

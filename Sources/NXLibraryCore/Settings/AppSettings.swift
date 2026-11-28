@@ -171,6 +171,10 @@ public struct AppSettings: Codable, Equatable {
     /// TV mode (docs/tv-mode/PLAN.md): Arcane covers the screen without the Dock or the menu bar, opens on the TV
     /// home and drives the apps it opens from the controller.
     public var tvMode = true
+    /// The clock's hours: the region's, 12 or 24 (Settings → Look).
+    public var clockFormat: ClockFormat = .automatic
+    /// The clock shows the time alone or the date and the time (Settings → Look).
+    public var clockContent: ClockContent = .time
     /// How the left stick drives an app at first; L3 switches.
     public var tvPointerMode: PointerMode = .focus
     public var tvPointerSpeed: PointerSpeed = .normal
@@ -286,6 +290,7 @@ public struct AppSettings: Codable, Equatable {
         case tvMode, tvPointerMode, tvPointerSpeed, tvAutoKeyboard, tvPinnedApps
         case tvTouchpadSensitivity, tvHideDock, controllerVibration, tvScreenName, tvAlwaysShowHints, tvGameLocations
         case tvCursorStyle
+        case clockFormat, clockContent
     }
 
     public init(from decoder: Decoder) throws {
@@ -333,6 +338,8 @@ public struct AppSettings: Codable, Equatable {
         self.steamInBackground = try container.decodeIfPresent(Bool.self, forKey: .steamInBackground) ?? true
         self.welcomeArcaneShown = try container.decodeIfPresent(Bool.self, forKey: .welcomeArcaneShown) ?? false
         self.tvMode = try container.decodeIfPresent(Bool.self, forKey: .tvMode) ?? true
+        self.clockFormat = (try? container.decodeIfPresent(ClockFormat.self, forKey: .clockFormat)) ?? .automatic
+        self.clockContent = (try? container.decodeIfPresent(ClockContent.self, forKey: .clockContent)) ?? .time
         // An unknown value (a newer build's) falls back to the default instead of failing the whole file.
         self.tvPointerMode = (try? container.decodeIfPresent(PointerMode.self, forKey: .tvPointerMode)) ?? .focus
         self.tvPointerSpeed = (try? container.decodeIfPresent(PointerSpeed.self, forKey: .tvPointerSpeed)) ?? .normal
@@ -395,6 +402,8 @@ public struct AppSettings: Codable, Equatable {
         try c.encode(steamInBackground, forKey: .steamInBackground)
         try c.encode(welcomeArcaneShown, forKey: .welcomeArcaneShown)
         try c.encode(tvMode, forKey: .tvMode)
+        try c.encode(clockFormat, forKey: .clockFormat)
+        try c.encode(clockContent, forKey: .clockContent)
         try c.encode(tvPointerMode, forKey: .tvPointerMode)
         try c.encode(tvPointerSpeed, forKey: .tvPointerSpeed)
         try c.encode(tvAutoKeyboard, forKey: .tvAutoKeyboard)

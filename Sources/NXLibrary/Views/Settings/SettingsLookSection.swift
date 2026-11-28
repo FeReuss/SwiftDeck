@@ -106,6 +106,18 @@ struct SettingsLookSection: View {
                             subtitle: "Top bar",
                             isOn: $settings.settings.showClock)
 
+            SeleneCycleRow("Clock format",
+                           subtitle: "12 or 24 hours",
+                           value: settings.settings.clockFormat.title) { step in
+                settings.settings.clockFormat = settings.settings.clockFormat.stepped(step)
+            }
+
+            SeleneCycleRow("Clock shows",
+                           subtitle: "Time, or date and time",
+                           value: settings.settings.clockContent.title) { step in
+                settings.settings.clockContent = settings.settings.clockContent.stepped(step)
+            }
+
             SeleneToggleRow("Reduce motion",
                             subtitle: "Reduced transitions",
                             isOn: $settings.settings.reduceMotion)
@@ -137,6 +149,12 @@ struct SettingsLookSection: View {
             },
             .init(id: "clock", title: "Clock") {
                 settings.settings.showClock.toggle()
+            },
+            .value("clockFormat", "Clock format") { step in
+                settings.settings.clockFormat = settings.settings.clockFormat.stepped(step)
+            },
+            .value("clockContent", "Clock shows") { step in
+                settings.settings.clockContent = settings.settings.clockContent.stepped(step)
             },
             .init(id: "motion", title: "Reduce motion") {
                 settings.settings.reduceMotion.toggle()

@@ -2,14 +2,14 @@ import SwiftUI
 import NXLibraryCore
 
 /// Selene's top bar (Main.xaml HubTopBarBackground + HomeNav.RenderFilterTabs):
-/// 110 high, 64 side margins, LB · filter tabs · RB centered, clock on the right.
+/// 110 high, 64 side margins, LB · filter tabs · RB centered, the status items (batteries, clock) on the right.
 /// Shared by Spotlight and Collection.
 struct SpotlightTopBar: View {
     @Environment(\.seleneCanvas) private var canvas
     @Environment(\.seleneReduceMotion) private var reduceMotion
 
     let filter: LibraryFilter
-    var showClock: Bool = true
+    @ObservedObject var settings: AppSettingsStore
     var onSelect: (LibraryFilter) -> Void = { _ in }
 
     @State private var popScale: CGFloat = 1
@@ -24,14 +24,8 @@ struct SpotlightTopBar: View {
             }
             HStack {
                 Spacer()
-                if showClock {
-                    TimelineView(.everyMinute) { context in
-                        Text(context.date, format: .dateTime.hour().minute())
-                            .seleneFont(30)
-                            .foregroundColor(SeleneTheme.ink)
-                            .monospacedDigit()
-                    }
-                }
+                StatusItemsView(settings: settings, battery: canvas.u(22), spacing: canvas.u(18))
+                    .seleneFont(30)
             }
         }
         .padding(.horizontal, canvas.u(64))

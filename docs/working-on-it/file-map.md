@@ -1,6 +1,6 @@
 # Arcane — catalogo dei file
 
-Aggiornato il 28 novembre 2026. Copertura di **875 file** del progetto, compresa la modalità TV del fork SwiftDeck, compresi i controlli di pubblicazione, la CI con regressioni app senza UI, il master dell’icona, le guide per sviluppo e media, gli screenshot del README, l'integrazione di nxnative, il canale di aggiornamento e il primo avvio che parte da ciò che è già sul Mac, il setup del porting con cartella unica per scoperta e installazione dei giochi. Le cartelle personali, gli output generati e gli appunti non versionati sono esclusi.
+Aggiornato il 28 novembre 2026. Copertura di **879 file** del progetto, compresa la modalità TV del fork SwiftDeck, compresi i controlli di pubblicazione, la CI con regressioni app senza UI, il master dell’icona, le guide per sviluppo e media, gli screenshot del README, l'integrazione di nxnative, il canale di aggiornamento e il primo avvio che parte da ciò che è già sul Mac, il setup del porting con cartella unica per scoperta e installazione dei giochi. Le cartelle personali, gli output generati e gli appunti non versionati sono esclusi.
 
 La [guida tecnica](../how-it-works/architecture.md) spiega come collaborano i componenti. Qui ogni riga identifica un file e la sua responsabilità. Le sezioni Core seguono le cartelle del Core, una per area; le sezioni Porting seguono le cartelle del target `ArcanePorting`, con lo Switch; quelle UI seguono schermate e componenti. Le viste usano i modelli e i servizi del Core attraverso il coordinamento applicativo.
 
@@ -229,6 +229,7 @@ Cartella `Sources/NXLibraryCore/Selene/`.
 |---|---|
 | [Sources/NXLibraryCore/Selene/BackdropArt.swift](../../Sources/NXLibraryCore/Selene/BackdropArt.swift) | Regola che tiene l’arte del gioco precedente sullo sfondo Spotlight (`BackdropArtRule`) dissolvenza di un layer calcolata sull’orologio (`OpacityFade`) e livelli ormai coperti da togliere (`ArtStack`). |
 | [Sources/NXLibraryCore/Selene/TileMotion.swift](../../Sources/NXLibraryCore/Selene/TileMotion.swift) | Curve e campioni dei loop di ring, bagliore e riflesso della tile selezionata, sull'orologio condiviso. |
+| [Sources/NXLibraryCore/Selene/StatusItems.swift](../../Sources/NXLibraryCore/Selene/StatusItems.swift) | Orologio (`ClockFormat` della regione, 12 o 24 ore; `ClockContent` ora o data e ora; `ClockText`) e batteria (`BatteryStatus`: livello, alimentatore e tono verde, rosso sotto il 20 % o inchiostro). |
 | [Sources/NXLibraryCore/Selene/TextScroll.swift](../../Sources/NXLibraryCore/Selene/TextScroll.swift) | Scorrimento della colonna del pannello della mod: altezza della descrizione dopo Read more, limiti, riga a fuoco mostrata intera e passo Su/Giù che legge prima della riga seguente. |
 | [Sources/NXLibraryCore/Selene/CursorIdleState.swift](../../Sources/NXLibraryCore/Selene/CursorIdleState.swift) | Politica del ritardo di visibilità del puntatore e reset su mouse o perdita di eleggibilità. |
 | [Sources/NXLibraryCore/Selene/OnlineBackgrounds.swift](../../Sources/NXLibraryCore/Selene/OnlineBackgrounds.swift) | Modella sorgenti e risultati e interpreta le risposte dei provider di sfondi fissi e video. |
@@ -603,7 +604,7 @@ Cartelle `Sources/ArcanePorting/Mods/` e `ArcanePorting/Mods/GameBanana/`.
 | [Sources/NXLibrary/Views/Spotlight/SpotlightView+Input.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightView+Input.swift) | Traduce input, card, azioni, screenshot e riordino. Le frecce sulla riga usano solo le tessere, prima di costruire i dati della pagina. |
 | [Sources/NXLibrary/Views/Spotlight/SpotlightView+Entrance.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightView+Entrance.swift) | Coordina l’entrata su moonlight condiviso: coperture e fullscreen, pausa, attesa dell’arte, effetti di volo e dissolvenza, barra in alto e hint per ultimi, atterraggio di sicurezza; nessun input salta l’entrata. |
 | [Sources/NXLibrary/Views/Spotlight/SpotlightRowView.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightRowView.swift) | Disegna la riga di tile con finestra visibile, focus e titoli; la faccia della card Mods (`ModsCardCover`). |
-| [Sources/NXLibrary/Views/Spotlight/SpotlightTopBar.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightTopBar.swift) | Disegna filtri, prompt dei dorsali e orologio condivisi con Collection. |
+| [Sources/NXLibrary/Views/Spotlight/SpotlightTopBar.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightTopBar.swift) | Disegna filtri, prompt dei dorsali, batterie e orologio (`StatusItemsView`) condivisi con Collection. |
 | [Sources/NXLibrary/Views/Spotlight/SpotlightInfoView.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightInfoView.swift) | Mostra logo, Play/Options/Favorite, statistiche e stato di porting del gioco selezionato. |
 | [Sources/NXLibrary/Views/Spotlight/SpotlightCardInfoView.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightCardInfoView.swift) | Mostra informazioni e azioni delle card Collection, Surprise, Activity e Add Game. |
 | [Sources/NXLibrary/Views/Spotlight/SpotlightPageSections.swift](../../Sources/NXLibrary/Views/Spotlight/SpotlightPageSections.swift) | Modello della pagina inferiore con dettagli, link e giochi correlati del catalogo; generi e descrizione; la descrizione può venire da Wikipedia (`WikipediaAbout`). |
@@ -802,6 +803,7 @@ Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la ma
 | [Sources/NXLibraryCore/Desktop/DesktopMenus.swift](../../Sources/NXLibraryCore/Desktop/DesktopMenus.swift) | Strisce: strumenti (Menu), modifiche (RT), menu rapido (Home) con `DesktopMenu`, l'ordine delle app aperte (`AppSwitcher`) e la chiusura con seconda A. |
 | [Sources/NXLibraryCore/Desktop/AppStoreListing.swift](../../Sources/NXLibraryCore/Desktop/AppStoreListing.swift) | La scheda della Mac App Store di un'app (`AppStoreLookup`): solo ID del bundle e regione, cache di una settimana, immagini solo dai server di Apple. |
 | [Sources/NXLibraryCore/Desktop/DockAutohide.swift](../../Sources/NXLibraryCore/Desktop/DockAutohide.swift) | Nasconde il Dock con l'opzione di macOS mentre SwiftDeck gira e lo rimette com'era, con un segno per rimediare dopo una chiusura inattesa. |
+| [Sources/NXLibraryCore/Desktop/OpenApps.swift](../../Sources/NXLibraryCore/Desktop/OpenApps.swift) | Quali app sono aperte per la home: processo vivo, una finestra vera e non in chiusura da SwiftDeck; e quali hanno il processo vivo. |
 | [Sources/NXLibraryCore/Desktop/GameLocations.swift](../../Sources/NXLibraryCore/Desktop/GameLocations.swift) | Le posizioni dei giochi oltre alla cartella della libreria: cartelle e app singole, aggiunte senza doppioni e mai un disco intero; le build nxnative restano alla libreria. |
 | [Sources/NXLibraryCore/Desktop/AppFacts.swift](../../Sources/NXLibraryCore/Desktop/AppFacts.swift) | Fatti della pagina di un'app: posizione, se si può disinstallare, sviluppatore dal certificato, categoria. |
 | [Sources/NXLibraryCore/Desktop/SpatialFocus.swift](../../Sources/NXLibraryCore/Desktop/SpatialFocus.swift) | Navigazione spaziale tra i controlli di un'app. |
@@ -814,7 +816,7 @@ Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la ma
 | [Sources/NXLibrary/Services/Desktop/AXFocusWatcher.swift](../../Sources/NXLibrary/Services/Desktop/AXFocusWatcher.swift) | Osservatore AX dell'app in primo piano: focus della tastiera e finestre nuove. |
 | [Sources/NXLibrary/Services/Desktop/AXFocusNavigator.swift](../../Sources/NXLibrary/Services/Desktop/AXFocusNavigator.swift) | Il focus dello stick sinistro: lettura dei controlli della finestra, spostamento, pressione e menu contestuale. |
 | [Sources/NXLibrary/Services/Desktop/MenuCommandReader.swift](../../Sources/NXLibrary/Services/Desktop/MenuCommandReader.swift) | Lettura dei menu dell'app e pressione di un comando o di una scorciatoia. |
-| [Sources/NXLibrary/Services/Desktop/MacAppCatalogModel.swift](../../Sources/NXLibrary/Services/Desktop/MacAppCatalogModel.swift) | Le app del Mac con icone, quelle in esecuzione e le recenti. |
+| [Sources/NXLibrary/Services/Desktop/MacAppCatalogModel.swift](../../Sources/NXLibrary/Services/Desktop/MacAppCatalogModel.swift) | Le app del Mac con icone, quelle in esecuzione, quelle aperte per la home (con una finestra, non in chiusura) e le recenti. |
 | [Sources/NXLibrary/Services/Desktop/DesktopSession.swift](../../Sources/NXLibrary/Services/Desktop/DesktopSession.swift) | La sessione: apertura delle app, pannelli e divisione, app in primo piano, stato disegnato dalla cornice. |
 | [Sources/NXLibrary/Services/Desktop/DesktopSession+Commands.swift](../../Sources/NXLibrary/Services/Desktop/DesktopSession+Commands.swift) | Esecuzione dei comandi del controller: puntatore, focus, tastiera, ruote, ricerca. |
 | [Sources/NXLibrary/Services/Desktop/DesktopInputDriver.swift](../../Sources/NXLibrary/Services/Desktop/DesktopInputDriver.swift) | Lettura del controller a 120 Hz anche in background, tasti per posizione e touchpad. |
@@ -824,7 +826,8 @@ Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la ma
 | [Sources/NXLibrary/Services/Desktop/SystemCursor.swift](../../Sources/NXLibrary/Services/Desktop/SystemCursor.swift) | Nasconde e mostra il puntatore di macOS, anche con un'altra app davanti, e lo nasconde di nuovo nei momenti in cui macOS può mostrarlo da solo. |
 | [Sources/NXLibrary/Views/Desktop/DesktopOverlayView.swift](../../Sources/NXLibrary/Views/Desktop/DesktopOverlayView.swift) | Barra di stato, angoli coperti, suggerimenti a tempo, anello di focus, strisce, tenuta di Indietro e avvisi. |
 | [Sources/NXLibrary/Views/Desktop/CursorArrowView.swift](../../Sources/NXLibrary/Views/Desktop/CursorArrowView.swift) | Il disegno del puntatore grande secondo `CursorStyle` (colore del clic mentre il tasto è premuto), `CursorLook` (stile e tasto premuto) e `LargePointerView`, il contenuto della sua finestra. |
-| [Sources/NXLibrary/Views/Desktop/ControllerBatteryView.swift](../../Sources/NXLibrary/Views/Desktop/ControllerBatteryView.swift) | La batteria del controller nella barra di stato e nella home TV. |
+| [Sources/NXLibrary/Views/Components/StatusItemsView.swift](../../Sources/NXLibrary/Views/Components/StatusItemsView.swift) | Gli elementi di stato della home TV, della barra di Spotlight, della barra sopra le app e del menu rapido sopra un gioco: batteria del controller, batteria del Mac (`BatteryItem`, `BatteryGlyph`) e orologio secondo le impostazioni. |
+| [Sources/NXLibrary/Services/BatteryMonitor.swift](../../Sources/NXLibrary/Services/BatteryMonitor.swift) | Le batterie del Mac (IOKit) e del controller (GameController), rilette a ogni avviso e ogni 30 secondi; nessuna batteria, nessuna icona. |
 | [Sources/NXLibrary/Services/Desktop/SystemVolume.swift](../../Sources/NXLibrary/Services/Desktop/SystemVolume.swift) | Il volume di uscita del Mac (CoreAudio), per il menu rapido. |
 | [Sources/NXLibrary/Services/Desktop/MacPower.swift](../../Sources/NXLibrary/Services/Desktop/MacPower.swift) | Stop del Mac, dal menu rapido e dalle pillole Power del menu. |
 | [Sources/NXLibrary/Views/Desktop/DesktopStripView.swift](../../Sources/NXLibrary/Views/Desktop/DesktopStripView.swift) | La striscia di caselle delle strisce (strumenti, modifiche, menu rapido). |
@@ -1001,6 +1004,7 @@ Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la ma
 | [Tests/ArcanePortingTests/StorageManagerTests.swift](../../Tests/ArcanePortingTests/StorageManagerTests.swift) | Misure per gioco, cache condivise e nascoste, pulizia selettiva, protezione di app/sorgenti/symlink, file incoerenti e volumi/cartelle non disponibili. |
 | [Tests/NXLibraryCoreTests/ThemePickerTests.swift](../../Tests/NXLibraryCoreTests/ThemePickerTests.swift) | Navigazione della griglia, tab e selezione degli sfondi. |
 | [Tests/NXLibraryCoreTests/CursorStyleTests.swift](../../Tests/NXLibraryCoreTests/CursorStyleTests.swift) | Aspetto del puntatore: valori predefiniti, passi che ricominciano, colori dei clic, decodifica tollerante, impostazioni e reset, altezza e simmetria della freccia. |
+| [Tests/NXLibraryCoreTests/StatusItemsTests.swift](../../Tests/NXLibraryCoreTests/StatusItemsTests.swift) | Orologio a 12 e 24 ore e data nella lingua della regione, impostazioni tolleranti e reset, toni della batteria e lettura delle fonti di alimentazione, app aperte solo con una finestra e mai in chiusura. |
 | [Tests/ArcanePortingTests/ToolchainGateCopyTests.swift](../../Tests/ArcanePortingTests/ToolchainGateCopyTests.swift) | Testi del gate per Metal certificato, precedente, successivo e altre cause di blocco. |
 | [Tests/ArcanePortingTests/ToolchainRequirementsTests.swift](../../Tests/ArcanePortingTests/ToolchainRequirementsTests.swift) | Versioni minime e identificativi degli asset Metal da scaricare. |
 | [Tests/ArcanePortingTests/UpstreamCheckerTests.swift](../../Tests/ArcanePortingTests/UpstreamCheckerTests.swift) | Changelog HTTP, cache e gestione degli errori del provider. |
@@ -1125,7 +1129,6 @@ Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la ma
 | [Resources/Selene/Fonts/MaterialIcons-LICENSE.txt](../../Resources/Selene/Fonts/MaterialIcons-LICENSE.txt) | Licenza del font Material Icons incluso. |
 | [Resources/Selene/NOTICE.txt](../../Resources/Selene/NOTICE.txt) | Attribuzioni delle risorse Selene incluse. |
 | [Resources/Brands/SteamLogo.png](../../Resources/Brands/SteamLogo.png) | Logo Steam inverso dalle linee guida Valve, inalterato; attribuzione in `NOTICE`. |
-| [Resources/Brands/BuyMeACoffee.png](../../Resources/Brands/BuyMeACoffee.png) | Icona gialla dal kit ufficiale Buy Me a Coffee per il pulsante di sostegno; attribuzione in `NOTICE`. |
 | [Resources/Selene/NOTICE-palettes.txt](../../Resources/Selene/NOTICE-palettes.txt) | Attribuzioni delle palette incluse con esse. |
 | [Resources/Selene/Sounds/Boot.wav](../../Resources/Selene/Sounds/Boot.wav) | Cue sonoro incluso per l’avvio. |
 | [Resources/Selene/Sounds/Key.wav](../../Resources/Selene/Sounds/Key.wav) | Cue sonoro incluso per la pressione dei tasti. |
@@ -1146,6 +1149,7 @@ Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la ma
 | [docs/media/demo-cursor.webp](../media/demo-cursor.webp) | Clip del puntatore: personalizzazione nel tema, poi clic sopra un'app (anche [MP4](../media/demo-cursor.mp4)). |
 | [docs/media/demo-cursor.mp4](../media/demo-cursor.mp4) | La stessa clip in H.264 1280×720. |
 | [docs/media/cursor-style.webp](../media/cursor-style.webp) | Il passo del puntatore nella schermata Tema. |
+| [docs/media/battery-status.webp](../media/battery-status.webp) | La batteria del Mac nei suoi tre aspetti: in carica, a batteria e sotto il 20 %. |
 | [docs/media/demo-quick-menu.webp](../media/demo-quick-menu.webp) | Clip del menu rapido sopra un gioco a tutto schermo. |
 | [docs/media/demo-quick-menu.mp4](../media/demo-quick-menu.mp4) | La stessa clip in H.264 1280×720. |
 | [docs/media/quick-menu.webp](../media/quick-menu.webp) | Il menu rapido sopra un gioco, fermo. |

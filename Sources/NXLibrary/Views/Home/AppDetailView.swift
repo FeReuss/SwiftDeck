@@ -34,7 +34,10 @@ struct AppDetailView: View {
     }
 
     private var app: MacApp { model.app }
+    /// Its process is alive: it must be closed before it is uninstalled.
     private var isRunning: Bool { macApps.running.contains(app.bundleID) }
+    /// Open on the home's terms (a window to return to): Return to app.
+    private var isOpen: Bool { macApps.open.contains(app.bundleID) }
     private var isPinned: Bool { settings.settings.tvPinnedApps.contains(app.bundleID) }
 
     private var actions: [Action] {
@@ -43,7 +46,7 @@ struct AppDetailView: View {
 
     private func title(_ action: Action) -> String {
         switch action {
-        case .open: return isRunning ? L10n.text("Return to app") : L10n.text("Open")
+        case .open: return isOpen ? L10n.text("Return to app") : L10n.text("Open")
         case .pin: return isPinned ? L10n.text("Remove from Apps") : L10n.text("Add to Apps")
         case .uninstall: return L10n.text("Uninstall")
         }
@@ -207,7 +210,7 @@ struct AppDetailView: View {
         message = nil
         switch action {
         case .open:
-            if isRunning { desktop.activate(bundleID: app.bundleID) } else { desktop.open(app) }
+            if isOpen { desktop.activate(bundleID: app.bundleID) } else { desktop.open(app) }
         case .pin:
             var pinned = settings.settings.tvPinnedApps
             if let index = pinned.firstIndex(of: app.bundleID) { pinned.remove(at: index) } else { pinned.append(app.bundleID) }

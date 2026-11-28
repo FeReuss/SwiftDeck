@@ -107,11 +107,8 @@ struct DesktopOverlayView: View {
             }
             Spacer()
             Text(session.pointerMode.title).font(.system(size: 12)).foregroundColor(SeleneTheme.ink60)
-            ControllerBatteryView(size: 12)
-            TimelineView(.everyMinute) { context in
-                Text(context.date, format: .dateTime.hour().minute()).font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(SeleneTheme.ink)
-            }
+            StatusItemsView(settings: settings, battery: 11, spacing: 10)
+                .font(.system(size: 13, weight: .semibold))
         }
         .padding(.horizontal, 14)
     }
@@ -144,6 +141,15 @@ struct DesktopOverlayView: View {
                           armed: armedText(menu.armed))
                     if let volume = session.volume {
                         VolumeBar(level: volume).position(x: area.midX, y: area.midY - 150)
+                    }
+                    if session.isGameInFront {
+                        // A full-screen game has no status bar: the time and the batteries show over it here.
+                        StatusItemsView(settings: settings, battery: 17, spacing: 14)
+                            .font(.system(size: 20, weight: .semibold))
+                            .padding(.horizontal, 18).padding(.vertical, 10)
+                            .background(Capsule().fill(Color.black.opacity(0.75)))
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                            .padding(.top, 28).padding(.trailing, 32)
                     }
                 }
             }

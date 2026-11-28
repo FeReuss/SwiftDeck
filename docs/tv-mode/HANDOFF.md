@@ -4,11 +4,11 @@ Léelo antes de seguir. Los pedidos, la arquitectura y la filosofía de botones 
 
 ## Estado (28 nov 2026)
 
-**Nada está validado del todo.** Cuarta ronda (28 nov, pedidos 35–38 de PLAN.md, release 0.3.1): cursor nuevo y personalizable, teclado en las pantallas de SwiftDeck y cursor de SwiftDeck siempre encima del de macOS; compila, pasa todas las pruebas automáticas, está publicada e instalada en `~/Applications/SwiftDeck Dev.app`, y **espera su prueba manual** (pasos 53–62). Primera ronda: el maintainer dijo "parece funcionar" y pidió la segunda ronda (pedidos 15–27 de PLAN.md); tras probarla pidió la tercera (pedidos 28–34: selector del split en la mitad libre, juego sin mando bajo el menú rápido, ubicaciones de juegos, botones de los diálogos, leyenda fija, Atrás 3 s, trackpad → modo cursor). La tercera compila, pasa todas las pruebas automáticas y está instalada, pero **espera su prueba manual** (pasos 44–50 y el 11 y el 12 revisados).
+**Nada está validado del todo.** Quinta ronda (28 nov, pedidos 39–43 de PLAN.md, release 0.3.2): apps cerradas que se ven cerradas al momento, batería del Mac y reloj configurable, división apilada sin barras de título cruzadas y Acerca de sin el botón de sostener; compila, pasa todas las pruebas automáticas, está publicada e instalada en `~/Applications/SwiftDeck Dev.app`, y **espera su prueba manual** (pasos 63–72). Cuarta ronda (pedidos 35–38, release 0.3.1): cursor nuevo y personalizable, teclado en las pantallas de SwiftDeck y cursor de SwiftDeck siempre encima del de macOS, **pendiente de prueba** (pasos 53–62). Primera ronda: el maintainer dijo "parece funcionar" y pidió la segunda ronda (pedidos 15–27 de PLAN.md); tras probarla pidió la tercera (pedidos 28–34: selector del split en la mitad libre, juego sin mando bajo el menú rápido, ubicaciones de juegos, botones de los diálogos, leyenda fija, Atrás 3 s, trackpad → modo cursor). La tercera compila, pasa todas las pruebas automáticas y está instalada, pero **espera su prueba manual** (pasos 44–50 y el 11 y el 12 revisados).
 
 | Pieza | Estado |
 |---|---|
-| Repositorio | Público en https://github.com/FeReuss/SwiftDeck (rama `main`, con la historia de upstream debajo). Releases 0.3.0 y 0.3.1 con el `.app` firmado ad hoc, sin notarizar. |
+| Repositorio | Público en https://github.com/FeReuss/SwiftDeck (rama `main`, con la historia de upstream debajo). Releases 0.3.0, 0.3.1 y 0.3.2 con el `.app` firmado ad hoc, sin notarizar. |
 | Marca | SwiftDeck Frontend / SwiftDeck. App de desarrollo: `~/Applications/SwiftDeck Dev.app` (bundle ID `local.nxlibrary.development`, el de siempre). |
 | Pruebas automáticas | `swift test` verde en Core y Porting; `Tests/CatalogAppChecks/run_*.py` verdes; controles de publicación y de traducciones verdes; build release sin avisos. Render a PNG de la tira, el desbordamiento de la tira y el cursor grande revisados a ojo. |
 | Traducciones | 104 textos nuevos de TV en 7 idiomas; 77 textos con la marca pasaron de "Arcane" a "SwiftDeck" en los 7 idiomas. |
@@ -88,6 +88,16 @@ Preparación:
 | 60 | Menú → Tema → fondos → una fuente online → campo de búsqueda (o Ajustes → Inicio → Formatos regionales) | Al enfocarse el campo con un mando conectado sube el **teclado en pantalla** sobre SwiftDeck, con sus pistas abajo (Escribir, Borrar, Espacio, Intro, Cerrar). A escribe en el campo, B borra, □ espacio, L1/R1 mueven el cursor de texto, R2 envía (busca) y lo cierra. △ o Vista lo cierran y no vuelve a subir solo en ese campo; Vista sobre el campo lo abre otra vez. |
 | 61 | Un campo en la mitad de abajo de la pantalla | El teclado se coloca arriba para no tapar el campo. |
 | 62 | Buscar un juego (mantener Vista) y Ajustes → Buscar | Siguen con su propio teclado como antes: no aparecen dos teclados. Con Ajustes → Modo TV → Teclado en campos de texto apagado, el teclado de SwiftDeck no sube solo (Vista sigue abriéndolo). |
+| 63 | Abrir Chrome desde SwiftDeck → mantener △ 3 s (o menú rápido → Cerrar) → volver al inicio | Chrome aparece **cerrado al momento**: su ficha dice "Abrir", no "Volver a la app", y sin el punto de abierta, aunque el proceso tarde en salir. A en Abrir lo abre de nuevo (si aún estaba saliendo, espera unos segundos a que termine) con su ventana colocada. |
+| 64 | Chrome (o Música) con todas sus ventanas cerradas pero la app aún abierta → inicio | La ficha dice "Abrir"; A abre una ventana nueva y la coloca. Con una ventana abierta (también minimizada) dice "Volver a la app" y la trae. |
+| 65 | Ficha de una app sin ventanas pero con el proceso vivo → Desinstalar | Sigue pidiendo cerrarla antes ("Close the app before uninstalling it"). |
+| 66 | Inicio TV (Mac con batería, desenchufado) | Arriba a la derecha: mando (si es inalámbrico) con su pila y su %, la **pila del Mac** rellena con el color de texto del tema y su % al lado, y el reloj. Por debajo del 20 % la pila y el % del Mac van en rojo. |
+| 67 | Enchufar el cargador | En segundos la pila del Mac pasa a **verde con un rayo** (verde del tema); al desenchufar vuelve. El % cambia solo a medida que carga o descarga, sin quedarse fijo (máximo 30 s de retraso, normalmente al momento). |
+| 68 | Ajustes → Apariencia → Formato del reloj (Automático, 12 horas, 24 horas) y El reloj muestra (Solo la hora, Hora y fecha) | El reloj del inicio, de la barra de Spotlight/Colección y de la barra sobre las apps cambia al momento: "9:41 a. m." / "21:41", y con fecha "sáb, 28 nov 9:41". Restablecer Apariencia lo devuelve a Automático y Solo la hora. |
+| 69 | Un juego a pantalla completa → Home | Sobre el juego, arriba a la derecha, una cápsula con las baterías y la hora mientras el menú rápido está abierto; al cerrarlo desaparece. |
+| 70 | Un Mac sin batería (Mac mini, iMac) | No aparece ninguna pila del Mac; el resto igual. |
+| 71 | Pantalla dividida → Menú → Girar división (apilado) con dos apps con barra de título simple (TextEdit, Notas) | La app de abajo conserva su barra de título dentro de su mitad y **no tapa** la parte baja de la de arriba; la de arriba la esconde bajo la barra de estado como antes. Lado a lado, igual que siempre. |
+| 72 | Ajustes → Acerca de | Ya no está el botón de la taza de café; los créditos empiezan por **NX Library** (bium), que abre su repositorio. |
 
 Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
@@ -95,6 +105,8 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
 - **Cursor oculto en segundo plano**: usa la propiedad privada del window server `SetsCursorInBackground` (buscada en tiempo de ejecución). Si macOS la ignora, el cursor del sistema solo se oculta con SwiftDeck delante y se verán los dos cursores.
 - **Volver a ocultar el cursor de macOS** (`SystemCursor.reassert`: un mostrar + ocultar seguidos) se hace solo en momentos sueltos (tras un clic, al cambiar de app o de Space, al reaparecer el cursor grande). No se ha podido comprobar sin la pantalla del maintainer si macOS llega a mostrar su cursor en esos momentos, ni si el par produce un parpadeo de un fotograma; si se ve parpadear, es lo primero que mirar.
+- **Apps abiertas por ventanas**: `OpenApps` cuenta una app como abierta si el window server lista una ventana suya normal (capa 0, visible, de al menos 50 pt). Una app que guarde una ventana invisible grande seguiría saliendo como abierta; una con todas las ventanas en otro escritorio cuenta (la lista incluye todas). La lectura no pide el permiso de Grabación de pantalla (solo dueño, capa, tamaño y opacidad).
+- **Divisón apilada con apps de altura mínima grande**: si una app no puede encogerse a media pantalla (unos 520 pt), su ventana se sale de su mitad; eso no lo corrige el cambio de las barras de título.
 - **Teclado de SwiftDeck**: escribe por `insertText` en el editor de campo de AppKit; los campos de SwiftUI lo reciben como escritura normal. Un campo seguro (contraseña) o un campo de un panel nativo (Abrir/Guardar) queda fuera: en los paneles el mando hace de ratón.
 - **Ratón real**: se distingue del cursor del mando por la marca `SystemEventPoster.marker` en los eventos sintéticos. Si macOS no la conserva, el cursor del sistema se mostraría al mover con el stick: revisar `DesktopSession.configure`.
 - **Dock**: SwiftDeck cambia la preferencia `com.apple.dock autohide` y reinicia el Dock (`killall Dock`); la devuelve al salir y, tras un cierre inesperado, al siguiente arranque. Si se desactiva Modo TV, también se devuelve.
@@ -108,11 +120,11 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
 ## Siguientes pasos
 
-0. Validar la cuarta ronda (pasos 53–62).
+0. Validar la quinta ronda (pasos 63–72) y la cuarta (53–62).
 1. Confirmar con el maintainer la receta 11 de `docs/working-on-it/conventions.md` (reglas del área Desktop), escrita como propuesta.
 
 2. Validación manual del resto de la tabla; corregir lo que falle en su capa.
-3. Decidir con el maintainer si SwiftDeck se actualiza solo desde https://github.com/FeReuss/SwiftDeck (`AppUpdate.defaultRepository`; hoy `nil`, sin actualizaciones automáticas). El repositorio y las releases 0.3.0 y 0.3.1 ya están publicados.
+3. Decidir con el maintainer si SwiftDeck se actualiza solo desde https://github.com/FeReuss/SwiftDeck (`AppUpdate.defaultRepository`; hoy `nil`, sin actualizaciones automáticas). El repositorio y las releases 0.3.0, 0.3.1 y 0.3.2 ya están publicados.
 4. M7 de PLAN.md.
 
 ## Mapa rápido del código
@@ -130,6 +142,8 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 | Ejecución de comandos | `Services/Desktop/DesktopSession+Commands.swift` |
 | Apps abiertas, división, app al frente, cursor del sistema | `Services/Desktop/DesktopSession.swift`, `SystemCursor.swift` |
 | Panel sobre las apps y cursor grande | `Services/Desktop/DesktopOverlayController.swift`, `Views/Desktop/DesktopOverlayView.swift`, `Views/Desktop/CursorArrowView.swift` |
+| Baterías y reloj | Core `Selene/StatusItems.swift` (`ClockText`, `BatteryStatus`), `Services/BatteryMonitor.swift`, `Views/Components/StatusItemsView.swift` |
+| Apps abiertas para la home | Core `Desktop/OpenApps.swift`, `MacAppCatalogModel` (`running`, `open`, `noteClosing`), `DesktopSession.open/activate/quit` |
 | Aspecto del cursor (estilo, forma) y su paso en Tema | Core `CursorStyle.swift` (`CursorStyle`, `CursorArrowGeometry`), `Views/Theme/ThemePickerView+CursorStep.swift`, `AppRouter.openThemePicker(at:)` |
 | Teclado en las pantallas de SwiftDeck | `ViewModels/ShellKeyboardModel.swift`, `Views/Shell/ShellKeyboardLayer.swift`, entrada en `AppShellView+Startup` (`onAction`) |
 | Dock, vibración | `Services/Desktop/DockAutohide.swift`, `ControllerHaptics.swift` |

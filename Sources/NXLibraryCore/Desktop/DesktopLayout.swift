@@ -68,9 +68,15 @@ public enum DesktopLayout {
         CGRect(x: rect.minX, y: mainHeight - rect.maxY, width: rect.width, height: rect.height)
     }
 
+    /// Whether a pane (AppKit) starts at the top of the app area, right under SwiftDeck's status bar: only there can
+    /// a window's title bar ride above it. The lower pane of a stacked split would push its bar into the upper one.
+    public static func tucksTitleBar(pane: CGRect, area: CGRect) -> Bool {
+        pane.maxY >= area.maxY - 1
+    }
+
     /// A window frame (AX) whose plain title bar of `titleBar` points rides above the pane, under the shell's top
     /// margin, so the pane shows only the window's content: the "borderless" look. Nil when `titleBar` is not a
-    /// plain title bar.
+    /// plain title bar. Only for a pane that `tucksTitleBar`.
     public static func concealingTitleBar(pane axPane: CGRect, titleBar: CGFloat) -> CGRect? {
         guard titleBar > 0, titleBar <= maxPlainTitleBar else { return nil }
         return CGRect(x: axPane.minX, y: axPane.minY - titleBar, width: axPane.width, height: axPane.height + titleBar)

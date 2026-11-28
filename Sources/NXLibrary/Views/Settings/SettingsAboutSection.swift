@@ -13,11 +13,9 @@ struct SettingsAboutSection: View {
     let onActions: ([SettingsRowAction]) -> Void
 
     @State private var didCopyDiagnostics = false
-    private static let supportTitle = "Support Arcane"
-    private static let supportArtwork = Bundle.main.url(forResource: "BuyMeACoffee", withExtension: "png",
-                                                        subdirectory: "Brands").flatMap(NSImage.init(contentsOf:))
 
     private let credits: [(name: String, role: String, url: String)] = [
+        ("NX Library", L10n.text("The app SwiftDeck is built on, by bium (MIT)"), "https://github.com/Bium23/NxLibrary"),
         ("seedds", "nxnative engine, NVN/Metal host and ARM64 rewriter", "https://github.com/seedds/nxnative"),
         ("d2r-mobile", L10n.text("Foundational native execution architecture"), "https://github.com/jhaizhou-ops/d2r-mobile"),
         ("Ryujinx Team", L10n.text("Maxwell shader translator and SPIR-V generator"), "https://github.com/Ryujinx/Ryujinx"),
@@ -64,8 +62,6 @@ struct SettingsAboutSection: View {
                 .id("selene-row-Copy diagnostics")
                 .accessibilityHint(L10n.text("A report for an issue: versions, setup and the last porting. No keys."))
             }
-
-            supportButton
 
             SelenePanel(L10n.text("Credits")) {
                 LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
@@ -179,42 +175,6 @@ struct SettingsAboutSection: View {
         .onChange(of: viewModel.runningGameCount) { publishActions() }
     }
 
-    private var supportButton: some View {
-        Button(action: openSupportPage) {
-            SelenePanel {
-                HStack(spacing: canvas.u(14)) {
-                    if let artwork = Self.supportArtwork {
-                        Image(nsImage: artwork)
-                            .resizable()
-                            .interpolation(.high)
-                            .scaledToFit()
-                            .frame(width: canvas.u(44), height: canvas.u(44))
-                            .clipShape(RoundedRectangle(cornerRadius: canvas.u(9), style: .continuous))
-                            .accessibilityHidden(true)
-                    }
-                    VStack(alignment: .leading, spacing: canvas.u(4)) {
-                        Text(L10n.text(Self.supportTitle, context: localization))
-                            .seleneFont(19, .semibold)
-                            .foregroundColor(SeleneTheme.ink)
-                        Text(L10n.text("Optional contributions support development and maintenance.", context: localization))
-                            .seleneFont(14)
-                            .foregroundColor(SeleneTheme.ink75)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    Spacer(minLength: canvas.u(8))
-                    Image(systemName: "arrow.up.right")
-                        .seleneFont(16, .semibold)
-                        .foregroundColor(SeleneTheme.glyph)
-                        .accessibilityHidden(true)
-                }
-            }
-            .contentShape(RoundedRectangle(cornerRadius: SeleneTheme.cardRadius, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .seleneRowFocus(focusedRowTitle == Self.supportTitle, radius: SeleneTheme.cardRadius)
-        .id("selene-row-\(Self.supportTitle)")
-    }
-
     private func copyDiagnostics() {
         viewModel.copyDiagnostics()
         didCopyDiagnostics = true
@@ -227,7 +187,6 @@ struct SettingsAboutSection: View {
                               isEnabled: action.enabled, activate: action.perform)
         }
         actions.append(.init(id: "diagnostics", title: "Copy diagnostics", activate: copyDiagnostics))
-        actions.append(.init(id: "support", title: Self.supportTitle, activate: openSupportPage))
         actions += credits.map { credit in
             SettingsRowAction(id: "credit-\(credit.name)", title: credit.name) {
                 if let url = URL(string: credit.url) { NSWorkspace.shared.open(url) }
@@ -317,12 +276,6 @@ struct SettingsAboutSection: View {
             return date.formatted(.dateTime.day().month(.abbreviated).year().locale(L10n.context.formatLocale))
         }
         return "local"
-    }
-
-    private func openSupportPage() {
-        if let url = URL(string: "https://buymeacoffee.com/bium") {
-            NSWorkspace.shared.open(url)
-        }
     }
 
     private func openProjectDocs() {

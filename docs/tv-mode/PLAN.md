@@ -66,6 +66,16 @@ Cuarta ronda (28 nov 2026, tras publicar la 0.3.0):
 | 37 | El teclado solo se podía usar en apps externas; poder llamarlo también en SwiftDeck | `ShellKeyboardModel` + `ShellKeyboardLayer`: el mismo teclado escribe en el campo de texto de SwiftDeck que tenga el foco (por el sistema de texto de AppKit). Se abre solo al enfocar un campo con un mando conectado y con Vista sobre un campo; Buscar un juego y Buscar en Ajustes conservan el suyo. |
 | 38 | A veces el cursor de SwiftDeck se dibujaba debajo del de macOS; que siempre esté encima | El cursor de macOS se dibuja siempre sobre cualquier ventana, así que la solución es que nunca se vean los dos: manda el último dispositivo usado (el mando lo recupera al instante; antes un ratón real lo retenía 3 s), el de macOS también se oculta sobre los diálogos propios de SwiftDeck, se vuelve a ocultar tras un clic, un cambio de app o de Space (`SystemCursor.reassert`), y la ventana del cursor sube al nivel de las tecnologías asistivas, sobre menús contextuales y avisos. |
 
+Quinta ronda (28 nov 2026, tras la 0.3.1):
+
+| # | Pedido | Respuesta |
+|---|---|---|
+| 39 | Al cerrar una app (Chrome) SwiftDeck tarda en mostrarla cerrada: sigue "Volver a la app" y no deja abrirla | "Abierta" pasa a ser `OpenApps.open`: proceso vivo, con al menos una ventana (lista del window server) y sin estar cerrándola SwiftDeck. Cerrar desde SwiftDeck la marca al momento; abrirla mientras sale espera hasta 5 s a que termine. Abrir y Volver reabren la app como el Dock, así Chrome sin ventanas abre una. |
+| 40 | Batería en la pantalla principal (rayo y verde cargando, porcentaje y blanco descargando, rojo bajo 20 %), también sobre los juegos a pantalla completa, con colores del tema; reloj 12/24 h y solo hora u hora y fecha; sin icono en un Mac sin batería | `StatusItemsView` (mando, Mac, reloj) en el inicio TV, la barra de Spotlight/Collection, la barra sobre las apps y una cápsula sobre un juego con el menú rápido. `BatteryGlyph` + porcentaje al lado (dentro de la pila no se leía a tamaño pequeño). Ajustes → Apariencia → Formato del reloj y El reloj muestra. |
+| 41 | El indicador de batería anterior se quedaba fijo en un número | `BatteryMonitor` relee a cada aviso de IOKit y del mando (KVO) y cada 30 s, en vez de leer dentro de un `TimelineView` de un minuto. |
+| 42 | La pantalla dividida apilada no se divide bien comparada con lado a lado | La barra de título solo se esconde bajo la barra de estado en los paneles que la tocan (`DesktopLayout.tucksTitleBar`): antes el panel de abajo subía su barra ~28 pt dentro del de arriba. |
+| 43 | Quitar el botón de contribuir (taza de café) de Ajustes y añadir NX Library a los agradecimientos | Botón y su imagen fuera; NX Library de bium encabeza los créditos de Acerca de. |
+
 ## 2. Arquitectura
 
 | Capa | Dónde | Qué |
@@ -135,6 +145,7 @@ En un juego SwiftDeck solo escucha **Home** (y la combinación Vista + Menú).
 | **M9 – Tercera tanda** | Dock testeable, "Para empezar", juegos de Mac en Juegos (sin launchers), Atrás por botón de ventana, desplazamiento al borde, sonidos de las tiras, cierre forzado de juegos, README, suspender el Mac, batería del mando, volumen, cursor automático, diálogos propios con el mando, teclado en Buscar un juego y en Ajustes, saltos por letra, pista de L3, reordenar apps fijadas, intercambiar lados, icono propio | código en esta rama, pendiente de validación |
 | **M10 – Tercera ronda** | Pedidos 28–34 | código en esta rama, pendiente de validación |
 | **M11 – Cuarta ronda** | Pedidos 35–38 (cursor nuevo y personalizable, teclado en SwiftDeck, cursor siempre encima); release 0.3.1 | código publicado, pendiente de validación |
+| **M12 – Quinta ronda** | Pedidos 39–43 (apps cerradas al momento, baterías y reloj, split apilado, Acerca de); release 0.3.2 | código publicado, pendiente de validación |
 | **M7 – Pulido** | Canal de actualizaciones propio si se publica; Atrás por app donde ni ⌘[ ni un botón Atrás sirvan. Teclado radial: descartado salvo petición (la rueda de herramientas no convenció) | propuesto |
 
 ## 5. Criterios de aceptación (manuales)
