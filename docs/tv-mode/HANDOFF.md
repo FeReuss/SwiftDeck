@@ -91,7 +91,7 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 - **Barra de título**: las ventanas con barra simple se suben bajo la barra de estado; si macOS no lo permite en alguna app, se verá parte de la barra.
 - **Ficha de app**: la consulta a la Mac App Store envía el bundle ID y la región (nada para apps de macOS); se guarda una semana en `Caches/NXLibrary-Development/appstore`.
 - **Campos de contraseña**: macOS puede bloquear el texto sintético con la entrada segura activa. Por probar.
-- **CI en GitHub**: el workflow del upstream usa un runner propio (`runs-on: xcode-27`); en un fork se quedaría en cola.
+- **CI en GitHub**: corre en runners alojados (Ubuntu para los controles de publicación, `macos-26` para Swift). El `macos-26` de GitHub aún trae Xcode 26.6 y el código necesita 27.2: los pasos de Swift se saltan con un aviso hasta que la imagen lo tenga; mientras tanto `swift test` se corre en local (también lo hace `release.sh`).
 
 ## Siguientes pasos
 

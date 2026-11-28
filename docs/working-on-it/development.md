@@ -86,7 +86,7 @@ For manual setup checks on an existing account, use **Settings → Start-up → 
 
 ### Continuous integration
 
-The [Checks workflow](../../.github/workflows/ci.yml) runs the publication checks and their regressions on a hosted Ubuntu machine, and Swift tests, all `Tests/CatalogAppChecks/run_*.py` headless regressions, development-app packaging and signature verification on GitHub's hosted `macos-26` runner with its newest Xcode. Every machine is discarded after its job, so pull requests from forks run the same jobs. The checkout action is pinned, repository permissions are read-only and credentials are not retained by checkout. It does not publish releases or run the UI, games or engine builds.
+The [Checks workflow](../../.github/workflows/ci.yml) runs the publication checks and their regressions on a hosted Ubuntu machine, and Swift tests, all `Tests/CatalogAppChecks/run_*.py` headless regressions, development-app packaging and signature verification on GitHub's hosted `macos-26` runner when it has Xcode 27.2 or later; until the runner image has it, those steps are skipped with a notice and run locally instead. Every machine is discarded after its job, so pull requests from forks run the same jobs. The checkout action is pinned, repository permissions are read-only and credentials are not retained by checkout. It does not publish releases or run the UI, games or engine builds.
 
 The engine-log-fragment test skips when `~/nxnative` is absent. A private CI run completed with **703 Swift tests reported: 702 passed and one skipped**, plus five Python checks. It verifies frontend packaging without the bundled game runtime; it does not replace the runtime check or the engine compatibility gate.
 
