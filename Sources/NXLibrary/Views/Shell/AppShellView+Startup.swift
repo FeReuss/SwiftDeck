@@ -68,9 +68,12 @@ extension AppShellView {
         }
         updater.checkAtLaunch(enabled: settings.settings.checkAppUpdatesAtLaunch)
         installGestureKeyMonitor()
-        GameControllerService.shared.onAction = { [weak viewModel, weak router] action in
+        startTVMode()
+        GameControllerService.shared.onAction = { [weak viewModel, weak router, desktop] action in
             guard let viewModel, let router else { return }
             guard !nativeMenus.isTracking, !nativeDialogOwnsInput else { return }
+            // SwiftDeck holds a game under the quick menu: it is the active app, but the controller is the menu's.
+            guard desktop.heldGame == nil else { return }
             if viewModel.showSetupCheck {
                 // The Setup check owns the controller; Menu does nothing there (as in Selene).
                 NotificationCenter.default.post(name: .nxSetupCheckGamepadAction, object: action)
@@ -101,6 +104,15 @@ extension AppShellView {
                 updateOfferInput(action)
                 return
             }
+            if action == .home {
+                // TV mode's Home, as the mode itself was read at launch, over the menu and the search; Game options
+                // keep it until they close. Without TV mode Home does nothing.
+                guard GameControllerService.shared.tvMode, !viewModel.isGameOptionsOpen else { return }
+                router.closeMenu()
+                router.isSearchPresented = false
+                router.showTVHome()
+                return
+            }
             if router.isMenuPresented {
                 menuInput(action)
                 return
@@ -122,6 +134,30 @@ extension AppShellView {
                 return
             }
             switch router.route {
+            case .home:
+                if action == .menu {
+                    router.isMenuPresented = true
+                } else {
+                    NotificationCenter.default.post(name: .nxTVHomeGamepadAction, object: action)
+                }
+            case .apps:
+                if action == .menu {
+                    router.isMenuPresented = true
+                } else {
+                    NotificationCenter.default.post(name: .nxAppLauncherGamepadAction, object: action)
+                }
+            case .appDetail:
+                if action == .menu {
+                    router.isMenuPresented = true
+                } else {
+                    NotificationCenter.default.post(name: .nxAppDetailGamepadAction, object: action)
+                }
+            case .gameLocations:
+                if action == .menu {
+                    router.isMenuPresented = true
+                } else {
+                    NotificationCenter.default.post(name: .nxGameLocationsGamepadAction, object: action)
+                }
             case .library:
                 NotificationCenter.default.post(name: .nxSpotlightGamepadAction, object: action)
             case .collection:

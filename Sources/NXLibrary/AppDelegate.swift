@@ -1,4 +1,5 @@
 import AppKit
+import GameController
 import NXLibraryCore
 import OSLog
 
@@ -13,12 +14,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         SeleneFonts.register()
+        // TV mode reads the controller while other apps are in front; the framework wants this before any
+        // controller connects. Harmless without TV mode: the library's screens drop input while SwiftDeck is not
+        // in front (`GameControllerService`).
+        GCController.shouldMonitorBackgroundEvents = true
     }
 
     /// A release copy still called "NX Library.app" takes its current name on its way out
     /// (`AppBundleRename`); a failure is logged and never holds up quitting.
     func applicationWillTerminate(_ notification: Notification) {
         Self.settingsStore?.flushPendingSelection()
+        // TV mode hid the Dock and macOS's pointer for its session: both come back.
+        DockAutohide.system.restore()
+        MainActor.assumeIsolated {
+            SystemCursor.show()
+            AXFocusWatcher.releaseBrowsers()
+        }
         let bundle = Bundle.main.bundleURL
         guard let target = AppBundleRename.target(
             bundleURL: bundle,

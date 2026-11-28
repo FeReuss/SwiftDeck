@@ -32,6 +32,7 @@ Il [README](../../README.md) è la guida d'uso; la [guida di sviluppo](../workin
 - [Spazio su disco](#spazio-su-disco)
 - [Artwork, metadati e voti](#artwork-metadati-e-voti)
 - [Interfaccia Selene e input](#interfaccia-selene-e-input)
+- [Modalità TV](#modalità-tv)
 - [Dati su disco](#dati-su-disco)
 - [Aggiornamenti e distribuzione](#aggiornamenti-e-distribuzione)
 - [Verifica e manutenzione](#verifica-e-manutenzione)
@@ -269,7 +270,7 @@ Regole della barra:
 - I componenti Settings risolvono le etichette alla presentazione e mantengono i rowID originali; le righe con i nomi dei giochi usano i titoli così come sono. Search confronta anche i testi tradotti.
 - I testi upstream noti di `launcher.json` si localizzano solo nella presentazione; valori e note sconosciute tengono il testo upstream.
 - Il nome dell'app, "Arcane", sta in `AppIdentity.name` e non si traduce: le viste che mostrano solo il nome lo leggono da lì, e il catalogo non contiene più il vecchio nome. Bundle ID, cartelle dei dati, chiavi delle preferenze e segni `.nxlibrary-*` tengono il nome storico, perché cambiarli separerebbe i dati di chi aggiorna.
-- Ogni richiesta di rete si presenta con `AppIdentity.userAgent()`, cioè `Arcane/<versione> (macOS; +https://github.com/Bium23/NxLibrary)`.
+- Ogni richiesta di rete si presenta con `AppIdentity.userAgent()`, cioè `SwiftDeck/<versione> (macOS; +https://github.com/FeReuss/SwiftDeck)`.
 - **Open project docs** in About apre `AppIdentity.documentationPage`, il README online, nel browser predefinito: è la guida per i giocatori e si apre su ogni Mac, senza dipendere da dove sta il codice sorgente.
 
 **Start-up.**
@@ -721,6 +722,28 @@ Prove e misure di queste scelte: [docs/history/reviews/2026-11-16-ratings-metada
 - `HoldDetector` e i modelli di focus rendono verificabili mapping e navigazione.
 - `SoundEffectService` risolve i cue tramite `SeleneImporter` e applica volume e attivazione.
 
+## Modalità TV
+
+Piano, filosofia dei tasti e stato della validazione sono in [docs/tv-mode/](../tv-mode/PLAN.md) (in spagnolo); qui la mappa del codice.
+
+- Il fork si chiama **SwiftDeck** (`AppIdentity.name`, `fullName` "SwiftDeck Frontend"); i nomi interni e gli identificatori dei bundle restano quelli di Arcane perché scelgono codice e dati. `AppUpdate.defaultRepository` è nil: SwiftDeck non riceve mai le release di Arcane.
+- `AppSettings.tvMode` (default acceso) si legge all'avvio, come Start in fullscreen: spento, niente di questa sezione gira e l'app si comporta come Arcane.
+- **Finestra.** `TVWindowPresenter` porta la finestra a tutto lo schermo nello Space corrente, senza pulsanti, e mentre Arcane è attiva nasconde Dock e barra dei menu (`presentationOptions`). Non usa lo schermo intero di macOS. *Perché:* con uno Space proprio le app aperte da Arcane comparirebbero sulla scrivania invece che sopra Arcane.
+- **Dock.** Con `tvHideDock` (default acceso) `DockAutohide` (nel Core, con il Dock reale in `DockAutohide+System`) accende l'opzione di macOS che nasconde il Dock e la rimette com'era all'uscita (`AppDelegate`) o, dopo una chiusura inattesa, all'avvio successivo; tocca solo un Dock che non si nascondeva già. *Perché:* il Dock scorre sopra qualunque finestra.
+- **Home TV** (`AppRoute.home`, `TVHomeView`): righe Recenti, Giochi e App (`TVHome`, `TVHomeState` nel Core, area `Desktop`). Finché manca il permesso di Accessibilità una riga **Per iniziare** in cima apre l'elenco delle Impostazioni di Sistema. Giochi contiene anche i giochi per Mac fuori da Steam e dalla libreria (categoria giochi, non i launcher: `MacApp.launchers`). A su un gioco apre la sua pagina di Spotlight (B in Spotlight, sulla riga, torna alla home TV); A su un'app apre la sua pagina (`AppRoute.appDetail`, `AppDetailView` con `AppDetailModel`: sviluppatore dalla firma, versione, dimensione, ultima apertura, e descrizione e screenshot della Mac App Store da `AppStoreLookup`, con Apri, fissa e disinstalla nel Cestino). App finisce con **Tutte le app** (`AppRoute.apps`, `AppLauncherView`), dove L1 e R1 saltano alla lettera iniziale precedente o successiva (`LetterJump`). Contesto apre le opzioni di un riquadro (gioca, chiudi, fissa; un'app fissata si sposta lungo la riga, `TVHome.moving`). L'input arriva da `.nxTVHomeGamepadAction`, `.nxAppLauncherGamepadAction` e `.nxAppDetailGamepadAction`; la tastiera fisica da `TVKeyMonitor`.
+- **Sessione** (`DesktopSession`): apre le app con `NSWorkspace`, le colloca con `WindowPlacer` (tutto lo schermo che lasciano la barra dei menu e un Dock visibile, `DesktopLayout`; una barra del titolo semplice sale sotto la barra di stato; i giochi a schermo intero), tiene al massimo due pannelli divisi (che si possono scambiare di posto), segue l'app in primo piano e il focus della tastiera (`AXFocusWatcher`) ed esegue i comandi (`DesktopSession+Commands`). Un gioco in primo piano (categoria giochi, app della libreria, Steam) lascia il controller al gioco: Home apre sopra di lui il menu rapido, Home tenuto torna alla home. Vista e Menu tenuti insieme mezzo secondo (`DesktopInputEvent.chord`) aprono lo stesso menu rapido, per quando macOS tiene Home per sé.
+- **Strisce.** Menu (strumenti), RT (modifica) e Home (menu rapido: le app aperte in ordine di uso come Command-Tab, la home, chiudi e stop del Mac con una seconda A; lo stop è anche nelle pillole Power del menu, `MacPower`; su e giù cambiano il volume del Mac in sedici passi, `VolumeStep` e `SystemVolume`) usano `DesktopMenu` e `DesktopStripView`, una riga di caselle come la selezione rapida di Zelda.
+- **Puntatore.** `SystemCursor` nasconde il puntatore di macOS mentre il controller guida un'app (anche dallo sfondo, con la proprietà privata del window server `SetsCursorInBackground`, cercata a runtime) e SwiftDeck disegna `LargePointerView`; un mouse reale, riconosciuto perché i suoi eventi non portano `SystemEventPoster.marker`, lo riporta per 3 s. Il touchpad del DualSense segue `TouchpadSensitivity`.
+- **Batteria.** `ControllerBatteryView` mostra la batteria del controller nella barra di stato e nella home TV, letta una volta al minuto.
+- **Vibrazione.** `ControllerHaptics` dà un impulso leggero agli spostamenti e uno più deciso alle scelte: dai suoni di navigazione (`SoundEffectService`) e dalla sessione, solo mentre il controller è in uso (`controllerVibration`, Settings → Controllers).
+- **Controller.** `DesktopInputDriver` legge il controller a 120 Hz, anche con un'altra app davanti (`GCController.shouldMonitorBackgroundEvents`), solo mentre un controller è collegato. `DesktopInputMachine` ricava pressioni, tocchi, tenute (Indietro 5 s, Vista e Home 0,6 s) e passi ripetuti; `DesktopControls` li traduce per livello in comandi: è la filosofia dei tasti in codice. Le schermate dell'app restano su `GameControllerService`; in modalità TV il touchpad è un puntatore e Home (`GamepadAction.home`) apre la home TV.
+- **Sovrapposizione.** `DesktopOverlayController` mostra sopra l'app un pannello non attivabile che ignora il mouse, sopra Dock e barra dei menu (come `LaunchCoverPanel`): barra di stato sulla striscia della barra dei menu, angoli neri sopra quelli arrotondati della finestra, suggerimenti per qualche secondo, anello di focus, strisce, tastiera e ricerca (`DesktopOverlayView`). Sopra un gioco mostra solo il menu rapido. Il puntatore grande è un pannello piccolo che segue il puntatore, così il resto non si ridisegna a ogni lettura.
+- **Suggerimenti.** In tutta l'app ogni gruppo di `SeleneHintsBar` sta su una placca scura sfocata (`HintPlate`), così si legge su qualunque sfondo.
+- **Cerca nelle Impostazioni.** In modalità TV entrare in Search apre la tastiera su schermo sotto il campo (`SettingsSearchSection`, `.nxSettingsSearchKeyboardAction`): RT o Invio passano ai risultati, Indietro o Vista la chiudono.
+- **Trova un gioco.** In modalità TV Vista apre la tastiera su schermo (`OnScreenKeyboardView`) per scrivere la ricerca con il controller, con i tasti di sopra le app: A scrive, B cancella, Contesto spazio, RT cerca, Indietro o Vista chiude.
+- **Dialoghi di SwiftDeck.** Con un dialogo nativo dell'app aperto (un selettore di file, un avviso), dove la navigazione delle schermate si ferma, il controller fa da mouse: stick cursore, A e L1 clic, X e R1 clic destro, B Esc, croce frecce, stick destro scorrimento (`DesktopSession.drivesOwnDialog`).
+- **Accessibilità.** Nei browser Chromium (`AXRoles.chromiumBrowsers`) la sessione accende `AXEnhancedUserInterface`, senza il quale la pagina non espone link e campi; `WindowPlacer` lo spegne mentre sposta la finestra e `AXFocusWatcher.releaseBrowsers` lo spegne all'uscita, come VoiceOver. `AXFocusNavigator` legge prima la finestra senza le pagine, poi le pagine, e parte dalla pagina; oltre l'ultimo controllo visibile la sessione scorre mezza pagina e il focus prosegue. Una finestra senza controlli raggiungibili passa da sola al cursore; il modo scelto in ogni app resta per la sessione (`DesktopSession.pointerModes`). Indietro usa la voce di menu con ⌘[ e, senza, il pulsante Indietro della finestra (`AXRoles.isBackButton`). Chiudere un gioco dal menu rapido lo forza dopo 5 s se non esce, come Close Game; un'app no. I messaggi AX (`AXElement`) passano tutti da `DesktopAX.queue` con un timeout breve; gli eventi di mouse e tastiera sono CGEvent (`SystemEventPoster`; il testo come Unicode, le scorciatoie dai menu dell'app con `MenuCommandReader`, così non dipendono dalla tastiera). Servono il permesso di Accessibilità (`AccessibilityAccess`), mostrato in Settings → TV mode.
+
 ## Dati su disco
 
 I percorsi sono relativi alla home. `Application Support/NXLibrary` è `~/Library/Application Support/NXLibrary`; la Dev usa la radice del suo profilo (`AppData`).
@@ -745,6 +768,7 @@ I percorsi sono relativi alla home. `Application Support/NXLibrary` è `~/Librar
 | `Application Support/NXLibrary/SeleneImports/` | Suoni, wallpaper, video e relativi crediti importati. |
 | `Application Support/NXLibrary/SaveBackups/<TID>/` | Snapshot datati, manifest e copie protettive. |
 | `Application Support/NXLibrary/Logs/<TID>.log` | Log del porting costruito dall'app. |
+| `Application Support/NXLibrary/tv-recents.json` | Le app aperte dalla modalità TV, le più recenti prima, gestite da `DesktopRecentsStore`. Un file illeggibile resta accanto come `.unreadable`. |
 | `Application Support/NXLibrary/mods/<TID>.json` | Ordine, stato e origine GameBanana delle mod di un gioco, gestiti da `ModStore`. |
 | `Application Support/NXLibrary/gamebanana/matches.json` | Pagina GameBanana scelta per ogni gioco, gestita da `GameBananaMatchStore`. |
 | `~/Library/Caches/NXLibrary/gamebanana/` | Cache delle risposte e delle immagini di GameBanana, comprese le copie dello store. |
@@ -773,7 +797,7 @@ Nel repository, `.build/` contiene gli output SwiftPM, `work/Runtime` il runtime
 - Il gate si verifica prima del download e prima dell'installazione, insieme ai controlli e ai lease esistenti. Il motivo dell'attesa arriva al dialogo come valore, così la chiusura di un gioco aggiorna il pulsante Update.
 
 **Download e verifica.**
-- `AppUpdater` coordina gli aggiornamenti da `Bium23/NxLibrary`, senza autenticazione. Le regole di versione, requisiti, digest, identità del bundle e installazione sono in `AppUpdate`.
+- `AppUpdater` coordina gli aggiornamenti dal repository in `AppUpdate.defaultRepository`, senza autenticazione; in questo fork è `nil`, quindi SwiftDeck non si aggiorna da solo. Le regole di versione, requisiti, digest, identità del bundle e installazione sono in `AppUpdate`.
 - La release si accetta solo se lo zip `NXLibrary-<versione>.zip` sta nel percorso di download di quel repository. `AppUpdate.successorRepository` (`Bium23/Arcane`) è il nome che il repository può prendere: dopo una rinomina GitHub risponde alla vecchia API delle release con link sotto il nome nuovo, quindi anche quel percorso è accettato, scritto esattamente come lo restituisce GitHub.
 - `AppUpdateDownload` limita il trasferimento alla dimensione dichiarata e agli host HTTPS di GitHub.
 - `validate_update.py` verifica struttura e percorsi, poi estrae contando i dati davvero decompressi tramite il Python incluso. Prima della sostituzione si controllano versione, marker, identificativo e firma del bundle.

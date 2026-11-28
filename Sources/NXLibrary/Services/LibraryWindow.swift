@@ -19,6 +19,11 @@ enum LibraryWindow {
         }
     }
 
+    /// TV mode's Home: Arcane in front at once, over whatever app or game is there.
+    static func show() {
+        bringForward(mainWindow)
+    }
+
     /// Arcane's main window: the visible one that can be main (not a panel or the menu bar's).
     private static var mainWindow: NSWindow? {
         NSApp.mainWindow ?? NSApp.windows.first { $0.isVisible && $0.canBecomeMain }

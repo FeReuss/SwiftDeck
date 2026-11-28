@@ -1,6 +1,10 @@
-# Arcane — agent guidance
+# SwiftDeck Frontend (fork of Arcane) — agent guidance
 
 A personal macOS SwiftUI front-end for upstream [nxnative](https://github.com/seedds/nxnative). Before changing behavior, read in this order: this file, `docs/README.md` (what each docs folder is for), `docs/how-it-works/architecture.md` (how each area works), `docs/working-on-it/conventions.md` (where new code goes and how it is built), `docs/how-it-works/flows.md` (end-to-end paths), the area's own document if it has one (for example `docs/how-it-works/steam.md`), then the files through `docs/working-on-it/file-map.md`.
+
+## Fork: SwiftDeck and TV mode
+
+This copy is the maintainer's fork of Arcane, **SwiftDeck Frontend** (short name SwiftDeck), a controller-only front end for macOS (**TV mode**). User-facing text says SwiftDeck; module, type and bundle identifiers keep Arcane's names (`ArcanePorting`, `local.nxlibrary*`, `Application Support/NXLibrary*`) because they select code and data. The app never takes the upstream's releases (`AppUpdate.defaultRepository` is nil). Before anything else, read `docs/tv-mode/HANDOFF.md` (state, manual checklist, risks, next steps) and `docs/tv-mode/PLAN.md` (goals, architecture, button philosophy, milestones); both are in Spanish. Update both at the end of every session. In this fork these two documents are committed on purpose, because the maintainer asked for a versioned plan and handoff; the rule below that plans stay private applies to everything else. Fork branches are named `console/<topic>`.
 
 ## Documentation
 
@@ -76,10 +80,10 @@ The user performs interactive app and game checks. Never use computer-use tools 
 ```bash
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 bash scripts/build_app.sh
-codesign --verify --deep --strict "$HOME/Applications/Arcane Dev.app"
+codesign --verify --deep --strict "$HOME/Applications/SwiftDeck Dev.app"
 ```
 
-Development builds install as **Arcane Dev** (`~/Applications/Arcane Dev.app`), the maintainer's only test copy. Never build over, replace or test in the released copy (`~/Applications/NX Library.app`, which becomes `Arcane.app` when a release that carries the new name quits); it is the copy installed from GitHub and updates itself.
+Development builds install as **SwiftDeck Dev** (`~/Applications/SwiftDeck Dev.app`), the maintainer's only test copy.
 
 Then verify the gate in **Settings → Setup and engine**, build one real game, and launch it to a visible screen. Do not claim a build or game is working from compilation alone.
 

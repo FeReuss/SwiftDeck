@@ -3,20 +3,21 @@
 # NX_VERSION sets the app version (default: the version in progress, from the VERSION file); NX_RELEASE=1
 # marks a release copy, the only kind that updates itself. scripts/release.sh sets both; a plain build sets
 # neither, so a development copy carries the version being worked on and says it is a development build.
-# A development copy is "Arcane Dev" (default ~/Applications/Arcane Dev.app), the maintainer's test copy,
+# A development copy is "SwiftDeck Dev" (default ~/Applications/SwiftDeck Dev.app), the maintainer's test copy,
 # beside the released "Arcane" that updates itself. The development marker selects separate launcher
 # data/preferences and a distinct bundle ID, so framework-owned preferences are separate too.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 if [ "${NX_RELEASE:-0}" = "1" ]; then
-  NAME="Arcane"
+  NAME="SwiftDeck"
   BUNDLE_ID="local.nxlibrary"
-  APP="${1:-$HOME/Applications/Arcane.app}"
+  APP="${1:-$HOME/Applications/SwiftDeck.app}"
 else
-  NAME="Arcane Dev"
+  # The bundle IDs stay Arcane's: they select the data profile and its preferences.
+  NAME="SwiftDeck Dev"
   BUNDLE_ID="local.nxlibrary.development"
-  APP="${1:-$HOME/Applications/Arcane Dev.app}"
+  APP="${1:-$HOME/Applications/SwiftDeck Dev.app}"
 fi
 CONFIG="${NX_BUILD_CONFIG:-release}"
 VERSION="${NX_VERSION:-$(tr -d '[:space:]' < "$ROOT/VERSION")}"
@@ -92,7 +93,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>26.0</string>
   <key>LSMultipleInstancesProhibited</key><true/>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSHumanReadableCopyright</key><string>Copyright © 2026 bium. MIT. Not affiliated with Nintendo.</string>
+  <key>NSHumanReadableCopyright</key><string>SwiftDeck Frontend, a fork of Arcane © 2026 bium. MIT. Not affiliated with Nintendo.</string>
   <key>NSPrincipalClass</key><string>NSApplication</string>
 $RELEASE_KEY
 </dict>
@@ -109,9 +110,17 @@ swiftc -I "$ROOT/.build/$CONFIG" "$ROOT/scripts/check_app_profile.swift" \
 "$PROFILE_PROBE/Contents/MacOS/NXLibrary"
 
 python3 "$ROOT/scripts/check_localizations.py" --app "$APP"
-codesign --force --deep --sign - "$APP"
+# ARCANE_SIGN_IDENTITY signs with a stable local identity instead of ad hoc: macOS keeps the Accessibility
+# permission TV mode needs only while the signature stays the same (docs/tv-mode/HANDOFF.md).
+codesign --force --deep --sign "${ARCANE_SIGN_IDENTITY:--}" "$APP"
 codesign --verify --deep --strict "$APP"
 swiftc -I "$ROOT/.build/$CONFIG" "$ROOT/scripts/install_built_app.swift" \
   "$ROOT/.build/$CONFIG/NXLibraryCore.o" "$ROOT/.build/$CONFIG/ArcanePorting.o" -o "$STAGE/install-app"
 "$STAGE/install-app" "$APP" "$DESTINATION"
+# An ad hoc signature changes with every build, and macOS keeps the old Accessibility entry switched on although it
+# no longer matches: SwiftDeck then cannot control apps until the entry is removed and added again. A development
+# build signed ad hoc clears its own stale entry, so the next launch asks afresh (Get started on the TV home).
+if [ "${NX_RELEASE:-0}" != "1" ] && [ -z "${ARCANE_SIGN_IDENTITY:-}" ]; then
+  tccutil reset Accessibility "$BUNDLE_ID" >/dev/null 2>&1 || true
+fi
 echo "Built $DESTINATION"

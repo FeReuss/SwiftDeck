@@ -1,6 +1,6 @@
 # Arcane — catalogo dei file
 
-Aggiornato il 20 novembre 2026. Copertura di **796 file** del progetto, compresi i controlli di pubblicazione, la CI con regressioni app senza UI, il master dell’icona, le guide per sviluppo e media, gli screenshot del README, l'integrazione di nxnative, il canale di aggiornamento e il primo avvio che parte da ciò che è già sul Mac, il setup del porting con cartella unica per scoperta e installazione dei giochi. Le cartelle personali, gli output generati e gli appunti non versionati sono esclusi.
+Aggiornato il 28 novembre 2026. Copertura di **865 file** del progetto, compresa la modalità TV del fork SwiftDeck, compresi i controlli di pubblicazione, la CI con regressioni app senza UI, il master dell’icona, le guide per sviluppo e media, gli screenshot del README, l'integrazione di nxnative, il canale di aggiornamento e il primo avvio che parte da ciò che è già sul Mac, il setup del porting con cartella unica per scoperta e installazione dei giochi. Le cartelle personali, gli output generati e gli appunti non versionati sono esclusi.
 
 La [guida tecnica](../how-it-works/architecture.md) spiega come collaborano i componenti. Qui ogni riga identifica un file e la sua responsabilità. Le sezioni Core seguono le cartelle del Core, una per area; le sezioni Porting seguono le cartelle del target `ArcanePorting`, con lo Switch; quelle UI seguono schermate e componenti. Le viste usano i modelli e i servizi del Core attraverso il coordinamento applicativo.
 
@@ -46,6 +46,7 @@ Le cartelle generate `.build/`, `work/` e `dist/` e i dati personali in Applicat
 - [UI · temi, rendering e sfondi](#ui--temi-rendering-e-sfondi)
 - [UI · fonti, Steam e libreria mista](#ui--fonti-steam-e-libreria-mista)
 - [UI · achievement](#ui--achievement)
+- [Modalità TV](#modalità-tv)
 - [Test e fixture](#test-e-fixture)
 - [Script di sviluppo e packaging](#script-di-sviluppo-e-packaging)
 - [Risorse incluse](#risorse-incluse)
@@ -58,15 +59,15 @@ La pubblicazione comprende anche [CONTRIBUTING.md](../../CONTRIBUTING.md), [SECU
 
 | File | Responsabilità |
 |---|---|
-| [.github/FUNDING.yml](../../.github/FUNDING.yml) | Collega il pulsante Sponsor del repository alla pagina Buy Me a Coffee di Arcane. |
 | [.gitignore](../../.gitignore) | Esclude output di build, bundle, cache, work e file personali dell’IDE dal versionamento. |
 | [AGENTS.md](../../AGENTS.md) | Definisce vincoli per gli agenti, procedura di upgrade del motore e verifiche assegnate all’utente. |
 | [CHANGELOG.md](../../CHANGELOG.md) | Registra le modifiche visibili all'utente per versione. |
 | [LICENSE](../../LICENSE) | Contiene la licenza MIT di Arcane. |
 | [NOTICE](../../NOTICE) | Conserva attribuzioni del motore al pin corrente, dei componenti, dei loghi e delle altre risorse riutilizzate. |
 | [Package.swift](../../Package.swift) | Dichiara i target SwiftPM (`NXLibraryCore`, il modulo `ArcanePorting` che dipende dalla base, l'app che li importa entrambi, i test), le loro dipendenze e il deployment macOS minimo. |
-| [README.md](../../README.md) | Presenta Arcane come libreria e launcher Mac, con guide, requisiti, sostegno volontario, crediti e note legali. |
+| [README.md](../../README.md) | Presenta SwiftDeck (fork di NX Library): storia, funzioni della modalità TV con immagini e clip, comandi, installazione, dipendenze per compilare, crediti e note legali. |
 | [runtime.lock](../../runtime.lock) | Fissa versioni, download e hash del runtime Python e degli strumenti inclusi nel bundle. |
+| [requirements.txt](../../requirements.txt) | Elenca i pacchetti Python del runtime del motore alle versioni di `runtime.lock` e, nei commenti, le dipendenze di compilazione. |
 | [VERSION](../../VERSION) | Versione in sviluppo usata dal packaging e verificata dalla procedura di release. |
 
 ## Ingresso e shell dell’app
@@ -779,6 +780,69 @@ Cartelle `Sources/ArcanePorting/Mods/` e `ArcanePorting/Mods/GameBanana/`.
 | [SteamArtwork.swift](../../Sources/NXLibrary/Views/Catalog/SteamArtwork.swift) | Immagini Steam con cache disponibile prima del task, identità di richiesta/build e ripiego già letto; rivalidazione dei file, scelte personali, annullamento e `TileArtPendingKey`. |
 | [SteamPersonalizations.swift](../../Sources/NXLibrary/Views/Catalog/SteamPersonalizations.swift) | Archivio delle scelte personali Steam (metadati e artwork), modificate da Change artwork e Change metadata. |
 
+## Modalità TV
+
+Piano, filosofia dei tasti e stato in [docs/tv-mode/](../tv-mode/PLAN.md); la mappa in [architecture.md](../how-it-works/architecture.md#modalità-tv).
+
+| File | Responsabilità |
+|---|---|
+| [docs/tv-mode/PLAN.md](../tv-mode/PLAN.md) | Piano della modalità TV (in spagnolo): obiettivi, architettura, filosofia dei tasti, tappe e criteri di accettazione. |
+| [docs/tv-mode/controles.html](../tv-mode/controles.html) | La guida visiva dei controlli (in spagnolo), pubblicata come pagina privata; i dati sono quelli di `DesktopControls`. |
+| [docs/tv-mode/HANDOFF.md](../tv-mode/HANDOFF.md) | Passaggio tra sessioni (in spagnolo): stato, lista delle prove manuali, rischi e passi successivi. |
+| [Sources/NXLibraryCore/Desktop/MacApp.swift](../../Sources/NXLibraryCore/Desktop/MacApp.swift) | `MacApp` e `MacAppScanner`: le app delle cartelle standard e di Finder, senza agenti né app dentro altre app, con la categoria giochi. |
+| [Sources/NXLibraryCore/Desktop/DesktopRecents.swift](../../Sources/NXLibraryCore/Desktop/DesktopRecents.swift) | `DesktopRecents` e `DesktopRecentsStore`, unico scrittore di `tv-recents.json`. |
+| [Sources/NXLibraryCore/Desktop/TVHome.swift](../../Sources/NXLibraryCore/Desktop/TVHome.swift) | Riquadri e righe della home TV (Recenti, Giochi, App) e `TVHomeState`, il focus con la colonna di ogni riga. |
+| [Sources/NXLibraryCore/Desktop/DesktopLayout.swift](../../Sources/NXLibraryCore/Desktop/DesktopLayout.swift) | Geometria: area delle app al 90%, pannelli della divisione, conversioni AppKit/AX, barra del titolo nascosta. |
+| [Sources/NXLibraryCore/Desktop/DesktopInput.swift](../../Sources/NXLibraryCore/Desktop/DesktopInput.swift) | `DesktopButton` per significato, `DesktopPad`, `DesktopInputMachine` (pressioni, tocchi, tenute, passi ripetuti) e i simboli dei tasti. |
+| [Sources/NXLibraryCore/Desktop/PointerMotion.swift](../../Sources/NXLibraryCore/Desktop/PointerMotion.swift) | Stick e touchpad in movimento del puntatore e scroll; `PointerSpeed`. |
+| [Sources/NXLibraryCore/Desktop/DesktopControls.swift](../../Sources/NXLibraryCore/Desktop/DesktopControls.swift) | La filosofia dei tasti: per ogni evento e livello, i comandi (`DesktopCommand`, `KeyChord`, `PointerMode`, `DesktopLayer`). |
+| [Sources/NXLibraryCore/Desktop/OnScreenKeyboard.swift](../../Sources/NXLibraryCore/Desktop/OnScreenKeyboard.swift) | La tastiera su schermo: pagine lettere e simboli, Maiuscole, movimento tra i tasti. |
+| [Sources/NXLibraryCore/Desktop/DesktopMenus.swift](../../Sources/NXLibraryCore/Desktop/DesktopMenus.swift) | Strisce: strumenti (Menu), modifiche (RT), menu rapido (Home) con `DesktopMenu`, l'ordine delle app aperte (`AppSwitcher`) e la chiusura con seconda A. |
+| [Sources/NXLibraryCore/Desktop/AppStoreListing.swift](../../Sources/NXLibraryCore/Desktop/AppStoreListing.swift) | La scheda della Mac App Store di un'app (`AppStoreLookup`): solo ID del bundle e regione, cache di una settimana, immagini solo dai server di Apple. |
+| [Sources/NXLibraryCore/Desktop/DockAutohide.swift](../../Sources/NXLibraryCore/Desktop/DockAutohide.swift) | Nasconde il Dock con l'opzione di macOS mentre SwiftDeck gira e lo rimette com'era, con un segno per rimediare dopo una chiusura inattesa. |
+| [Sources/NXLibraryCore/Desktop/GameLocations.swift](../../Sources/NXLibraryCore/Desktop/GameLocations.swift) | Le posizioni dei giochi oltre alla cartella della libreria: cartelle e app singole, aggiunte senza doppioni e mai un disco intero; le build nxnative restano alla libreria. |
+| [Sources/NXLibraryCore/Desktop/AppFacts.swift](../../Sources/NXLibraryCore/Desktop/AppFacts.swift) | Fatti della pagina di un'app: posizione, se si può disinstallare, sviluppatore dal certificato, categoria. |
+| [Sources/NXLibraryCore/Desktop/SpatialFocus.swift](../../Sources/NXLibraryCore/Desktop/SpatialFocus.swift) | Navigazione spaziale tra i controlli di un'app. |
+| [Sources/NXLibraryCore/Desktop/AXRoles.swift](../../Sources/NXLibraryCore/Desktop/AXRoles.swift) | Ruoli di Accessibilità: campi di testo e controlli raggiungibili. |
+| [Sources/NXLibraryCore/Desktop/AppCommandSearch.swift](../../Sources/NXLibraryCore/Desktop/AppCommandSearch.swift) | Comandi dei menu dell'app, ricerca e `AppSearchState` (domanda, risultati, tastiera). |
+| [Sources/NXLibrary/Services/Desktop/AXElement.swift](../../Sources/NXLibrary/Services/Desktop/AXElement.swift) | Involucro degli elementi AX e `DesktopAX.queue`, la coda di tutti i messaggi alle altre app. |
+| [Sources/NXLibrary/Services/Desktop/AccessibilityAccess.swift](../../Sources/NXLibrary/Services/Desktop/AccessibilityAccess.swift) | Stato e richiesta del permesso di Accessibilità. |
+| [Sources/NXLibrary/Services/Desktop/SystemEventPoster.swift](../../Sources/NXLibrary/Services/Desktop/SystemEventPoster.swift) | Eventi CGEvent: puntatore, clic e doppio clic, trascinamento, scroll, tasti e testo Unicode. |
+| [Sources/NXLibrary/Services/Desktop/WindowPlacer.swift](../../Sources/NXLibrary/Services/Desktop/WindowPlacer.swift) | Collocazione delle finestre: pannello, schermo intero per i giochi, finestre a misura fissa. |
+| [Sources/NXLibrary/Services/Desktop/AXFocusWatcher.swift](../../Sources/NXLibrary/Services/Desktop/AXFocusWatcher.swift) | Osservatore AX dell'app in primo piano: focus della tastiera e finestre nuove. |
+| [Sources/NXLibrary/Services/Desktop/AXFocusNavigator.swift](../../Sources/NXLibrary/Services/Desktop/AXFocusNavigator.swift) | Il focus dello stick sinistro: lettura dei controlli della finestra, spostamento, pressione e menu contestuale. |
+| [Sources/NXLibrary/Services/Desktop/MenuCommandReader.swift](../../Sources/NXLibrary/Services/Desktop/MenuCommandReader.swift) | Lettura dei menu dell'app e pressione di un comando o di una scorciatoia. |
+| [Sources/NXLibrary/Services/Desktop/MacAppCatalogModel.swift](../../Sources/NXLibrary/Services/Desktop/MacAppCatalogModel.swift) | Le app del Mac con icone, quelle in esecuzione e le recenti. |
+| [Sources/NXLibrary/Services/Desktop/DesktopSession.swift](../../Sources/NXLibrary/Services/Desktop/DesktopSession.swift) | La sessione: apertura delle app, pannelli e divisione, app in primo piano, stato disegnato dalla cornice. |
+| [Sources/NXLibrary/Services/Desktop/DesktopSession+Commands.swift](../../Sources/NXLibrary/Services/Desktop/DesktopSession+Commands.swift) | Esecuzione dei comandi del controller: puntatore, focus, tastiera, ruote, ricerca. |
+| [Sources/NXLibrary/Services/Desktop/DesktopInputDriver.swift](../../Sources/NXLibrary/Services/Desktop/DesktopInputDriver.swift) | Lettura del controller a 120 Hz anche in background, tasti per posizione e touchpad. |
+| [Sources/NXLibrary/Services/Desktop/DesktopOverlayController.swift](../../Sources/NXLibrary/Services/Desktop/DesktopOverlayController.swift) | I pannelli sopra le app: la cornice (anche il menu rapido sopra i giochi) e il puntatore grande (`LargePointerView`). |
+| [Sources/NXLibrary/Services/Desktop/DockAutohide+System.swift](../../Sources/NXLibrary/Services/Desktop/DockAutohide+System.swift) | Il Dock reale per `DockAutohide`: la preferenza `com.apple.dock` e il riavvio del Dock. |
+| [Sources/NXLibrary/Services/Desktop/ControllerHaptics.swift](../../Sources/NXLibrary/Services/Desktop/ControllerHaptics.swift) | Vibrazione del controller agli spostamenti e alle scelte, solo con il controller in uso. |
+| [Sources/NXLibrary/Services/Desktop/SystemCursor.swift](../../Sources/NXLibrary/Services/Desktop/SystemCursor.swift) | Nasconde e mostra il puntatore di macOS, anche con un'altra app davanti. |
+| [Sources/NXLibrary/Views/Desktop/DesktopOverlayView.swift](../../Sources/NXLibrary/Views/Desktop/DesktopOverlayView.swift) | Barra di stato, angoli coperti, suggerimenti a tempo, anello di focus, strisce, tenuta di Indietro e avvisi. |
+| [Sources/NXLibrary/Views/Desktop/ControllerBatteryView.swift](../../Sources/NXLibrary/Views/Desktop/ControllerBatteryView.swift) | La batteria del controller nella barra di stato e nella home TV. |
+| [Sources/NXLibrary/Services/Desktop/SystemVolume.swift](../../Sources/NXLibrary/Services/Desktop/SystemVolume.swift) | Il volume di uscita del Mac (CoreAudio), per il menu rapido. |
+| [Sources/NXLibrary/Services/Desktop/MacPower.swift](../../Sources/NXLibrary/Services/Desktop/MacPower.swift) | Stop del Mac, dal menu rapido e dalle pillole Power del menu. |
+| [Sources/NXLibrary/Views/Desktop/DesktopStripView.swift](../../Sources/NXLibrary/Views/Desktop/DesktopStripView.swift) | La striscia di caselle delle strisce (strumenti, modifiche, menu rapido). |
+| [Sources/NXLibrary/Views/Desktop/SplitPickerView.swift](../../Sources/NXLibrary/Views/Desktop/SplitPickerView.swift) | La seconda app dello schermo diviso: griglia di app disegnata nella metà libera, guidata dal controller sopra l'app. |
+| [Sources/NXLibrary/Views/Desktop/OnScreenKeyboardView.swift](../../Sources/NXLibrary/Views/Desktop/OnScreenKeyboardView.swift) | Il disegno della tastiera su schermo, usato sopra le app e in Tutte le app. |
+| [Sources/NXLibrary/Views/Desktop/DesktopSearchView.swift](../../Sources/NXLibrary/Views/Desktop/DesktopSearchView.swift) | La ricerca nell'app: domanda, risultati e tastiera. |
+| [Sources/NXLibrary/Views/Home/TVHomeView.swift](../../Sources/NXLibrary/Views/Home/TVHomeView.swift) | La home TV con le righe e le opzioni di un riquadro. |
+| [Sources/NXLibrary/Views/Home/AppDetailView.swift](../../Sources/NXLibrary/Views/Home/AppDetailView.swift) | La pagina di un'app: fatti, descrizione e screenshot della Mac App Store, Apri, fissa e disinstalla. |
+| [Sources/NXLibrary/Views/Home/GameLocationsView.swift](../../Sources/NXLibrary/Views/Home/GameLocationsView.swift) | Le posizioni dei giochi (riquadro Aggiungi giochi e Impostazioni → Modalità TV): elenco, aggiunta dal Finder e rimozione. |
+| [Sources/NXLibrary/ViewModels/AppDetailModel.swift](../../Sources/NXLibrary/ViewModels/AppDetailModel.swift) | Ciò che la pagina di un'app mostra, letto quando si apre. |
+| [Sources/NXLibrary/Views/Home/AppLauncherView.swift](../../Sources/NXLibrary/Views/Home/AppLauncherView.swift) | Tutte le app: griglia, ricerca con la tastiera su schermo, app fissate, scelta della seconda app di una divisione. |
+| [Sources/NXLibrary/Views/Home/TVKeyMonitor.swift](../../Sources/NXLibrary/Views/Home/TVKeyMonitor.swift) | Tastiera fisica delle schermate TV e i tasti Indietro e Contesto per posizione. |
+| [Sources/NXLibrary/Views/Shell/AppShellView+TVMode.swift](../../Sources/NXLibrary/Views/Shell/AppShellView+TVMode.swift) | Avvio della modalità TV nella shell. |
+| [Sources/NXLibrary/Views/Shell/TVWindowPresenter.swift](../../Sources/NXLibrary/Views/Shell/TVWindowPresenter.swift) | La finestra a tutto schermo senza Dock né barra dei menu. |
+| [Sources/NXLibrary/Views/Settings/SettingsTVModeSection.swift](../../Sources/NXLibrary/Views/Settings/SettingsTVModeSection.swift) | Settings → TV mode. |
+| [Tests/NXLibraryCoreTests/DesktopAppsTests.swift](../../Tests/NXLibraryCoreTests/DesktopAppsTests.swift) | Test di app, recenti e righe della home TV. |
+| [Tests/NXLibraryCoreTests/DesktopControlsTests.swift](../../Tests/NXLibraryCoreTests/DesktopControlsTests.swift) | Test di eventi, filosofia dei tasti, puntatore, geometria, focus spaziale e simboli. |
+| [Tests/NXLibraryCoreTests/GameLocationsTests.swift](../../Tests/NXLibraryCoreTests/GameLocationsTests.swift) | Posizioni dei giochi: aggiunta, rimozione, cartelle e app, build della libreria escluse e unione con le app del Mac. |
+| [Tests/NXLibraryCoreTests/DesktopTextTests.swift](../../Tests/NXLibraryCoreTests/DesktopTextTests.swift) | Test della tastiera su schermo e della ricerca nell'app. |
+| [Tests/NXLibraryCoreTests/DesktopAppPageTests.swift](../../Tests/NXLibraryCoreTests/DesktopAppPageTests.swift) | Test della scheda della Mac App Store, dei fatti di un'app, del menu rapido, della chiusura con seconda A e del Dock rimesso com'era. |
+
 ## UI · achievement
 
 | File | Responsabilità |
@@ -953,6 +1017,7 @@ Cartelle `Sources/ArcanePorting/Mods/` e `ArcanePorting/Mods/GameBanana/`.
 | [Tests/NXLibraryCoreTests/TileMotionTests.swift](../../Tests/NXLibraryCoreTests/TileMotionTests.swift) | Periodi e curve di bagliore, ring e riflesso, campioni che chiudono il loop senza salti, fase nel periodo e simbolo del download. |
 | [Tests/ArcanePortingTests/AppLocaleTests.swift](../../Tests/ArcanePortingTests/AppLocaleTests.swift) | Preferenze, migrazione, formati, ricerca, identità e traduzioni native; avvisi pipeline localizzati senza output tecnico grezzo. |
 | [Tests/PublicationChecks/test_localizations.py](../../Tests/PublicationChecks/test_localizations.py) | Rifiuto di cataloghi incompleti e bundle senza risorse. |
+| [Tests/PublicationChecks/test_requirements.py](../../Tests/PublicationChecks/test_requirements.py) | `requirements.txt` fissa esattamente le ruote di `runtime.lock`. |
 | [DevelopmentProfileTests.swift](../../Tests/ArcanePortingTests/DevelopmentProfileTests.swift) | Copia, conservazione della sorgente, errori, controllo Porting di una libreria malformata, sessioni, symlink e ripetizione. |
 | [DevelopmentProfileEffectTests.swift](../../Tests/ArcanePortingTests/DevelopmentProfileEffectTests.swift) | Isolamento Dev, staging e richieste esplicite. Verifica anche che la riconciliazione delle mod conservi record e overlay dopo un errore di lettura. |
 | [test_profile_boundaries.py](../../Tests/PublicationChecks/test_profile_boundaries.py) | Guardia contro percorsi/defaults del launcher non centralizzati. |
@@ -1024,6 +1089,7 @@ Cartelle `Sources/ArcanePorting/Mods/` e `ArcanePorting/Mods/GameBanana/`.
 | [scripts/release.sh](../../scripts/release.sh) | Controlla prerequisiti, suite Swift e tutti gli script headless delle regressioni app; produce ZIP e DMG di release, con pubblicazione esplicita opzionale. |
 | [scripts/validate_update.py](../../scripts/validate_update.py) | Verifica struttura, percorsi e limiti degli archivi prima dell'estrazione, sia nel bundle sia durante il packaging delle release. |
 | [scripts/relink_macho.py](../../scripts/relink_macho.py) | Riscrive riferimenti Mach-O dei binari e delle librerie affinché il runtime incluso sia rilocabile. |
+| [scripts/make_icon_artwork.swift](../../scripts/make_icon_artwork.swift) | Disegna il master dell’icona di SwiftDeck (mazzo di carte di vetro dietro un controller). |
 | [scripts/make_icons.swift](../../scripts/make_icons.swift) | Genera le risorse dell’icona dell’app nelle varianti usate dal bundle. |
 | [scripts/import_selene_palettes.py](../../scripts/import_selene_palettes.py) | Converte le palette Selene nel catalogo JSON usato dall’app. |
 | [scripts/check_localizations.py](../../scripts/check_localizations.py) | Verifica copertura, placeholder, plurali e risorse nel bundle installato. |
@@ -1034,7 +1100,7 @@ Cartelle `Sources/ArcanePorting/Mods/` e `ArcanePorting/Mods/GameBanana/`.
 
 | File | Responsabilità aggiuntiva |
 |---|---|
-| [Resources/IconArtwork.png](../../Resources/IconArtwork.png) | Master quadrato originale dell’icona (cristallo nella sfera di vetro), fornito dall’utente e creato con AI. |
+| [Resources/IconArtwork.png](../../Resources/IconArtwork.png) | Master quadrato dell’icona di SwiftDeck, disegnato da `scripts/make_icon_artwork.swift`. |
 | [Resources/IconArtwork.md](../../Resources/IconArtwork.md) | Provenienza dichiarata, brief e riproduzione delle varianti tramite il generatore. |
 | [crystal-arcane.png](../../Sources/NXLibraryCore/Resources/crystal-arcane.png) | Immagine ferma del trofeo Arcane, anche come ripiego del video. |
 | [crystal-arcane.mov](../../Sources/NXLibraryCore/Resources/crystal-arcane.mov) | Animazione con alpha del trofeo Arcane. |
@@ -1064,22 +1130,33 @@ Cartelle `Sources/ArcanePorting/Mods/` e `ArcanePorting/Mods/GameBanana/`.
 
 | File | Responsabilità |
 |---|---|
-| [docs/media/README.md](../media/README.md) | Registra i media del README e la loro posizione. |
-| [docs/media/spotlight.webp](../media/spotlight.webp) | Presenta Spotlight e la libreria nell'apertura del README. |
-| [docs/media/game-details.webp](../media/game-details.webp) | Mostra dettagli, attività e informazioni di build di un gioco. |
-| [docs/media/mod-store.webp](../media/mod-store.webp) | Presenta lo store delle mod nel README. |
-| [docs/media/quick-menu.webp](../media/quick-menu.webp) | Illustra il menu rapido sopra la libreria. |
-| [docs/media/porting-progress.webp](../media/porting-progress.webp) | Mostra l'avanzamento di un porting dalla schermata Spotlight. |
-| [docs/media/settings.webp](../media/settings.webp) | Cattura storica di Settings in NX Library. |
-| [docs/media/color-themes.webp](../media/color-themes.webp) | Mostra la scelta delle palette con anteprima della libreria. |
-| [docs/media/static-wallpapers.webp](../media/static-wallpapers.webp) | Illustra il browser degli sfondi statici e la relativa anteprima. |
-| [docs/media/live-wallpapers.webp](../media/live-wallpapers.webp) | Mostra il selettore degli sfondi animati e l'importazione di video personali. |
+| [docs/media/README.md](../media/README.md) | Registra i media del README, come sono stati prodotti (contenuti dimostrativi, nessuna cattura dello schermo) e dove compaiono. |
+| [docs/media/demo-home.webp](../media/demo-home.webp) | Clip d'apertura: la home TV percorsa con il controller (anche [MP4](../media/demo-home.mp4)). |
+| [docs/media/demo-home.mp4](../media/demo-home.mp4) | La stessa clip in H.264 1280×720. |
+| [docs/media/tv-home.webp](../media/tv-home.webp) | La home TV con le righe Recenti, Giochi e App. |
+| [docs/media/tv-home-games.webp](../media/tv-home-games.webp) | La home TV sulla riga Giochi. |
+| [docs/media/focus-mode.webp](../media/focus-mode.webp) | La modalità focus sopra un'app, con l'anello e le indicazioni. |
+| [docs/media/cursor-mode.webp](../media/cursor-mode.webp) | La modalità cursore con il puntatore grande. |
+| [docs/media/demo-quick-menu.webp](../media/demo-quick-menu.webp) | Clip del menu rapido sopra un gioco a tutto schermo. |
+| [docs/media/demo-quick-menu.mp4](../media/demo-quick-menu.mp4) | La stessa clip in H.264 1280×720. |
+| [docs/media/quick-menu.webp](../media/quick-menu.webp) | Il menu rapido sopra un gioco, fermo. |
+| [docs/media/tools-strip.webp](../media/tools-strip.webp) | La striscia Strumenti (Menu) sopra un'app. |
+| [docs/media/demo-keyboard.webp](../media/demo-keyboard.webp) | Clip della tastiera su schermo che scrive in un campo. |
+| [docs/media/demo-keyboard.mp4](../media/demo-keyboard.mp4) | La stessa clip in H.264 1280×720. |
+| [docs/media/on-screen-keyboard.webp](../media/on-screen-keyboard.webp) | La tastiera su schermo, ferma. |
+| [docs/media/menu-search.webp](../media/menu-search.webp) | La ricerca nei menu di un'app. |
+| [docs/media/demo-split.webp](../media/demo-split.webp) | Clip dello schermo diviso, dagli Strumenti alla seconda app. |
+| [docs/media/demo-split.mp4](../media/demo-split.mp4) | La stessa clip in H.264 1280×720. |
+| [docs/media/split-picker.webp](../media/split-picker.webp) | La griglia delle app nella metà libera. |
+| [docs/media/split-screen.webp](../media/split-screen.webp) | Due app affiancate con il riquadro attivo evidenziato. |
+| [docs/media/game-locations.webp](../media/game-locations.webp) | Le posizioni dei giochi: cartella della libreria, cartelle e app aggiunte. |
 
 ## Documentazione tecnica e registri datati
 
 | File | Responsabilità |
 |---|---|
 | [docs/README.md](../README.md) | Indice della documentazione: cosa c'è in ogni cartella, per chi è e da dove partire. |
+| [docs/library-guide.md](../library-guide.md) | La guida di NX Library a libreria e porting (Spotlight, Steam, build, salvataggi, trucchi, mod, temi), con i nomi di SwiftDeck. |
 | [docs/how-it-works/architecture.md](../how-it-works/architecture.md) | Come funziona oggi ogni area: confini dei componenti, regole, dati su disco e verifiche; niente storia né stati di validazione. |
 | [docs/how-it-works/flows.md](../how-it-works/flows.md) | Schemi dei flussi completi: avvio, libreria, Play Switch e Steam, Add Game, salvataggi, mod, impostazioni, aggiornamento dell’app. |
 | [docs/how-it-works/steam.md](../how-it-works/steam.md) | Riferimento unico dell’integrazione Steam: file letti, stati, osservazione, libreria, Play, ore, achievement, scelte e limiti. |

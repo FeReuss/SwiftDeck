@@ -188,6 +188,8 @@ final class Router {
     var isSearchPresented = false
     var isMenuPresented = false
     func openSettings(_ section: SettingsSection) { route = .settings(section) }
+    func closeMenu() { isMenuPresented = false }
+    func showTVHome() { route = .home }
 }
 final class WindowState { var attachedSheet: Int?; var isSheet = false }
 final class ApplicationState {
@@ -197,9 +199,12 @@ final class ApplicationState {
 }
 let NSApp = ApplicationState()
 final class NativeMenus { var isTracking = false }
+/// TV mode's session: a game held under the quick menu keeps SwiftDeck's own screens off the controller.
+@MainActor final class DesktopSession { var heldGame: Int? }
 @MainActor final class GameControllerService {
     static let shared = GameControllerService()
     var onAction: ((GamepadAction) -> Void)?
+    var tvMode = false
 }
 @MainActor final class InputRecorder { var actions: [GamepadAction] = [] }
 // ACTUAL_ACTION_NAMES
@@ -212,6 +217,7 @@ final class NativeMenus { var isTracking = false }
     let router = Router()
     let viewModel = ViewModel()
     let nativeMenus = NativeMenus()
+    let desktop = DesktopSession()
     var isCloseGameOpen = false
     var showsWelcome = false
     var showsSettingsNotice = false
@@ -363,7 +369,8 @@ final class NativeMenus { var isTracking = false }
             ("key sheet", { NSApp.keyWindow = $0 ? WindowState() : nil; NSApp.keyWindow?.isSheet = $0 }),
             ("sheet on key window", { NSApp.keyWindow = $0 ? WindowState() : nil; NSApp.keyWindow?.attachedSheet = $0 ? 1 : nil }),
             ("sheet on main window, no key window", { NSApp.mainWindow = $0 ? WindowState() : nil; NSApp.mainWindow?.attachedSheet = $0 ? 1 : nil }),
-            ("native menu", { input.nativeMenus.isTracking = $0 })
+            ("native menu", { input.nativeMenus.isTracking = $0 }),
+            ("game held under the quick menu", { input.desktop.heldGame = $0 ? 1 : nil })
         ]
         for (name, block) in blockers {
             block(true)
@@ -372,7 +379,7 @@ final class NativeMenus { var isTracking = false }
             }
             require(received.actions.isEmpty && input.router.route == .library && !input.router.isMenuPresented,
                     "Controller must not navigate or launch underneath \(name)")
-            if name != "native menu" {
+            if name != "native menu" && name != "game held under the quick menu" {
                 require(!input.availability().general, "Native menu commands must yield to \(name)")
             }
             // An internal update confirmation is also below the native window.
@@ -396,6 +403,18 @@ final class NativeMenus { var isTracking = false }
         GameControllerService.shared.onAction?(.confirm)
         require(input.dialogActions == [.confirm] && received.actions.isEmpty,
                 "An internal update dialog must still receive input when no native window is open")
+        input.showsUpdateOffer = false
+        input.isCloseGameOpen = false
+        input.dialogActions = []
+        input.router.route = .collection
+        input.router.isMenuPresented = true
+        GameControllerService.shared.onAction?(.home)
+        require(input.router.route == .collection, "Home must do nothing outside TV mode")
+        GameControllerService.shared.tvMode = true
+        GameControllerService.shared.onAction?(.home)
+        require(input.router.route == .home && !input.router.isMenuPresented,
+                "Home must close the menu and open the TV home in TV mode")
+        GameControllerService.shared.tvMode = false
         if failures > 0 { exit(1) }
         print("Actual app review checks passed: achievement startup, logo platform, wheel focus, Mods reads, Steam launch, native dialogs and input routing.")
     }
@@ -425,7 +444,9 @@ host = host.replace('// ACTUAL_DIALOG', declaration(
     'Sources/NXLibrary/Views/Shell/AppShellView.swift', '    private var nativeDialogOwnsInput:'))
 controller = declaration('Sources/NXLibrary/Views/Shell/AppShellView.swift',
                          '        GameControllerService.shared.onAction =')
-host = host.replace('// ACTUAL_CONTROLLER', controller.replace('[weak viewModel, weak router]', '[self, weak viewModel, weak router]'))
+capture = '[weak viewModel, weak router, desktop]'
+assert capture in controller, 'the controller closure captures the desktop session'
+host = host.replace('// ACTUAL_CONTROLLER', controller.replace(capture, '[self, weak viewModel, weak router]'))
 names = sorted(set(re.findall(r'name: \.(nx\w+)', controller)))
 host = host.replace('// ACTUAL_ACTION_NAMES', 'extension Notification.Name {\n' + '\n'.join(
     f'    static let {name} = Notification.Name("{name}")' for name in names) + '\n}')

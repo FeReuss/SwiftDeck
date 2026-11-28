@@ -34,7 +34,7 @@ public enum MenuAction: String, CaseIterable, Identifiable, Equatable {
 
 /// The pills stacked above Power.
 public enum PowerAction: String, CaseIterable, Identifiable, Equatable {
-    case quit, hide, relaunch
+    case quit, hide, relaunch, sleep
     public var id: String { rawValue }
 
     public var title: String {
@@ -42,6 +42,7 @@ public enum PowerAction: String, CaseIterable, Identifiable, Equatable {
         case .quit: return L10n.text("Quit")
         case .hide: return L10n.text("Hide")
         case .relaunch: return L10n.text("Restart app")
+        case .sleep: return L10n.text("Sleep")
         }
     }
 
@@ -50,6 +51,7 @@ public enum PowerAction: String, CaseIterable, Identifiable, Equatable {
         case .quit: return .power
         case .hide: return .hidden
         case .relaunch: return .restartAlt
+        case .sleep: return .sleep
         }
     }
 }

@@ -1,0 +1,318 @@
+<title>Controles de SwiftDeck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: a console settings screen — brand and context pickers on top, the face-button diamond beside the
+   button list, everything on SwiftDeck's night-blue ground. Single dark look, on purpose. */
+:root {
+  --ground: #0b1030;
+  --panel: #141a44;
+  --panel-2: #1c2358;
+  --line: #2c3470;
+  --ink: #eef0ff;
+  --ink-soft: #a9b0d8;
+  --violet: #8b6cf0;
+  --teal: #2fb8c4;
+  --focus: #ffffff;
+  --warn: #ff8a7a;
+  --display: "Chakra Petch", "Avenir Next Condensed", system-ui, sans-serif;
+  --text: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: dark;
+}
+body {
+  background: radial-gradient(1200px 600px at 20% -10%, #2a1a5e 0%, transparent 60%),
+              radial-gradient(900px 500px at 110% 10%, #0f4a5e 0%, transparent 55%), var(--ground);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+  display: grid;
+  gap: 28px;
+}
+header { display: grid; gap: 8px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { color: var(--ink-soft); max-width: 62ch; margin: 0; }
+.pickers { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+.picker { display: grid; gap: 8px; }
+.picker-label { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.segments { display: flex; flex-wrap: wrap; gap: 6px; }
+.segments button {
+  font: 600 14px/1 var(--text); color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 10px; padding: 10px 14px; cursor: pointer; transition: background .15s, border-color .15s;
+}
+.segments button:hover { border-color: var(--violet); }
+.segments button[aria-pressed="true"] { background: var(--focus); color: var(--ground); border-color: var(--focus); }
+.segments button:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.main { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.diamond { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+.diamond h2, .list h2 { font-family: var(--display); font-weight: 600; font-size: 19px; margin: 0; }
+.diamond svg { width: 100%; max-width: 260px; height: auto; justify-self: center; }
+.diamond p { margin: 0; color: var(--ink-soft); font-size: 13.5px; }
+.list { display: grid; gap: 12px; min-width: 0; }
+.context-note { color: var(--ink-soft); margin: 0; max-width: 64ch; }
+.rows { display: grid; gap: 8px; }
+.row {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px;
+}
+@media (max-width: 460px) { .row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+.chip {
+  font-family: var(--mono); font-weight: 600; font-size: 13px; color: var(--ground); background: var(--ink);
+  border-radius: 999px; padding: 5px 11px; justify-self: start; white-space: nowrap;
+}
+.chip.role { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.what { min-width: 0; }
+.what strong { font-weight: 600; }
+.what .hold { display: block; color: var(--warn); font-size: 13px; }
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.principle { background: var(--panel-2); border-radius: 14px; padding: 16px; display: grid; gap: 6px; }
+.principle b { font-family: var(--display); font-weight: 600; font-size: 16px; }
+.principle span { color: var(--ink-soft); font-size: 13.5px; }
+footer { color: var(--ink-soft); font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SwiftDeck Frontend · Modo TV</div>
+    <h1>Controles de SwiftDeck</h1>
+    <p class="lede">Cada botón significa lo mismo en todas las apps. Elige tu mando y dónde estás para ver qué hace cada uno. Atrás es siempre el botón de arriba; mantenerlo 3 segundos cierra la app.</p>
+  </header>
+
+  <div class="pickers">
+    <div class="picker">
+      <span class="picker-label" id="brand-label">Tu mando</span>
+      <div class="segments" role="group" aria-labelledby="brand-label" id="brands"></div>
+    </div>
+    <div class="picker">
+      <span class="picker-label" id="context-label">Dónde estás</span>
+      <div class="segments" role="group" aria-labelledby="context-label" id="contexts"></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <section class="diamond" aria-label="Botones frontales">
+      <h2>Los cuatro botones frontales</h2>
+      <svg viewBox="0 0 240 240" role="img" aria-labelledby="diamond-title" id="diamond">
+        <title id="diamond-title">Posición de Confirmar, Cancelar, Atrás y Contexto</title>
+      </svg>
+      <p id="diamond-note"></p>
+    </section>
+
+    <section class="list" aria-live="polite">
+      <h2 id="context-title"></h2>
+      <p class="context-note" id="context-note"></p>
+      <div class="rows" id="rows"></div>
+    </section>
+  </div>
+
+  <section class="principles" aria-label="Ideas de la filosofía">
+    <div class="principle"><b>Un botón, un significado</b><span>Confirmar, Cancelar, Atrás y Contexto hacen lo mismo en Safari, en Finder o en el teclado en pantalla.</span></div>
+    <div class="principle"><b>Las tiras se abren y se cierran igual</b><span>Izquierda y derecha mueven, A elige, B o Atrás cierran. El botón que abrió una tira también la cierra.</span></div>
+    <div class="principle"><b>Los juegos se quedan el mando</b><span>Sobre un juego SwiftDeck solo escucha Home: menú rápido con un toque, inicio si lo mantienes.</span></div>
+  </section>
+
+  <footer>Guía del fork SwiftDeck (rama console/tv-mode, 24 nov 2026). La tabla en código es <code>DesktopControls</code>; el plan está en docs/tv-mode/PLAN.md.</footer>
+</div>
+
+<script>
+const BRANDS = {
+  xbox: { name: "Xbox", confirm: "A", cancel: "B", back: "Y", context: "X", lb: "LB", rb: "RB", lt: "LT", rt: "RT",
+          view: "Vista", menu: "Menú", home: "Xbox", ls: "L3", rs: "R3",
+          pos: { bottom: "confirm", right: "cancel", top: "back", left: "context" } },
+  playstation: { name: "PlayStation", confirm: "✕", cancel: "○", back: "△", context: "□", lb: "L1", rb: "R1", lt: "L2", rt: "R2",
+          view: "Create", menu: "Options", home: "PS", ls: "L3", rs: "R3",
+          pos: { bottom: "confirm", right: "cancel", top: "back", left: "context" } },
+  nintendo: { name: "Nintendo", confirm: "A", cancel: "B", back: "X", context: "Y", lb: "L", rb: "R", lt: "ZL", rt: "ZR",
+          view: "−", menu: "+", home: "Home", ls: "L3", rs: "R3",
+          pos: { right: "confirm", bottom: "cancel", top: "back", left: "context" } }
+};
+const ROLE = { confirm: "Confirmar", cancel: "Cancelar", back: "Atrás", context: "Contexto" };
+const ROLE_COLOR = { confirm: "#2fb8c4", cancel: "#ff8a7a", back: "#ffffff", context: "#8b6cf0" };
+
+const CONTEXTS = {
+  app: { tab: "En una app", title: "Manejando una app (Safari, Finder…)",
+    note: "El stick izquierdo salta entre botones, enlaces y campos (foco) o mueve un cursor grande (L3 cambia). El cursor de macOS se oculta.",
+    rows: [
+      ["confirm", "Activar lo enfocado · con cursor, clic izquierdo (mantener y mover = arrastrar)"],
+      ["cancel", "Esc: cierra menús, ventanas emergentes y diálogos"],
+      ["back", "Atrás (⌘[ o el botón Atrás de la app)", "Mantener 3 s: cerrar la app"],
+      ["context", "Clic derecho · menú contextual"],
+      ["lb/rb", "Pestaña anterior / siguiente · con cursor: clic izquierdo / derecho"],
+      ["lt", "Mantener = Mayús: el D-pad selecciona texto"],
+      ["rt", "Tira de edición: copiar, cortar, pegar, todo, deshacer, rehacer"],
+      ["view", "Teclado en pantalla", "Mantener: buscar comandos de la app o en la página"],
+      ["menu", "Tira de herramientas: teclado, buscar, cambiar de app, foco o cursor, leyenda de botones (fija o momentánea), dividir pantalla, inicio, cerrar"],
+      ["home", "Menú rápido: apps abiertas, inicio, cerrar, suspender; arriba/abajo = volumen", "Mantener: inicio de SwiftDeck"],
+      ["sticks", "Izquierdo: foco o cursor · derecho: scroll vertical y horizontal"],
+      ["ls", "Alternar foco ↔ cursor (cada app recuerda el suyo)"],
+      ["dpad", "Flechas del teclado"],
+      ["touchpad", "DualSense: deslizar pasa la app a modo cursor y lo mueve (A, L1 y R1 hacen clic), pulsar hace clic, dos dedos hacen scroll"]
+    ] },
+  dialog: { tab: "Diálogos", title: "Abrir, Guardar, elegir carpeta y alertas",
+    note: "Cualquier diálogo de una app (también el selector del Finder que abre SwiftDeck). La leyenda muestra los nombres de sus propios botones y no se oculta mientras esté abierto.",
+    rows: [
+      ["menu", "Botón por defecto del diálogo: Abrir, Elegir, Guardar, Aceptar…"],
+      ["back", "Botón Cancelar del diálogo", "Mantener 3 s: cerrar la app"],
+      ["confirm", "Activar lo enfocado (una carpeta, un archivo, una opción)"],
+      ["cancel", "Esc"],
+      ["sticks", "Moverse por el diálogo como por cualquier ventana · derecho: scroll"],
+      ["dpad", "Flechas: moverse por la lista de archivos"]
+    ] },
+  split: { tab: "Pantalla dividida", title: "Elegir la segunda app",
+    note: "Menú → Dividir pantalla: la app actual pasa a su mitad y en la otra mitad aparece la cuadrícula de apps, manejada con el mando sin salir de la app.",
+    rows: [
+      ["dpad", "Moverse por la cuadrícula (también el stick izquierdo)"],
+      ["confirm", "Abrir la app en esta mitad"],
+      ["lb/rb", "Saltar a la letra anterior / siguiente"],
+      ["cancel", "Volver a la app sola"],
+      ["back", "Volver a la app sola"],
+      ["home", "Menú rápido (cierra la cuadrícula)"]
+    ] },
+  keyboard: { tab: "Teclado", title: "Teclado en pantalla",
+    note: "Se abre solo al enfocar un campo de texto, o con Vista. Se coloca arriba si el campo está abajo.",
+    rows: [
+      ["confirm", "Escribir la tecla"],
+      ["cancel", "Borrar"],
+      ["context", "Espacio"],
+      ["back", "Cerrar el teclado", "Mantener 3 s: cerrar la app"],
+      ["lb/rb", "Mover el cursor de texto"],
+      ["lt", "Mayúsculas (una letra)"],
+      ["rt", "Intro"],
+      ["ls", "Página de símbolos y acentos (á é í ó ú ü ¿ ¡)"],
+      ["dpad", "Moverse por las teclas (también el stick izquierdo)"]
+    ] },
+  strips: { tab: "Tiras", title: "Tiras de herramientas, edición y menú rápido",
+    note: "Una fila de casillas como la selección rápida de Zelda. Cerrar o suspender piden una segunda A.",
+    rows: [
+      ["dpad", "Izquierda / derecha: moverse · en el menú rápido, arriba / abajo: volumen"],
+      ["confirm", "Elegir (cerrar y suspender: pulsar dos veces)"],
+      ["cancel", "Cerrar la tira"],
+      ["back", "Cerrar la tira"],
+      ["menu", "Cierra la tira de herramientas"],
+      ["rt", "Cierra la tira de edición"],
+      ["home", "Cierra el menú rápido"]
+    ] },
+  game: { tab: "En un juego", title: "Sobre un juego a pantalla completa",
+    note: "El mando es del juego. SwiftDeck solo escucha Home (y Vista + Menú). Con el menú rápido abierto SwiftDeck toma el foco y el juego deja de recibir los botones; al cerrarlo, el juego vuelve a tenerlo.",
+    rows: [
+      ["home", "Menú rápido sobre el juego: cambiar de app, inicio, cerrar el juego, suspender", "Mantener: inicio de SwiftDeck"],
+      ["view+menu", "Mantener los dos medio segundo: el mismo menú rápido, por si macOS se queda Home"],
+      ["back", "Es un botón del juego: no cierra nada"]
+    ] },
+  home: { tab: "En SwiftDeck", title: "Inicio, Todas las apps y fichas",
+    note: "Filas Recientes, Juegos y Apps. A abre la ficha (juego o app) antes de abrirlo. Al final de Juegos, Añadir juegos lista las carpetas y apps donde se buscan juegos.",
+    rows: [
+      ["confirm", "Abrir la ficha · en la ficha, el botón elegido (Abrir, Fijar, Desinstalar)"],
+      ["cancel", "Volver"],
+      ["back", "Volver"],
+      ["context", "Opciones de la casilla: jugar, cerrar, fijar, mover, quitar de Recientes · en Añadir juegos, quitar la ubicación"],
+      ["view", "Todas las apps · en Buscar un juego, teclado en pantalla"],
+      ["menu", "Menú de SwiftDeck (ajustes, encendido, suspender)"],
+      ["lb/rb", "Cambiar de fila · en Todas las apps, saltar de letra"],
+      ["home", "Ir al inicio"]
+    ] }
+};
+
+let brand = "playstation";
+let context = "app";
+try { brand = localStorage.getItem("brand") || brand; context = localStorage.getItem("context") || context; } catch (e) {}
+if (!BRANDS[brand]) brand = "playstation";
+if (!CONTEXTS[context]) context = "app";
+
+function label(key) {
+  const b = BRANDS[brand];
+  if (key === "lb/rb") return b.lb + " / " + b.rb;
+  if (key === "view+menu") return b.view + " + " + b.menu;
+  if (key === "sticks") return "Sticks";
+  if (key === "dpad") return "D-pad";
+  if (key === "touchpad") return "Trackpad";
+  return b[key] ?? key;
+}
+
+function segmented(container, items, current, onPick) {
+  container.textContent = "";
+  for (const [id, text] of items) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = container.id + "-" + id;
+    button.textContent = text;
+    button.setAttribute("aria-pressed", String(id === current));
+    button.addEventListener("click", () => onPick(id));
+    container.append(button);
+  }
+}
+
+function drawDiamond() {
+  const svg = document.getElementById("diamond");
+  [...svg.querySelectorAll("g")].forEach(g => g.remove());
+  const b = BRANDS[brand];
+  const spots = { top: [120, 52], right: [188, 120], bottom: [120, 188], left: [52, 120] };
+  const ns = "http://www.w3.org/2000/svg";
+  for (const [spot, [x, y]] of Object.entries(spots)) {
+    const role = b.pos[spot];
+    const g = document.createElementNS(ns, "g");
+    const circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("cx", x); circle.setAttribute("cy", y); circle.setAttribute("r", 30);
+    circle.setAttribute("fill", "#1c2358"); circle.setAttribute("stroke", ROLE_COLOR[role]); circle.setAttribute("stroke-width", 3);
+    const glyph = document.createElementNS(ns, "text");
+    glyph.setAttribute("x", x); glyph.setAttribute("y", y + 7); glyph.setAttribute("text-anchor", "middle");
+    glyph.setAttribute("font-family", "JetBrains Mono, monospace"); glyph.setAttribute("font-size", 22);
+    glyph.setAttribute("font-weight", 600); glyph.setAttribute("fill", "#eef0ff");
+    glyph.textContent = b[role];
+    const name = document.createElementNS(ns, "text");
+    const below = spot === "top" ? y - 40 : y + 48;
+    name.setAttribute("x", x); name.setAttribute("y", spot === "top" ? y - 38 : below);
+    name.setAttribute("text-anchor", "middle"); name.setAttribute("font-family", "Inter, sans-serif");
+    name.setAttribute("font-size", 12.5); name.setAttribute("font-weight", 600); name.setAttribute("fill", ROLE_COLOR[role]);
+    name.textContent = ROLE[role];
+    g.append(circle, glyph, name);
+    svg.append(g);
+  }
+  document.getElementById("diamond-note").textContent = brand === "nintendo"
+    ? "En Nintendo, Confirmar es la A de la derecha y Cancelar la B de abajo, como en la consola. Atrás sigue siendo el de arriba (X)."
+    : "Confirmar abajo, Cancelar a la derecha, Contexto a la izquierda y Atrás arriba.";
+}
+
+function render() {
+  segmented(document.getElementById("brands"), Object.entries(BRANDS).map(([id, b]) => [id, b.name]), brand, id => {
+    brand = id; try { localStorage.setItem("brand", id); } catch (e) {} render();
+  });
+  segmented(document.getElementById("contexts"), Object.entries(CONTEXTS).map(([id, c]) => [id, c.tab]), context, id => {
+    context = id; try { localStorage.setItem("context", id); } catch (e) {} render();
+  });
+  drawDiamond();
+  const c = CONTEXTS[context];
+  document.getElementById("context-title").textContent = c.title;
+  document.getElementById("context-note").textContent = c.note;
+  const rows = document.getElementById("rows");
+  rows.textContent = "";
+  for (const [key, what, hold] of c.rows) {
+    const row = document.createElement("div");
+    row.className = "row";
+    const chip = document.createElement("span");
+    chip.className = ROLE[key] ? "chip" : "chip role";
+    chip.textContent = label(key) + (ROLE[key] ? " · " + ROLE[key] : "");
+    if (ROLE[key]) { chip.style.background = ROLE_COLOR[key]; chip.style.color = "#0b1030"; }
+    const text = document.createElement("div");
+    text.className = "what";
+    const strong = document.createElement("strong");
+    strong.textContent = what;
+    text.append(strong);
+    if (hold) { const h = document.createElement("span"); h.className = "hold"; h.textContent = hold; text.append(h); }
+    row.append(chip, text);
+    rows.append(row);
+  }
+}
+render();
+</script>

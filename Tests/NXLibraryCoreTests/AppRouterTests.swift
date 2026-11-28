@@ -116,8 +116,8 @@ final class MenuSelectionModelTests: XCTestCase {
                        [.addGame, .refreshLibrary, .settings, .theme, .console, .setupCheck, .manageSources, .power])
         XCTAssertEqual(MenuAction.allCases.map(\.title),
                        ["Add Game", "Library refresh", "Settings", "Theme", "Console", "Setup check", "Manage sources", "Power"])
-        XCTAssertEqual(PowerAction.allCases, [.quit, .hide, .relaunch])
-        XCTAssertEqual(PowerAction.allCases.map(\.title), ["Quit", "Hide", "Restart app"])
+        XCTAssertEqual(PowerAction.allCases, [.quit, .hide, .relaunch, .sleep])
+        XCTAssertEqual(PowerAction.allCases.map(\.title), ["Quit", "Hide", "Restart app", "Sleep"])
     }
 
     func testMoveClampsAtBothEnds() {
@@ -139,7 +139,7 @@ final class MenuSelectionModelTests: XCTestCase {
         model.movePower(by: 1)
         XCTAssertEqual(model.power, .hide)
         model.movePower(by: 5)
-        XCTAssertEqual(model.power, .relaunch)
+        XCTAssertEqual(model.power, .sleep, "clamped at the last pill")
         model.movePower(by: -9)
         XCTAssertEqual(model.power, .quit)
         model.closePower()

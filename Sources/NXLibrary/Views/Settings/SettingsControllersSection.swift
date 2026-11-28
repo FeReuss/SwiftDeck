@@ -32,6 +32,9 @@ struct SettingsControllersSection: View {
                 onViewControls()
             }
 
+            SeleneToggleRow("Vibration", subtitle: "The controller vibrates softly as you move between items.",
+                            isOn: $settings.settings.controllerVibration)
+
             SeleneRow("Stick navigation deadzone",
                       subtitle: "Library navigation",
                       info: "Adjusts minimum thumbstick deflection needed to trigger menu navigation. Increase if your analog stick has slight drift causing unintended scrolling.") {
@@ -59,6 +62,9 @@ struct SettingsControllersSection: View {
             },
             .init(id: "layout", title: "Button layout") {
                 onViewControls()
+            },
+            .init(id: "vibration", title: "Vibration") {
+                settings.settings.controllerVibration.toggle()
             },
             .value("deadzone", "Stick navigation deadzone") { step in
                 controller.deadzone = min(0.80, max(0.10, controller.deadzone + 0.05 * Float(step)))

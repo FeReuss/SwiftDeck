@@ -24,11 +24,11 @@ final class ArcaneNameTests: XCTestCase {
     }
 
     func testUserAgentNamesArcane() {
-        XCTAssertEqual(AppIdentity.userAgent(version: "0.2"), "Arcane/0.2 (macOS; +https://github.com/Bium23/NxLibrary)")
+        XCTAssertEqual(AppIdentity.userAgent(version: "0.2"), "SwiftDeck/0.2 (macOS; +https://github.com/FeReuss/SwiftDeck)")
     }
 
     func testProjectDocsOpenTheReadmeOnlineOnEveryMac() {
-        XCTAssertEqual(AppIdentity.documentationPage.absoluteString, "https://github.com/Bium23/NxLibrary#readme")
+        XCTAssertEqual(AppIdentity.documentationPage.absoluteString, "https://github.com/FeReuss/SwiftDeck#readme")
     }
 
     func testNoSourceSendsTheOldUserAgent() throws {

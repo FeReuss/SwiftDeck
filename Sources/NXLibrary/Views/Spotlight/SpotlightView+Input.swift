@@ -62,7 +62,13 @@ extension SpotlightView {
         case .confirm:
             confirm()
         case .cancel:
-            if router.isSearchPresented { router.isSearchPresented = false }
+            if router.isSearchPresented {
+                router.isSearchPresented = false
+            } else if viewModel.spotlight.focus == .row, GameControllerService.shared.tvMode {
+                // TV mode: Spotlight is a game's page reached from the TV home, and B goes back to it.
+                router.showTVHome()
+                return
+            }
             mutate { if $0.focus != .row { $0.focus = .row; moved = true } }
         case .secondaryAction:
             // X scrolls to the game's page (the pills), like Down from the row.
@@ -89,7 +95,8 @@ extension SpotlightView {
             router.isMenuPresented = true
         case .menuHold:
             router.openSettings(.startUp)
-        case .rightStickPress:
+        case .rightStickPress, .home:
+            // Home never reaches a screen: the shell takes it to TV mode's home.
             break
         }
         if moved { SoundEffectService.shared.play(.focus) }

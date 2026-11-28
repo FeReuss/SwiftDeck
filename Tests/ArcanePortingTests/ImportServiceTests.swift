@@ -57,6 +57,16 @@ final class ImportServiceTests: XCTestCase {
         XCTAssertEqual(apps.map { $0.appURL.lastPathComponent }, ["Game.app"])
     }
 
+    func testAGameLocationMayNameASingleApp() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let app = root.appendingPathComponent("Loose/Game.app")
+        try FileManager.default.createDirectory(at: app.appendingPathComponent("Contents"), withIntermediateDirectories: true)
+        try nxnativePlist().write(to: app.appendingPathComponent("Contents/Info.plist"))
+        let apps = ImportService().scan(directories: [root.appendingPathComponent("Empty"), app, root])
+        XCTAssertEqual(apps.map(\.appURL.lastPathComponent), ["Game.app"], "found once, as an app and in its folder")
+    }
+
     func testOverlappingRootsDoNotDuplicateTheSameApp() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: root) }

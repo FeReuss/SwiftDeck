@@ -168,6 +168,30 @@ public struct AppSettings: Codable, Equatable {
     public var steamInBackground = true
     /// The one-time "Welcome to Arcane" screen was shown, or a first setup finished (new installs never see it).
     public var welcomeArcaneShown = false
+    /// TV mode (docs/tv-mode/PLAN.md): Arcane covers the screen without the Dock or the menu bar, opens on the TV
+    /// home and drives the apps it opens from the controller.
+    public var tvMode = true
+    /// How the left stick drives an app at first; L3 switches.
+    public var tvPointerMode: PointerMode = .focus
+    public var tvPointerSpeed: PointerSpeed = .normal
+    /// The keyboard opens by itself when a text field takes the focus.
+    public var tvAutoKeyboard = true
+    /// The button hints stay over apps instead of stepping aside after a few seconds (Menu → Button hints).
+    public var tvAlwaysShowHints = false
+    /// Where games are looked for besides the library's folder (`GameLocations`): folders and single apps.
+    public var tvGameLocations: [String] = []
+    /// How far the DualSense touchpad moves the pointer.
+    public var tvTouchpadSensitivity: TouchpadSensitivity = .normal
+    /// The Dock hides by itself while SwiftDeck runs (macOS's own setting, put back when SwiftDeck quits).
+    public var tvHideDock = true
+    /// The controller vibrates softly as the focus moves.
+    public var controllerVibration = true
+    /// The screen SwiftDeck fills, by its name (a television beside the Mac's display); nil is the main screen.
+    public var tvScreenName: String? = nil
+    /// The apps of the home's Apps row, in order (bundle IDs).
+    public var tvPinnedApps: [String] = AppSettings.defaultPinnedApps
+    public static let defaultPinnedApps = ["com.apple.Safari", "com.apple.Music", "com.apple.Photos",
+                                           "com.apple.finder", "com.apple.systempreferences"]
     /// The modules' own settings, kept as written under `moduleKeys` (Porting reads them in
     /// `AppSettings+Porting.swift`).
     public var moduleValues: [String: CatalogJSON] = [:]
@@ -257,6 +281,8 @@ public struct AppSettings: Codable, Equatable {
         case settingsWallpaperID, keepWallpaperOnGames, showsSessionCard
         case steamInBackground
         case welcomeArcaneShown
+        case tvMode, tvPointerMode, tvPointerSpeed, tvAutoKeyboard, tvPinnedApps
+        case tvTouchpadSensitivity, tvHideDock, controllerVibration, tvScreenName, tvAlwaysShowHints, tvGameLocations
     }
 
     public init(from decoder: Decoder) throws {
@@ -303,6 +329,19 @@ public struct AppSettings: Codable, Equatable {
         self.showsSessionCard = try container.decodeIfPresent(Bool.self, forKey: .showsSessionCard) ?? true
         self.steamInBackground = try container.decodeIfPresent(Bool.self, forKey: .steamInBackground) ?? true
         self.welcomeArcaneShown = try container.decodeIfPresent(Bool.self, forKey: .welcomeArcaneShown) ?? false
+        self.tvMode = try container.decodeIfPresent(Bool.self, forKey: .tvMode) ?? true
+        // An unknown value (a newer build's) falls back to the default instead of failing the whole file.
+        self.tvPointerMode = (try? container.decodeIfPresent(PointerMode.self, forKey: .tvPointerMode)) ?? .focus
+        self.tvPointerSpeed = (try? container.decodeIfPresent(PointerSpeed.self, forKey: .tvPointerSpeed)) ?? .normal
+        self.tvAutoKeyboard = try container.decodeIfPresent(Bool.self, forKey: .tvAutoKeyboard) ?? true
+        self.tvPinnedApps = try container.decodeIfPresent([String].self, forKey: .tvPinnedApps) ?? Self.defaultPinnedApps
+        self.tvTouchpadSensitivity = (try? container.decodeIfPresent(TouchpadSensitivity.self,
+                                                                     forKey: .tvTouchpadSensitivity)) ?? .normal
+        self.tvHideDock = try container.decodeIfPresent(Bool.self, forKey: .tvHideDock) ?? true
+        self.controllerVibration = try container.decodeIfPresent(Bool.self, forKey: .controllerVibration) ?? true
+        self.tvScreenName = try container.decodeIfPresent(String.self, forKey: .tvScreenName)
+        self.tvAlwaysShowHints = try container.decodeIfPresent(Bool.self, forKey: .tvAlwaysShowHints) ?? false
+        self.tvGameLocations = try container.decodeIfPresent([String].self, forKey: .tvGameLocations) ?? []
         let others = try decoder.container(keyedBy: ModuleKey.self)
         for key in others.allKeys where Self.moduleKeys.contains(key.stringValue) {
             moduleValues[key.stringValue] = try others.decode(CatalogJSON.self, forKey: key)
@@ -351,6 +390,17 @@ public struct AppSettings: Codable, Equatable {
         try c.encode(showsSessionCard, forKey: .showsSessionCard)
         try c.encode(steamInBackground, forKey: .steamInBackground)
         try c.encode(welcomeArcaneShown, forKey: .welcomeArcaneShown)
+        try c.encode(tvMode, forKey: .tvMode)
+        try c.encode(tvPointerMode, forKey: .tvPointerMode)
+        try c.encode(tvPointerSpeed, forKey: .tvPointerSpeed)
+        try c.encode(tvAutoKeyboard, forKey: .tvAutoKeyboard)
+        try c.encode(tvPinnedApps, forKey: .tvPinnedApps)
+        try c.encode(tvTouchpadSensitivity, forKey: .tvTouchpadSensitivity)
+        try c.encode(tvHideDock, forKey: .tvHideDock)
+        try c.encode(controllerVibration, forKey: .controllerVibration)
+        try c.encodeIfPresent(tvScreenName, forKey: .tvScreenName)
+        try c.encode(tvAlwaysShowHints, forKey: .tvAlwaysShowHints)
+        try c.encode(tvGameLocations, forKey: .tvGameLocations)
         var others = encoder.container(keyedBy: ModuleKey.self)
         for (key, value) in moduleValues.sorted(by: { $0.key < $1.key }) where Self.moduleKeys.contains(key) {
             try others.encode(value, forKey: ModuleKey(key))

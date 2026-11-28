@@ -22,6 +22,8 @@ struct FindGameView: View {
     @State private var focused: Int?
     @State private var keyMonitor: Any?
     @FocusState private var fieldFocused: Bool
+    /// TV mode's on-screen keyboard, open while the controller types the query (View).
+    @State private var keyboard: OnScreenKeyboard?
 
     private static let columns = 6
     private static let limit = 12
@@ -46,12 +48,18 @@ struct FindGameView: View {
             }
             .padding(.top, canvas.u(110))
             .padding(.horizontal, canvas.u(120))
+            if let keyboard {
+                VStack {
+                    Spacer()
+                    OnScreenKeyboardView(keyboard: keyboard)
+                        .frame(width: canvas.u(1100))
+                        .padding(.bottom, canvas.u(130))
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
             VStack {
                 Spacer()
-                SeleneHintsBar(right: [
-                    HintItem(.b, L10n.text("Close")) { close() },
-                    HintItem(.a, L10n.text("Select"))
-                ], bottom: SeleneBottomScrim.hintsBottom)
+                SeleneHintsBar(right: hints, bottom: SeleneBottomScrim.hintsBottom)
             }
         }
         .onAppear {
@@ -60,6 +68,7 @@ struct FindGameView: View {
         }
         .onDisappear(perform: removeKeyMonitor)
         .onChange(of: query) { focused = nil }
+        .animation(SeleneTheme.quick, value: keyboard != nil)
         .onChange(of: results.map(\.id)) { focused = nil }
         .onReceive(NotificationCenter.default.publisher(for: .nxFindGameGamepadAction)) { note in
             guard let action = note.object as? GamepadAction else { return }
@@ -130,9 +139,54 @@ struct FindGameView: View {
         .accessibilityAddTraits(.isButton)
     }
 
+    private var hints: [HintItem] {
+        if keyboard != nil {
+            return [HintItem(.b, L10n.text("Delete")), HintItem(.a, L10n.text("Type")),
+                    HintItem(.view, L10n.text("Done"))]
+        }
+        var items = [HintItem(.b, L10n.text("Close")) { close() }, HintItem(.a, L10n.text("Select"))]
+        if GameControllerService.shared.tvMode { items.insert(HintItem(.view, L10n.text("Keyboard")), at: 0) }
+        return items
+    }
+
     // MARK: - Input
 
+    /// The on-screen keyboard owns the controller while it is open: the same keys as over an app.
+    private func type(_ action: GamepadAction) {
+        guard var typing = keyboard else { return }
+        let controller = GameControllerService.shared
+        switch action {
+        case .navigateUp: typing.move(.up)
+        case .navigateDown: typing.move(.down)
+        case .navigateLeft: typing.move(.left)
+        case .navigateRight: typing.move(.right)
+        case .confirm:
+            if typing.press().apply(to: &query) { keyboard = nil; return pick(results.first) }
+        case .cancel: KeyboardOutput.delete.apply(to: &query)
+        case .jumpToEnd:
+            keyboard = nil
+            return pick(results.first)
+        case .view:
+            keyboard = nil
+            return
+        case _ where controller.isBack(action):
+            keyboard = nil
+            return
+        case _ where controller.isContext(action): KeyboardOutput.text(" ").apply(to: &query)
+        default: return
+        }
+        keyboard = typing
+        SoundEffectService.shared.play(.focus)
+    }
+
     private func handle(_ action: GamepadAction) {
+        if keyboard != nil { return type(action) }
+        if action == .view, GameControllerService.shared.tvMode {
+            focused = nil
+            keyboard = OnScreenKeyboard()
+            SoundEffectService.shared.play(.openPanel)
+            return
+        }
         let count = results.count
         switch action {
         case .navigateDown:

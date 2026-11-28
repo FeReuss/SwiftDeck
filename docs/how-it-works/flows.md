@@ -172,7 +172,16 @@ In System → About, il pulsante Support Arcane compare tra il riepilogo dell’
 
 Tornando alla home, le viste delle tessere ricreate leggono subito le immagini decodificate in `TileArtMemo`; i task caricano quelle mancanti e rivalidano i file Steam. La cover della card Mods resta nel `ModStoreHost` posseduto dalla shell ed è rivalidata in background rispetto agli abbinamenti correnti.
 
-## 9. Aggiornare l'app
+## 9. Modalità TV: aprire un'app
+
+1. Home TV → A su un riquadro App (o Tutte le app → A) apre la pagina dell'app (`AppDetailView`); Apri chiama `DesktopSession.open`, che annota la recente e apre l'app con `NSWorkspace` (attivata).
+2. L'attivazione arriva prima della fine dell'apertura: la sessione la riconosce (`opening`) e non la tratta come un'app venuta avanti da sola.
+3. A apertura finita la sessione tiene il pannello (o il secondo pannello di una divisione) e chiama `WindowPlacer`, che su `DesktopAX.queue` aspetta la prima finestra (al massimo 6 s) e la colloca; un gioco va a schermo intero. Il puntatore va dentro il pannello, così lo scroll arriva all'app.
+4. `DesktopOverlayController` mostra la cornice; `AXFocusWatcher` segue il focus e apre la tastiera su un campo di testo.
+5. Il controller: `DesktopInputDriver` → `DesktopInputMachine` → `DesktopControls` → `DesktopSession.run`.
+6. Indietro tenuto 5 s chiude l'app; Home apre il menu rapido (anche sopra un gioco) per passare a un'altra app, tornare alla home o chiudere; Home tenuto, o la fine dell'ultima app della sessione, riporta SwiftDeck davanti sulla home TV (`LibraryWindow.show`).
+
+## 10. Aggiornare l'app
 
 ```mermaid
 flowchart TD

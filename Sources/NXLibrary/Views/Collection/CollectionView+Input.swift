@@ -53,6 +53,9 @@ extension CollectionView {
             router.isMenuPresented = true
         case .menuHold:
             router.openSettings(.startUp)
+        case .home:
+            // Never reaches a screen: the shell takes it to TV mode's home.
+            break
         }
         if moved { SoundEffectService.shared.play(.focus) }
     }

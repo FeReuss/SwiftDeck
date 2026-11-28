@@ -40,6 +40,8 @@ public final class ImportService {
         self.maximumDirectories = max(1, maximumDirectories)
     }
 
+    /// Every nxnative build in `directories` and their subfolders. A `.app` among them is read as an app (a game
+    /// location may name one app instead of a folder).
     public func scan(directories: [URL]) -> [ImportedApp] {
         var apps: [ImportedApp] = []
         scanWarnings = []
@@ -64,7 +66,35 @@ public final class ImportService {
             sizeCache.retain(apps.map(\.appURL))
             sizeCache.save()
         }
-        for directory in directories { enqueue(directory, depth: 0) }
+        // An app is a boundary, including an unrecognised app. Never discover its nested helpers.
+        func consider(_ item: URL) {
+            let canonical = item.resolvingSymlinksInPath().standardizedFileURL.path
+            guard appPaths.insert(canonical).inserted else { return }
+            guard let info = info(at: item) else { return }
+            let bundleId = info["CFBundleIdentifier"] as? String
+            let dmTitle = info["DMTitleID"] as? String
+            let suffix = bundleId?.hasPrefix("org.nxnative.") == true
+                ? bundleId?.split(separator: ".").last.map(String.init) : nil
+            let titleId = [dmTitle, suffix]
+                .compactMap { $0 }
+                .compactMap(Self.normalizedTitleId)
+                .first
+            guard bundleId != "local.nxlibrary", let titleId else { return }
+            let name = (info["CFBundleDisplayName"] as? String)
+                ?? (info["CFBundleName"] as? String)
+                ?? item.deletingPathExtension().lastPathComponent
+            let version = info["CFBundleShortVersionString"] as? String
+            let date = (try? item.resourceValues(forKeys: [.contentModificationDateKey])
+                .contentModificationDate) ?? Date.distantPast
+            apps.append(ImportedApp(
+                name: name, version: version, titleId: titleId,
+                bundleId: bundleId, appURL: item,
+                sizeBytes: size(of: item, date: date), modificationDate: date
+            ))
+        }
+        for directory in directories {
+            if directory.pathExtension.lowercased() == "app" { consider(directory) } else { enqueue(directory, depth: 0) }
+        }
         var next = 0
         while next < queue.count {
             let (directory, depth) = queue[next]
@@ -88,30 +118,7 @@ public final class ImportService {
                     }
                     continue
                 }
-                // An app is a boundary, including an unrecognised app. Never discover its nested helpers.
-                let canonical = item.resolvingSymlinksInPath().standardizedFileURL.path
-                guard appPaths.insert(canonical).inserted else { continue }
-                guard let info = info(at: item) else { continue }
-                let bundleId = info["CFBundleIdentifier"] as? String
-                let dmTitle = info["DMTitleID"] as? String
-                let suffix = bundleId?.hasPrefix("org.nxnative.") == true
-                    ? bundleId?.split(separator: ".").last.map(String.init) : nil
-                let titleId = [dmTitle, suffix]
-                    .compactMap { $0 }
-                    .compactMap(Self.normalizedTitleId)
-                    .first
-                guard bundleId != "local.nxlibrary", let titleId else { continue }
-                let name = (info["CFBundleDisplayName"] as? String)
-                    ?? (info["CFBundleName"] as? String)
-                    ?? item.deletingPathExtension().lastPathComponent
-                let version = info["CFBundleShortVersionString"] as? String
-                let date = (try? item.resourceValues(forKeys: [.contentModificationDateKey])
-                    .contentModificationDate) ?? Date.distantPast
-                apps.append(ImportedApp(
-                    name: name, version: version, titleId: titleId,
-                    bundleId: bundleId, appURL: item,
-                    sizeBytes: size(of: item, date: date), modificationDate: date
-                ))
+                consider(item)
             }
         }
         return apps.sorted {

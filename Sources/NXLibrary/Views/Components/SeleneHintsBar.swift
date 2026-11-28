@@ -53,6 +53,7 @@ struct SeleneHintsBar: View {
         if showHints {
             HStack(alignment: .bottom, spacing: canvas.u(22)) {
                 HStack(spacing: canvas.u(22)) { ForEach(left) { item($0) } }
+                    .modifier(HintPlate(visible: !left.isEmpty))
                     .padding(.leading, canvas.u(leftInset))
                 Spacer(minLength: canvas.u(22))
                 HStack(spacing: canvas.u(22)) {
@@ -64,6 +65,7 @@ struct SeleneHintsBar: View {
                         }
                     }
                 }
+                .modifier(HintPlate(visible: !right.isEmpty))
             }
             .padding(.horizontal, canvas.u(64))
             .padding(.bottom, canvas.u(bottom))
@@ -102,10 +104,10 @@ struct SeleneHintsBar: View {
                     ForEach(reserve, id: \.self) { Text(L10n.text($0, context: localization)).seleneFont(19).hidden() }
                     Text(L10n.text(item.label, context: localization))
                         .seleneFont(19)
-                        .foregroundColor(SeleneTheme.ink90)
+                        .foregroundColor(SeleneTheme.ink)
                 }
                 if let hold = item.hold {
-                    Text(hold).seleneFont(13).foregroundColor(SeleneTheme.ink60)
+                    Text(hold).seleneFont(13).foregroundColor(SeleneTheme.ink75)
                 }
             }
         }
@@ -118,5 +120,28 @@ struct SeleneHintsBar: View {
             .padding(.horizontal, canvas.u(8))
             .frame(minWidth: canvas.u(30), minHeight: canvas.u(30))
             .background(RoundedRectangle(cornerRadius: canvas.u(15), style: .continuous).fill(SeleneTheme.ink))
+    }
+}
+
+/// A dark, blurred plate under each group of prompts, so they read on any wallpaper, artwork or app: light
+/// text on a dark plate keeps its contrast whatever is beneath it.
+private struct HintPlate: ViewModifier {
+    @Environment(\.seleneCanvas) private var canvas
+    let visible: Bool
+
+    func body(content: Content) -> some View {
+        if visible {
+            content
+                .padding(.horizontal, canvas.u(16))
+                .padding(.vertical, canvas.u(8))
+                .background(
+                    Capsule(style: .continuous)
+                        .fill(Color.black.opacity(0.45))
+                        .background(Capsule(style: .continuous).fill(.ultraThinMaterial))
+                        .environment(\.colorScheme, .dark)
+                )
+        } else {
+            content
+        }
     }
 }

@@ -174,9 +174,10 @@ extension AppShellView {
         layers
         .allowsHitTesting(!nativeMenus.isTracking)
         .background(FullscreenCursorView())
-        .background(StartupWindowView(fullscreen: settings.settings.startInFullscreen) {
+        .background(StartupWindowView(fullscreen: settings.settings.startInFullscreen && !settings.settings.tvMode) {
             viewModel.isWindowSettling = false
         })
+        .background(TVWindowPresenter(enabled: settings.settings.tvMode, screenName: settings.settings.tvScreenName))
         .focusedSceneValue(\.nxMenuAvailability, nativeMenuAvailability)
         .overlay {
             SessionCardLayer(presenter: sessionCard, game: playedGame,
@@ -285,6 +286,7 @@ extension AppShellView {
             sessionCard.becameActive()
             SteamPlaytimeCoordinator.shared.refresh()
         }
+        .onChange(of: settings.settings.controllerVibration) { _, on in ControllerHaptics.shared.isEnabled = on }
         .onChange(of: settings.settings.showsSessionCard) { _, on in
             if !on { sessionCard.clear() }
         }
@@ -300,7 +302,7 @@ extension AppShellView {
                     returningFromBack: router.isReturningFromBack,
                     preservingSelection: setupSourceEntryID != nil
                 )
-            case .library, .collection, .detail:
+            case .library, .collection, .detail, .home, .apps, .appDetail, .gameLocations:
                 setupSourceEntryID = nil
                 viewModel.porting.addGameDidLeave()
             default:

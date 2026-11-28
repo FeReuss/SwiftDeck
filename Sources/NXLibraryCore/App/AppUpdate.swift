@@ -16,8 +16,9 @@ import Darwin
 ///   replaces itself; a developer's `build_app.sh` build never does.
 /// - A failure anywhere leaves a working app where it was.
 public enum AppUpdate {
-    /// Public release source. Development copies still never replace themselves.
-    public static let defaultRepository: String? = "Bium23/NxLibrary"
+    /// Public release source; nil hides updates. SwiftDeck has no releases of its own yet, and the upstream's
+    /// would replace it with Arcane. Development copies never replace themselves either way.
+    public static let defaultRepository: String? = nil
     /// A UserDefaults override of `defaultRepository`, for testing before publishing.
     public static let repositoryOverrideKey = "NXLibrary_UpdateRepository"
     /// The name `defaultRepository` will take. After a rename GitHub answers the old release API with links

@@ -451,7 +451,7 @@
   },
   {
     "id": "selene",
-    "name": "Arcane",
+    "name": "SwiftDeck",
     "mode": "dark",
     "focus": 16777215,
     "onFocus": 1118481,
@@ -576,7 +576,7 @@
   },
   {
     "id": "arcane-flow",
-    "name": "Arcane Flow",
+    "name": "SwiftDeck Flow",
     "mode": "dark",
     "focus": 16777215,
     "onFocus": 1118481,
@@ -602,7 +602,7 @@
   },
   {
     "id": "arcane-crystal",
-    "name": "Arcane Crystal",
+    "name": "SwiftDeck Crystal",
     "mode": "dark",
     "focus": 16777215,
     "onFocus": 1118481,

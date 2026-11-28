@@ -1,0 +1,29 @@
+# SwiftDeck: Python packages of the porting engine's runtime (nxnative).
+#
+# These are the packages scripts/bundle_runtime.sh installs, by hash, into the app's bundled
+# Python 3.14.6 runtime. runtime.lock is the source of truth; this file mirrors its versions
+# (Tests/PublicationChecks/test_requirements.py keeps them in step). Install it only for a plain
+# Python environment for nxnative instead of the bundled runtime:
+#
+#     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+#
+# Building SwiftDeck itself needs no Python packages: the build, check and packaging scripts use
+# the standard library only. The other build dependencies are not pip packages:
+#   - macOS 26 or later on Apple silicon
+#   - Xcode 27.2 or later (Swift 6.4); the Swift package has no third-party Swift dependencies
+#   - Python 3.10 or later
+#   - Homebrew zstd 1.5.7 and glslang 16.6.0, only for scripts/bundle_runtime.sh
+# See README.md, "Build from source".
+
+capstone==5.0.9
+lz4==4.4.5
+fonttools==4.67.0
+zbic==1.0.1.post1
+nsz==5.0.0
+pycryptodome==3.24.1
+zstandard==0.25.0
+enlighten==1.14.1
+blessed==1.51.0
+jinxed==2.1.0
+prefixed==0.9.0
+wcwidth==0.9.2

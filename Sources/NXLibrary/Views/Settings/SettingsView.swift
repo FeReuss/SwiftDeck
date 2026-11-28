@@ -15,6 +15,8 @@ struct SettingsView: View {
 
     /// Opens the Search field when the player asks for it (`enterSection`).
     @State private var searchFieldRequest = 0
+    /// TV mode: Search's on-screen keyboard is open and takes the controller.
+    @State private var searchKeyboardOpen = false
     @State private var section: SettingsSection
     @State private var showingControls = false
     @State private var localePicker: LocalePickerMode?
@@ -155,9 +157,11 @@ struct SettingsView: View {
                         onChooseLanguage: { localePicker = .language },
                         onChooseRegion: { localePicker = .region },
                         onOpenConsole: { router.openConsole() },
+                        onOpenGameLocations: { router.openGameLocations() },
                         onOpenGroup: openGroup,
                         onSearchSubmit: enterRows,
                         searchFieldRequest: searchFieldRequest,
+                        searchKeyboardOpen: $searchKeyboardOpen,
                         onActions: updateActions
                     )
                 }
@@ -224,7 +228,11 @@ struct SettingsView: View {
     private func enterSection() {
         guard focusArea == .sidebar else { return }
         if section == .search {
-            searchFieldRequest += 1
+            if GameControllerService.shared.tvMode {
+                searchKeyboardOpen = true
+            } else {
+                searchFieldRequest += 1
+            }
             SoundEffectService.shared.play(.focus)
         } else {
             enterRows()
@@ -372,6 +380,10 @@ struct SettingsView: View {
         }
         if showingControls {
             NotificationCenter.default.post(name: .nxControlsGamepadAction, object: action)
+            return
+        }
+        if searchKeyboardOpen {
+            NotificationCenter.default.post(name: .nxSettingsSearchKeyboardAction, object: action)
             return
         }
         switch action {

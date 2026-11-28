@@ -6,7 +6,8 @@ import Foundation
 public enum SettingsReset {
     public static func canReset(_ section: SettingsSection) -> Bool {
         switch section {
-        case .startUp, .navigation, .spotlight, .soundMusic, .look, .controllers, .libraryGames, .library, .games:
+        case .tvMode, .startUp, .navigation, .spotlight, .soundMusic, .look, .controllers, .libraryGames, .library,
+             .games:
             return true
         case .search, .changed, .apiServices, .sources, .storage, .engine, .keys, .cloudSaves, .portingStorage,
              .about, .console:
@@ -20,6 +21,16 @@ public enum SettingsReset {
         let defaults = AppSettings()
         var next = settings
         switch section {
+        case .tvMode:
+            next.tvMode = defaults.tvMode
+            next.tvPointerMode = defaults.tvPointerMode
+            next.tvPointerSpeed = defaults.tvPointerSpeed
+            next.tvAutoKeyboard = defaults.tvAutoKeyboard
+            next.tvPinnedApps = defaults.tvPinnedApps
+            next.tvTouchpadSensitivity = defaults.tvTouchpadSensitivity
+            next.tvHideDock = defaults.tvHideDock
+            next.tvScreenName = defaults.tvScreenName
+            next.tvAlwaysShowHints = defaults.tvAlwaysShowHints
         case .startUp:
             next.appLanguage = defaults.appLanguage
             next.appRegion = defaults.appRegion
@@ -61,7 +72,9 @@ public enum SettingsReset {
         case .library:
             next.refreshLibraryAtLaunch = defaults.refreshLibraryAtLaunch
             next.notifyPortingEnds = defaults.notifyPortingEnds
-        case .games, .controllers, .search, .changed, .apiServices, .sources, .storage, .engine, .keys, .cloudSaves,
+        case .controllers:
+            next.controllerVibration = defaults.controllerVibration
+        case .games, .search, .changed, .apiServices, .sources, .storage, .engine, .keys, .cloudSaves,
              .portingStorage, .about, .console:
             break
         }

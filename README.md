@@ -1,375 +1,278 @@
 <p align="center">
-  <img src="Resources/AppIcon-Light.png" alt="Arcane's crystal-in-glass app icon" width="96" height="96">
+  <img src="Resources/AppIcon-Light.png" alt="SwiftDeck's icon: a deck of cards behind a game controller" width="128" height="128">
 </p>
 
-<h1 align="center">Arcane</h1>
-
-<p align="center"><strong>A home for your games on Mac.</strong></p>
+<h1 align="center">SwiftDeck</h1>
 
 <p align="center">
-  Browse and launch games from one Mac library, with controller navigation,<br>
-  game artwork and activity. Bring together installed Steam games for Mac and games you’ve ported.
+  <strong>Your Mac, played like a console.</strong><br>
+  A controller-first front end for macOS. Launch your games and drive <em>any</em> Mac app from the couch:<br>
+  no mouse, no keyboard, no getting up.
 </p>
 
 <p align="center">
-  <a href="#project-status"><img src="https://img.shields.io/badge/status-alpha-DB806B?style=flat" alt="Status: alpha"></a>
+  <a href="https://github.com/FeReuss/SwiftDeck/releases/latest"><img src="https://img.shields.io/github/v/release/FeReuss/SwiftDeck?style=flat&label=release&color=4C7DFF" alt="Latest release"></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/macOS-26%2B-3D4754?style=flat" alt="macOS 26 or later"></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/Apple-silicon-3D4754?style=flat" alt="Apple silicon"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-64816C?style=flat" alt="MIT license"></a>
+  <a href="https://github.com/Bium23/NxLibrary"><img src="https://img.shields.io/badge/fork%20of-NX%20Library-8A63D2?style=flat" alt="Fork of NX Library"></a>
 </p>
 
 <p align="center">
-  <a href="https://buymeacoffee.com/bium"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="40"></a>
+  <a href="https://github.com/FeReuss/SwiftDeck/releases/latest"><strong>Download</strong></a> ·
+  <a href="#a-tour">Tour</a> ·
+  <a href="#controls">Controls</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="#credits">Credits</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/Bium23/NxLibrary/releases/latest">Download</a> ·
-  <a href="#getting-started">Get started</a> ·
-  <a href="#using-arcane">User guide</a> ·
-  <a href="#troubleshooting">Troubleshooting</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="docs/working-on-it/development.md">Development</a>
+  <img src="docs/media/demo-home.webp" alt="Moving through SwiftDeck's TV home with a controller: Recents, Games and Apps rows" width="100%">
 </p>
 
-<!-- NX-DEMO:START -->
-<!-- NX-DEMO:END -->
+> **SwiftDeck is a fork of [NX Library](https://github.com/Bium23/NxLibrary)** (later renamed Arcane) by **bium**. It keeps NX Library's game library and porting tools and builds a complete console-style front end for macOS on top of them. All credit for the original app goes to bium and NX Library's contributors.
 
-<!-- NX-SCREENSHOTS:START -->
-![Arcane Spotlight with a selected game, artwork, play history and library navigation](docs/media/spotlight.webp)
+## Why SwiftDeck exists
 
-<p align="center"><strong>Your library, together.</strong><br>Games, artwork and activity in Spotlight.</p>
-<!-- NX-SCREENSHOTS:END -->
+When I found NX Library I fell for it straight away. It was beautiful: the Selene-inspired look, the soft moonlight drifting behind the tiles, Steam games and nxnative ports of Switch 1 and Switch 2 games side by side in one library. It felt like a console.
 
-### <img src="https://img.shields.io/badge/new-E8833A?style=flat" alt="New" height="20" align="absmiddle"> Latest highlights
+Until I closed the game. Then I was back on a desktop built for a mouse, reaching across the couch for a trackpad. A library is only half of a console. I wanted the other half: a Mac I could use end to end with a controller in my hands, games **and** apps. That meant the browser, the music player, the file picker that pops up when an app asks for a folder.
 
-- **One library for your Mac games.** Add installed Steam games for Mac alongside games ported with nxnative. Browse in Spotlight or Collection and launch from either view.
-- **Steam achievements.** See playtime, achievement rarity and crystal tiers when available. Complete every achievement in a game to reveal the animated Arcane.
-- **An interface built for browsing.** Navigate with a controller, keyboard or mouse, and personalise your library with artwork, themes and live backgrounds.
-- **NX Library is now Arcane.** Your library, preferences and save backups carry over. Settings are grouped into General, Library, Porting and System.
+I looked for a project that gave macOS that kind of front end, something like a TV launcher for the whole Mac, and I couldn't find one. So I built it on top of the app I loved. **SwiftDeck turns the Mac itself into the console.** NX Library stays the heart of it, and everything around it now works from the couch too.
 
-Every release is in the [changelog](CHANGELOG.md).
+## What makes it different
 
-## Overview
+- 🎮 **Drive any app, not just games.** SwiftDeck reads each app's interface through macOS Accessibility, so the left stick jumps between real buttons, links and text fields: in Safari, Finder, System Settings, Chrome and nearly everything else.
+- 🖥️ **A home screen for the whole Mac.** Recents, Games and Apps rows, a grid of every app, and pages for each app with its App Store description, screenshots and an Uninstall button.
+- 🕹️ **A quick menu that works over games too.** Press Home anywhere to switch apps, change the volume, close what's in front, go home or put the Mac to sleep. While it's open, the game behind it stops receiving your buttons.
+- ⌨️ **Type without a keyboard.** An on-screen keyboard pops up by itself when a text field gets the focus.
+- 🪟 **Two apps at once.** Split the screen side by side or stacked, and pick the second app from a grid in the free half.
+- 🔎 **Search any app's menus.** Hold View, type a few letters and run the command, the way Spotlight finds files.
+- 📂 **Dialogs that make sense on a controller.** Open, Save and choose-folder panels answer to Options (the default button) and △ (Cancel).
+- 📚 **Everything NX Library does.** One library for Steam games and nxnative ports, achievements, mods, cheats, save backups, themes and live backgrounds.
 
-Arcane is an independent game library and launcher for Apple silicon Macs. It brings installed Steam games for Mac and games ported with nxnative into the same interface, inspired by [Selene](https://github.com/mattxslv/Selene). The integrated porting workflow uses [nxnative](https://github.com/seedds/nxnative) to build compatible Mac apps from your own Switch game files.
+## A tour
+
+### A console home for your Mac
+
+SwiftDeck opens full screen over macOS. The Dock hides itself and the menu bar goes away. The home has **Recents** (games and apps together), **Games** (nxnative ports, Steam games for Mac and the Mac's own games) and **Apps** (the ones you pin). View opens **All apps**, a grid with L1/R1 jumping between initial letters. Choosing an app opens its page first: developer, version, size, when you last opened it and, for Mac App Store apps, the store's description and screenshots.
+
+<p align="center"><img src="docs/media/tv-home.webp" alt="SwiftDeck's TV home with Recents, Games and Apps rows" width="100%"></p>
+
+### Every app, with a controller
+
+Open an app and it fills the screen, with square corners, under a slim status bar showing the app, the control mode, the controller's battery and the time. The button hints show for a moment and then step aside. Pin them in Tools → *Button hints* if you like them there.
+
+- **Focus mode.** The left stick moves a focus ring between the app's controls. ✕ presses, □ opens the context menu, the right stick scrolls, L1/R1 switch tabs. At the last link in view, the page scrolls and the focus carries on.
+- **Cursor mode.** Press L3 or touch the DualSense touchpad and a large pointer takes over. ✕ or L1 clicks, R1 right-clicks, hold ✕ to drag. Apps with nothing to focus (a canvas, a game launcher) switch to the pointer by themselves, and every app remembers the mode you chose for it.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/focus-mode.webp" alt="Focus mode: a white focus ring around a card in an app, with the button hints below"></td>
+    <td width="50%"><img src="docs/media/cursor-mode.webp" alt="Cursor mode: SwiftDeck's large pointer over an app"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Focus mode: the stick jumps between real controls.</sub></td>
+    <td align="center"><sub>Cursor mode: a big pointer, and L1/R1 click.</sub></td>
+  </tr>
+</table>
+
+### A quick menu over everything
+
+**Home** (the PS / Xbox / Home button) opens the quick menu over any app *or* full-screen game: the open apps (switch with ✕), SwiftDeck's home, **Close** and **Sleep** (each asks for a second ✕), and up/down for the Mac's volume. While it's open SwiftDeck takes the controller, so the game behind it doesn't move. Close the menu and the game has the controller back. Hold Home to go straight home. If macOS keeps your controller's Home button for itself, hold **View + Menu** together.
+
+<p align="center"><img src="docs/media/demo-quick-menu.webp" alt="The quick menu sliding over a full-screen game, moving from the game to Safari, Music, Home and Close" width="100%"></p>
+<p align="center"><sub><a href="docs/media/demo-quick-menu.mp4">Watch in HD (MP4)</a></sub></p>
+
+**Menu** opens the **Tools** strip: keyboard, search, edit, switch app, split screen, focus/cursor, button hints, home and close. **R2** opens the **Edit** strip: copy, cut, paste, select all, undo and redo, so editing text never needs a keyboard.
+
+<p align="center"><img src="docs/media/tools-strip.webp" alt="The Tools strip over an app, with Split screen selected" width="100%"></p>
+
+### Type without a keyboard
+
+Focus a text field and the on-screen keyboard rises by itself (you can turn that off). It's a full QWERTY with numbers, symbols, accents and ñ. R2 is Enter, □ is space and L1/R1 move the caret. Hold **View** instead to search the app's own menus: type "exp" and *Export as PDF…* is one press away.
+
+<p align="center"><img src="docs/media/demo-keyboard.webp" alt="The on-screen keyboard typing harbor into an app's search field" width="100%"></p>
+<p align="center"><sub><a href="docs/media/demo-keyboard.mp4">Watch in HD (MP4)</a></sub></p>
+
+<p align="center"><img src="docs/media/menu-search.webp" alt="Searching an app's menus: results for exp with their menus and shortcuts" width="100%"></p>
+
+### Two apps at once
+
+Tools → **Split screen** moves the app to one half and shows a grid of your apps in the other. Pick one and it opens beside the first. Switch which pane the controller drives, swap sides, rotate to a stacked layout, or go back to one app, all from the Tools strip.
+
+<p align="center"><img src="docs/media/demo-split.webp" alt="Split screen: the Tools strip, the app grid in the free half, then two apps side by side" width="100%"></p>
+<p align="center"><sub><a href="docs/media/demo-split.mp4">Watch in HD (MP4)</a></sub></p>
+
+### Back, close and dialogs
+
+△ is always **Back**: the app's Back command (⌘[) or, without one, the Back button in its window. **Hold △ for 3 seconds** to close the app; a ring fills while you hold. When an app opens a dialog (an Open panel, a Save sheet, "choose a folder", an alert), **Options** presses its default button and **△** cancels it, and the hints show the dialog's own button names.
+
+### Your games, wherever they live
+
+The last tile of the Games row, **Add games**, lists the folders and apps SwiftDeck searches for games. Add a folder (searched automatically for `.app` games) or a single game app with the Finder, and remove one with □. nxnative builds found there join the library. Any other app there shows in Games as a game for your Mac.
+
+<p align="center"><img src="docs/media/game-locations.webp" alt="Game locations: the library folder, two game folders and a single game app, each with its number of games" width="100%"></p>
+
+### Made for the couch
+
+- **Vibration** as you move between items, firmer when you choose (Settings → Controllers → Vibration).
+- **Interface sounds** on every strip and screen.
+- **Controller battery** in the status bar and on the home, red when it runs low; notices when a controller connects or disconnects.
+- **Pick the screen**: with a TV beside the Mac, Settings → TV mode → *Screen* chooses where SwiftDeck lives.
+- **DualSense touchpad** with five sensitivity levels; two fingers scroll.
+- **Seven languages**: English, Italiano, Français, Deutsch, Español, Português (Brasil) and 简体中文.
+
+### Still a great game library
+
+Everything NX Library does is still here, now with the controller everywhere around it:
 
 | Area | What you can do |
 |---|---|
 | **Library** | Browse Spotlight and Collection, search, favourite, hide and reorder games. |
-| **Steam** | Launch installed games for Mac and browse playtime, achievements and related games. |
-| **Game options** | Keep each title's launch settings, artwork and metadata together. |
-| **Personalisation** | Choose palettes, wallpapers, live backgrounds, interface sounds and controller prompts. |
-| **Porting** | Build compatible Switch titles with nxnative, review updates and DLC, and follow build progress. |
-| **Ported games** | Manage compatible mods and cheats, back up local saves and preview save imports. |
+| **Steam** | Launch installed Steam games for Mac, with playtime, achievements and related games. |
+| **Porting** | Build your own Switch 1 and Switch 2 games into Mac apps with [nxnative](https://github.com/seedds/nxnative), with updates and DLC, and follow the build's progress. |
+| **Ported games** | Mods (with a built-in mod store), cheats, save backups and save imports. |
+| **Personalisation** | Palettes, wallpapers, live backgrounds, interface sounds and controller prompts. |
 
-Game files, keys and firmware are not provided. See [Legal and third-party notices](#legal-and-third-party-notices).
+The full library and porting guide is in [docs/library-guide.md](docs/library-guide.md).
 
-### Project status
+## Controls
 
-Arcane is in alpha. Get the latest published build from [Releases](https://github.com/Bium23/NxLibrary/releases/latest), or [build this version from source](#building-from-source).
+The same in every app. "Back" is always the top face button: △ on PlayStation, Y on Xbox, X on Nintendo.
 
-Automated checks cover the application code, publication inputs, compilation and development-app packaging. They do not certify game compatibility. Changes are recorded in the [changelog](CHANGELOG.md), and the current checks are available under [Actions](https://github.com/Bium23/NxLibrary/actions/workflows/ci.yml).
+| Button | What it does over an app |
+|---|---|
+| ✕ / A | Select the focused control · in cursor mode, click (hold to drag) |
+| ○ / B | Esc |
+| □ / X | Options: context menu · in cursor mode, right click |
+| △ / Y | **Back** · hold 3 s to **close the app** · in a dialog, **Cancel** |
+| Options / Menu | **Tools** strip · in a dialog, the **default button** (Open, Choose, Save, OK) |
+| Create / View | On-screen **keyboard** · hold to **search the app's menus** |
+| PS / Home | **Quick menu**, over apps and games · hold for SwiftDeck's home · View + Menu held together do the same |
+| Left stick | Focus mode: jump between controls · cursor mode: move the pointer |
+| D-pad | Arrow keys |
+| Right stick | Scroll |
+| L1 / R1 | Previous / next tab · in cursor mode, left / right click |
+| L2 / LT | Hold for Shift, to select |
+| R2 / RT | **Edit** strip: copy, cut, paste, select all, undo, redo |
+| L3 | Switch between focus and cursor mode |
+| R3 | Middle click |
+| DualSense touchpad | Slide: switch to cursor mode and move · press: click · two fingers: scroll |
 
-Porting uses nxnative commit `99224562` with Xcode 27.2 and Metal 32023.922. Porting Setup retrieves that commit. Installed game apps use the engine they were built with. See the [engine upgrade notes](docs/history/engine-upgrades/README.md).
+On SwiftDeck's own screens the controller works as in NX Library: View opens the keyboard in Find a game and in Settings → Search, and L1/R1 jump between letters in All apps. Works with PlayStation (DualSense, DualShock 4), Xbox, Nintendo (Switch Pro, Joy-Con) and other controllers macOS supports. The prompts follow the controller you connect.
 
-## Getting started
+## Install
 
 ### Requirements
 
-| Requirement | Details |
+| | |
 |---|---|
-| **Arcane library** | Apple silicon, macOS 26 or later. Steam and each game can require a newer macOS version. |
-| **Porting and nxnative game apps** | macOS 26.6 or later for the Mac hosts built by the pinned engine. This is separate from Arcane's own minimum. |
-| **Xcode for porting** | 27.2 or later, with the Metal compiler certified for the pinned engine. Browsing the library and using Steam do not require Xcode. |
-| **Porting engine** | nxnative at the pinned commit. Setup can prepare the checkout. To select an existing folder, use **Settings → Porting → Setup and engine**. |
-| **Porting inputs** | Your own supported game sources and keys, with the rights and permissions needed to use them. |
+| **Mac** | Apple silicon (M1 or later). |
+| **macOS** | 26 Tahoe or later. |
+| **Controller** | Any controller macOS supports, over Bluetooth or USB. |
+| **Permission** | Accessibility, so SwiftDeck can place windows and click, scroll and type in other apps. |
+| **For porting only** | Xcode 27.2 or later, your own game files and keys. Browsing, Steam games and TV mode don't need Xcode. |
 
-A packaged app includes Python and its required packages, `zstd` and `glslangValidator`. Homebrew is used to prepare that runtime during development; it is not needed to use a packaged copy. A source build without the bundled runtime uses the engine's virtual environment and tools on `PATH`.
+Everything else ships inside the app: the release bundles its own Python 3.14 runtime and the tools the porting engine uses (`zstd`, `glslangValidator`), relinked into the app. Nothing needs to be installed with Homebrew or pip.
 
-### Building from source
+### Download and open
 
-With the [development prerequisites](docs/working-on-it/development.md#development-prerequisites) installed:
+1. Download **SwiftDeck-x.y.z.dmg** from the [latest release](https://github.com/FeReuss/SwiftDeck/releases/latest).
+2. Open it and drag **SwiftDeck** to Applications.
+3. Open SwiftDeck. This build is signed ad hoc and not notarized, so the first time macOS says it can't verify the developer. Go to **System Settings → Privacy & Security** and choose **Open Anyway**. If you prefer the Terminal, `xattr -dr com.apple.quarantine /Applications/SwiftDeck.app` does the same.
+4. Allow **Accessibility**: the home's **Get started** row takes you to System Settings → Privacy & Security → Accessibility; switch SwiftDeck on.
+5. Connect a controller and press ✕.
 
-~~~bash
-git clone https://github.com/Bium23/NxLibrary.git
-cd NxLibrary
+**Coming from NX Library or Arcane?** SwiftDeck reads the same library folder, so your games, artwork and settings are there from the first launch. Don't run both apps at the same time.
 
-bash scripts/bundle_runtime.sh
-bash scripts/build_app.sh
-open "$HOME/Applications/Arcane Dev.app"
-~~~
+SwiftDeck doesn't update itself: new versions appear on the [releases page](https://github.com/FeReuss/SwiftDeck/releases).
 
-Run `bundle_runtime.sh` once, and again when `runtime.lock` changes. `build_app.sh` prepares, signs and verifies the app before installing it atomically in `~/Applications`.
+## Build from source
 
-Build options, runtime dependencies, debug builds and release packaging are documented in the [development guide](docs/working-on-it/development.md).
+### Dependencies
 
-### Installing a packaged release
-
-1. Download the DMG from [Releases](https://github.com/Bium23/NxLibrary/releases/latest).
-2. Open it and drag **Arcane** to Applications.
-3. Open Arcane, choose which detected sources to use, and select **Open library**.
-
-The current alpha is ad-hoc signed and not notarised. If macOS blocks first opening, use **System Settings → Privacy & Security → Open Anyway** only for a copy you built or obtained from a source you trust.
-
-Packaged releases check this repository for app updates; no GitHub account is needed. Choose **Update** to download, verify, install and reopen Arcane while keeping your library and preferences. Automatic checks run at most once every 24 hours; **Arcane → Check for Updates…** in the macOS menu bar and **Settings → About → Check now** check immediately. Both open the same app-style dialog, with scrollable release notes and a visible result even when no update is available. Updates wait while a build, a running game or a save operation requires the app. Development builds can check public releases manually but never replace themselves.
-
-### First-run setup
-
-On first launch, Arcane looks for installed Steam games for Mac and previously ported apps. Choose whether to include Steam and select **Open library**. Use **Settings → Library → Sources** to change your Steam source or refresh it later. Choose **Porting** on the first screen to set up local game builds with nxnative.
-
-**Get ready** shows the engine, build tools and keys. **Install all** prepares the engine checkout and certified Metal compiler. Install Xcode from the App Store and follow its licence and system prompts. Choose **Continue** to proceed. Build requirements can be completed later, and existing game apps remain playable.
-
-**Your games** shows **Game apps**: where to keep existing nxnative games (`.app`) and install new builds. It checks the selected folder before reporting an empty library. Use **Change** to choose another folder, **Choose game file** for NSP, XCI, NSZ or XCZ, or **Choose a folder instead** for a source folder, including supported extracted inputs. A single detected title opens the existing build review; multiple titles require a choice. Selecting sources never starts a build by itself. Cancelling the picker stays on this page.
-
-If games are found, **Open library** takes you to them. **Skip for now** enters the launcher without adding a game and is remembered: the welcome flow does not return automatically just because the library is empty. Add games later from Spotlight's Add Game card or Collection. An interrupted first setup resumes on its current step.
-
-The default Game apps folder is `~/Applications`; first use can prepare this default without an extra picker. Remembered or custom unavailable folders are never recreated automatically. Changing folders does not move installed apps, and a rebuild updates an existing app in its current location. A read-only folder still allows discovery and Play; installing new builds needs write access.
-
-Discovery includes subfolders of **Game apps**, skips app contents and limits the search depth. **Settings → Porting → Library → Scan game apps** reports search limits and unreadable folders. If several builds of a title are found, Arcane keeps the registered app while it exists. For a newly discovered title, it uses the most recently modified build.
-
-**Game files** is a separate optional folder preference in **Settings → Porting → Library**. Selecting individual files leaves that preference in place. Both folder choices can be changed later.
-
-Import your `prod.keys` when prompted. Arcane keeps a private copy with mode `0600` and leaves the original file unchanged. Key values are not displayed or logged.
-
-Reopen both setup steps from **Settings → Porting → Setup and engine → Open Setup** whenever needed; this keeps your library and completion state. Arcane never runs `sudo`, accepts the Xcode licence for you or changes `xcode-select`.
-
-To discover existing nxnative game apps, choose **Settings → Porting → Library → Scan game apps → Scan**. Play works with the installed app. To rebuild it, attach the original sources.
-
-If an installed app is moved or removed, its library entry stays with a blurred, locked tile and **App not found**. Restore it to its folder or change **Game apps**, then refresh the library. Arcane does not search elsewhere for it. Missing build inputs show **Game files not found** when there is no app to play. An existing app still plays when its source files are missing; only rebuilding is unavailable. To reconnect a game's moved inputs, use **Game Options → Edit details → Attach sources…**.
-
-## Using Arcane
-
-### Your library
-
-**Spotlight** places your games in a row of square tiles, with Play, Options and Favourite beside the selected title. **Collection** offers a cover-based view. Both use the same library and support a controller, keyboard or mouse.
-
-![A game page with screenshots, a description and play activity](docs/media/game-details.webp)
-
-<p align="center"><strong>A closer look at each game.</strong><br>Artwork, details and play history in one place.</p>
-
-Scroll down for screenshots, the game description and **More like this** when matching titles are in your library. Steam games can show playtime and an **Achievements** card with rarity, unlocked items and crystal tiers. The animated Arcane appears when every achievement is unlocked.
-
-Use **Find a game** for search, **Game Options** for title-specific actions, and the menu for themes, Settings and running-game controls. Hidden games can be restored under **Settings → Library → Games → Hidden games**.
-
-When you quit a game, Arcane comes back to the front, unless you had moved to another app or another game is still open. A **session card** in the top right shows how long you played this time and in total; sessions under 10 seconds show none. Turn it off in **Settings → Library → Games → Session card**.
-
-![The quick menu open over Spotlight, with Theme selected](docs/media/quick-menu.webp)
-
-<p align="center"><strong>Quick access.</strong><br>Open the menu without leaving your library.</p>
-
-### Language and region
-
-Arcane is available in **English, Italiano, Français, Deutsch, Español, Português (Brasil) and 简体中文**. **Settings → Start-up → Language & region** follows the Mac automatically or lets you choose the app language and region separately. Changes apply immediately and are remembered. **Regional formats** controls dates, numbers and sizes. **Game options → Language** controls each supported game's language.
-
-Choose a language directly from its list. Known catalog genres are translated locally, without changing the saved metadata. Descriptions from Nlib are requested in the app language when supported, with cached descriptions shared between regions using the same language. Switching language reuses available artwork and credits; when those are fresh, only the localized description is requested. When the store has no description in your language, **About this game** shows the game's Wikipedia introduction in that language instead, credited with a link to the article (CC BY-SA). Without one, the English text stays with a note. Nothing is machine-translated, and a description you chose is always kept. Personal names, metadata choices, artwork and game settings are preserved.
-
-### Critic scores
-
-The last row in **Details** shows five stars, the original score out of 100 and its source. Public ratings via Wikidata work without a key; games without a verified match or usable score show **Rating unavailable**. Critic scores take priority. When neither IGDB nor Wikidata supplies one, a configured IGDB connection can show its community average, clearly labelled **User score · Users · IGDB**. Community and critic scores are never mixed.
-
-Optional **Settings → Online services → IGDB** accepts your own Twitch application's **Client ID** and **Client Secret**. The dialog includes five short setup steps and a direct link to register an application. **Check and save** verifies access before keeping the credentials in a private file on this Mac. The secret is hidden, and credentials are separate from ordinary settings and the Dev-profile import. **Remove** returns to the keyless source. With IGDB configured, its critic average takes priority, followed by public critic scores via Wikidata and finally the explicitly labelled IGDB user average. Cached scores remain available offline. The same general settings page contains the SteamGridDB key for game artwork; API connections are optional.
-
-The same optional connection adds **IGDB** proposals to **Game options → Edit details → Change metadata** for Switch, Switch 2 and Steam games. Preview descriptions, genres, developers, publishers and platform-specific release dates, then choose each field individually. Automatic and manual choices remain available. Saved proposals work offline, and IGDB descriptions keep their original language.
-
-**LaunchBox** and **TheGamesDB** also provide optional proposals without an API key, based on the game's title and platform. The picker explains missing or ambiguous data and allows a retry. Native Mac entries take priority, and PC alternatives are labelled.
-
-Use the dialog's **Developer portal** and **Setup guide** links to create your credentials.
-
-### Add or rebuild a game
-
-Use this workflow for games you want to port with nxnative. Arcane discovers installed Steam games through **Settings → Library → Sources**.
-
-1. Open **Add game** and choose or drop a supported file or folder.
-2. Review the detected base game, update and DLC. Arcane accepts NSP, XCI, NSZ, XCZ and Switch 2 NUP packages, plus supported source folders.
-3. Check the destination, disk estimate and game options.
-4. Choose **Add and port** to build, or **Add to library only** to keep the entry for later.
-
-For a title already in the library, Review opens with that game's saved options and offers **Rebuild** or **Save changes**.
-
-Sources stay in place; staged workspaces use symbolic links. New game apps install in the chosen **Game apps** folder. Builds run on the drive the app goes to: with the folder on an external APFS or Mac OS Extended drive, the extracted game, shader cache and new app stay on that drive in a hidden `.nxlibrary-build` folder, so the Mac's disk needs no space for the build and the app is moved into place, not copied. On an exFAT drive or a network share builds keep using the Mac's disk: exFAT keeps Mac file attributes in separate `._` files, which break a built app's signature. Review shows the actual destination, including any filename needed to avoid an unrelated app. Build stages, progress, estimated time and a live log remain available while the operation runs. The first build of a game after an engine update can first move its shader cache into the engine's new format: that shows **Updating shader cache** instead of an ETA and takes longer on a large cache or an external drive. Closing the porting screen leaves the operation running; cancellation is a separate action.
-
-A rebuild of a running game waits to replace its app until it closes. If compilation finishes but installation fails, **Retry** installs the preserved result without compiling again. If the destination folder disconnects, reconnect it before retrying: the ready build keeps its original destination. A library refresh preserves pending installations and failure information.
-
-![A game build in progress in Spotlight, showing its progress and estimated time remaining](docs/media/porting-progress.webp)
-
-<p align="center"><strong>Follow the build.</strong><br>Keep track of porting progress from Spotlight.</p>
-
-### Know which settings apply
-
-| Where | Scope | When it applies |
+| Tool | Version | Used for |
 |---|---|---|
-| **Settings → Porting → New games** | Starting values for titles added later. | When a new title is added. Existing titles keep their choices. |
-| **Game Options → Next launch** | The selected game. | Its next launch. |
-| **Game Options → Use new game defaults** | Copies the current defaults into that game once. | Its next launch. |
-| **Add game → Review** | The title being added or rebuilt. | That operation, including its saved language. |
-| **Settings → Porting → Cloud saves** | Library-wide preference, subject to advanced game configuration overrides. | Reapplied before each launch, including when Off. |
-| **Settings → Look** | The library's presentation. | The app interface; game artwork and launch-screen style have their own controls. |
+| macOS on Apple silicon | 26 or later | Building and running. |
+| [Xcode](https://developer.apple.com/xcode/) | 27.2 or later (Swift 6.4) | The Swift package (`swift build`, `swift test`). Select it with `DEVELOPER_DIR` or `xcode-select`. |
+| Git | any recent | Cloning. |
+| Python 3 | 3.10 or later | Build and publication checks (standard library only). |
+| [Homebrew](https://brew.sh) `zstd` | 1.5.7 | Only for `scripts/bundle_runtime.sh`. |
+| Homebrew `glslang` | 16.6.0 | Only for `scripts/bundle_runtime.sh`. |
 
-For games built with nxnative, options can include fullscreen, FPS target, docked mode, language, rumble, render scale, MetalFX upscaling and Metal HUD. **MetalFX upscaling** enlarges the finished picture, including the HUD, to your window or screen. **Game's upscaler** is offered for games that upscale inside the frame, such as Donkey Kong Bananza. Available options depend on the installed build and game.
+The Swift package has **no third-party Swift dependencies**. [`requirements.txt`](requirements.txt) lists the Python packages of the porting engine's runtime, pinned to the versions in [`runtime.lock`](runtime.lock). `bundle_runtime.sh` installs exactly those (by hash) into the app's bundled runtime. Install them yourself only if you want a plain Python environment for nxnative instead of the bundled one.
 
-Arcane groups Settings into **General**, **Library**, **Porting** and **System**. Use **Search** to find a setting and **Changed** to review values you’ve adjusted. Group resets retain the cloud-sync choice and selected sources folder.
+### Steps
 
-### Saves: back up, import, restore
+```bash
+git clone https://github.com/FeReuss/SwiftDeck.git
+cd SwiftDeck
+export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 
-For a ported game, open **Game Options → Saves**. Keep the game closed during backup, import or restore.
+bash scripts/bundle_runtime.sh   # once: Python 3.14, the pinned wheels, zstd and glslang (about 110 MB)
+bash scripts/build_app.sh        # builds, signs ad hoc and installs ~/Applications/SwiftDeck Dev.app
+open "$HOME/Applications/SwiftDeck Dev.app"
+```
 
-| Button | What it does |
-|---|---|
-| **Open folder** | Opens the current local save in Finder. |
-| **Back up now** | Creates a dated, verified copy of all local users, their registry and the device save. |
-| **Save type** | Selects the import destination. **User save** is the usual choice; **Device save** is for a separate device save. |
-| **Import save…** | Previews an exported save folder or a dated Arcane backup before replacing anything. |
-| **Refresh** | Reads save and backup information again. If recovery is needed, offers **Retry recovery**. |
-| **Backup folder** | Opens this game's backups in Finder. The row shows the latest backup's date and time. |
+Without `bundle_runtime.sh` the build still works for TV mode and the library; porting then uses the engine's own virtual environment and the tools on your `PATH`.
 
-**To import:** choose the folder, review the centred **From → To** preview, then confirm. Arcane backs up existing progress first and verifies the result. A successful import shows **Imported successfully**, which disappears after three seconds.
+Every ad-hoc build is a new app to macOS, so Accessibility has to be allowed again after each one. To keep it, create a code-signing certificate in Keychain Access (Certificate Assistant → Create a Certificate → *Code Signing*) and build with `ARCANE_SIGN_IDENTITY="Your certificate" bash scripts/build_app.sh`.
 
-For Ryujinx, choose the numbered game folder under `bis/user/save/`. A folder selected inside that tree is recognised too; Arcane checks its title metadata and imports the complete committed save, including all slots. For other exports, choose the folder containing the complete save.
+```bash
+swift test                                                   # 1,100+ unit tests
+python3 -m unittest discover -s Tests/PublicationChecks       # publication and packaging checks
+for check in Tests/CatalogAppChecks/run_*.py; do python3 "$check"; done   # app regressions without UI
+bash scripts/release.sh 0.3.0                                # release build: work/release/*.zip and *.dmg
+```
 
-**To restore:** choose a dated backup folder through **Import save…**. A current backup restores the complete local user group, including missing destinations. Older backups restore only the primary user and device save, preserving additional users. An ordinary folder import replaces only the selected primary-user or device destination.
+More in the [development guide](docs/working-on-it/development.md).
 
-**Cloud sync and backups have different purposes.** Cloud sync can replace local files, so import and restore require it to be off in the effective configuration. Cloud sync covers only the primary user and device save; additional local users are protected by local backups, not by cloud sync. A backup is a dated copy you manage in Finder. Save compatibility still depends on the game, platform and version; recognising the folder does not guarantee compatibility.
+## How it works
 
-Interrupted replacements must recover before Play. The Saves panel reports what is blocking an operation and keeps the backup folder accessible.
+SwiftDeck can't replace the macOS interface, so it draws **over** it:
 
-### Cheats
+- **The home** is a full-screen SwiftUI window. The Dock is set to hide while SwiftDeck runs and goes back to how it was when it quits (or at the next launch, after a crash).
+- **Over apps**, transparent panels that ignore the mouse draw the status bar, the square corners, the focus ring, the strips, the keyboard and the hints.
+- **The controller** is read in the background through Apple's GameController framework, so it keeps working while another app is in front.
+- **Apps** are driven through the Accessibility API: finding the controls to focus, pressing them, spotting text fields and dialogs, reading menus and placing windows. Clicks, scrolling and keys are posted as ordinary input events.
+- **Over a game**, the quick menu makes SwiftDeck the active app through an invisible panel on the game's own Space, because games only read the controller while they're in front.
+- **The button philosophy** (one button, one meaning, in every layer) lives in a single pure table, `DesktopControls`, covered by unit tests.
 
-For a ported game, open **Game Options → Cheats**, then choose or drop a matching cheat file. Arcane checks the title and build information. Newly imported cheats start off. Enable the master switch and the individual cheats you want, then launch the game.
+The code is three Swift modules: `NXLibraryCore` (models and rules, no UI), `ArcanePorting` (the nxnative workflow) and `NXLibrary` (the app). The technical documentation is in [docs/](docs/README.md).
 
-Changes apply at the next Play and are written only while the game is closed. An older or unrecognised engine build may require **Rebuild**. The engine's in-game panel, `⌘⇧C`, reads the same files.
+## Status
 
-Cheats change values while you play, for one game version only. New items, looks or gameplay are mods.
+**Alpha.** TV mode is new and still being tested on real setups, so expect rough edges. Known limits:
 
-### Mods
+- Apps that expose little to Accessibility (some games and canvases) are driven with the pointer instead of the focus ring.
+- Open and Save panels of sandboxed apps may not name their buttons; Options and △ then send Return and Esc.
+- On some setups, opening the quick menu over a full-screen game can switch to SwiftDeck's Space.
+- The release is signed ad hoc, not notarized (see [Install](#download-and-open)).
 
-Arcane manages file mods for games ported with nxnative.
+Found a bug or have an idea? [Open an issue](https://github.com/FeReuss/SwiftDeck/issues). Changes are in the [changelog](CHANGELOG.md).
 
-- **Mod store.** The **Mods** card in Spotlight opens a store of the GameBanana mods that work with your games: a featured banner, the most popular, a row per category and a row per game, sorted by Popular, Most liked, Newest or Recently updated. Hide the card in **Settings → Spotlight**.
-- **A game's Mods band.** Each game page lists its GameBanana mods and the ones you installed. Open a mod for its images, author, version and requirements, then press **Install**; **Update** appears when the author replaces the file. If the game's GameBanana page is uncertain, the band asks once, and **Wrong game?** picks another.
-- **Your own mods.** File mods (a folder with `romfs` inside) go into the game's mods folder. Turn them on in the band or in **Game Options → Mods**; the order decides which mod wins when two change the same file. **Remove** moves a mod to the Trash.
+## Privacy
 
-Mods apply at the next launch, without a rebuild. The engine reads file mods only: mods that patch code (`exefs`, such as 60 fps patches) or need a loader or PC tool (exlaunch, Skyline, ARCropolis, mod managers) don't work, and the store leaves them out.
+No accounts, no ads, no analytics. SwiftDeck goes online only to fetch artwork and game details, app details from the App Store, mods, and the porting engine during setup. The Accessibility permission is used only to drive the apps you open with the controller.
 
-![The mod store with a featured mod, sort choices and rows of popular mods and characters](docs/media/mod-store.webp)
+## Credits
 
-<p align="center"><strong>Mods for your games.</strong><br>Browse what works with the engine and install it in one step.</p>
+- **[NX Library](https://github.com/Bium23/NxLibrary) / Arcane** by **bium**, the app SwiftDeck is built on (MIT). If you enjoy the library, consider [supporting bium](https://buymeacoffee.com/bium).
+- **[nxnative](https://github.com/seedds/nxnative)** by seedds, the engine that ports games to the Mac (MIT).
+- **[Selene](https://github.com/mattxslv/Selene)**, the theme the interface draws from (MIT).
+- **[NX2Apple](https://github.com/LNPANDY/NX2Apple)** and **[LumaNX](https://github.com/Xc1Ym/LumaNX)**, for key checks, diagnostics and runtime bundling ideas (MIT).
+- Bundled fonts, sounds, palettes and runtime components keep their own licences: see [NOTICE](NOTICE), [Resources/Selene/NOTICE.txt](Resources/Selene/NOTICE.txt) and [Resources/Selene/NOTICE-palettes.txt](Resources/Selene/NOTICE-palettes.txt).
 
-### Artwork, themes and sound
+SwiftDeck is released under the [MIT License](LICENSE), keeping bium's original copyright notice.
 
-- **Game Options → Edit details** changes one game's artwork or metadata. Manual artwork choices take priority over automatic images. After choosing an Icon in **Change artwork**, choose **Only here** to keep it inside Arcane or **Use on the Mac** to show it in Finder and the Dock too. This choice is available for every game, including apps with no original icon, and survives restarts and rebuilds. **Only here** restores the original app icon (or its absence) if a custom one was already applied. **Automatic** removes the personal image and uses the game's own icon, then available online artwork, while keeping your location choice. On the Icon tab, **Icon location** changes **Only here** / **Use on the Mac** at any time, including with Automatic selected. If no image is found, the app keeps the standard macOS icon and remains playable; Change artwork explains that no icon is available. The finished build log records the separate icon result.
-- **Menu → Theme** opens colors first, then backgrounds. **Arcane** keeps the original blue moonlight as the default. Optional **Arcane Crystal** and **Arcane Flow** offer fine moving light threads, with barely visible ambient light. Background choices include local images, muted looping videos and optional online sources; source credits appear in the picker.
-- **Settings → Look** controls wallpaper placement, sizing, brightness, game backgrounds, Reduce Motion and the Color/Monochrome app icon.
-- **Settings → Sound & music** controls interface cues and volume. Four interface sounds are bundled; additional sounds and wallpapers can be imported from a Selene theme folder you own.
+## Legal
 
-Online artwork and wallpapers require their providers to be available. Their content and service terms remain those of the respective owners.
+SwiftDeck is an independent project. It is not affiliated with, sponsored by or endorsed by Nintendo, Apple, Sony, Microsoft, Valve or any game publisher. Product names and trademarks belong to their owners.
 
-![The colour theme picker with palettes and a live library preview](docs/media/color-themes.webp)
+The project provides **no games, firmware, keys or game packages**, and none are in this repository. To port a game you must supply your own files and keys and have the rights to use them; owning a game doesn't necessarily permit every kind of copying or conversion where you live. Don't share game files, keys or generated packages, and don't attach them to issues.
 
-<p align="center"><strong>Choose your colours.</strong><br>Preview each palette before applying it.</p>
+The README's pictures and clips use demo content: the apps "Atlas" and "Jot", the games and their covers are fictional ([details](docs/media/README.md)).
 
-![The static wallpaper browser with categories, image thumbnails and a library preview](docs/media/static-wallpapers.webp)
-
-<p align="center"><strong>Find a wallpaper.</strong><br>Browse backgrounds and preview them in your library.</p>
-
-![The live background picker with online sources, local videos and a library preview](docs/media/live-wallpapers.webp)
-
-<p align="center"><strong>Add a little motion.</strong><br>Choose a live background or bring your own video.</p>
-
-### Controls
-
-**Settings → Start-up → Start in fullscreen** chooses the launcher window mode at the next opening. It is separate from each game’s Fullscreen option.
-
-The macOS **Game** menu follows the current selection. **Game Details** opens the existing game page in Spotlight or the selected cover’s details in Collection; **Game Options…** opens the same options as the in-app button. Unavailable commands are disabled.
-
-In fullscreen, the pointer hides after three seconds without movement. Moving the mouse reveals it; keyboard/controller navigation, clicks and scrolling do not. Leaving fullscreen, switching apps or opening a native system panel restores it.
-
-| Action | Keyboard | Controller |
-|---|---|---|
-| Navigate | Arrow keys | D-pad / left stick |
-| Select | Return / Space | Confirm button |
-| Back | Escape | Back button |
-| Menu | `⌘K` | Menu / Start |
-| Settings | `⌘,` | Hold Menu |
-| Find a game | `⌘F` | Hold View |
-| Switch library view | Tab | View |
-| Switch tabs / filters | Q / E where shown | LB / RB |
-
-Prompts follow the connected controller and supported system remapping. **Settings → Controllers → Button layout** separates **Library** navigation from **In game** defaults. Game inputs are handled by the engine and can differ in older builds.
-
-## Troubleshooting
-
-| What you see | What to do |
-|---|---|
-| **A Steam game is missing** | Open **Settings → Library → Sources**, verify the Steam folder, then choose **Refresh Steam**. Arcane lists supported titles installed as Mac apps. |
-| **Play works, Rebuild is blocked** | Open **Settings → Porting → Setup and engine** and check Compatibility. Existing apps and new builds have separate requirements. |
-| **Sources detached / missing** | Use **Attach Sources…** or locate the original files. The installed app remains usable. |
-| **Ready build waiting to install** | Close the running game or finish the save operation, then retry the installation if prompted. |
-| **Import is unavailable** | Close the game, finish any active operation and follow the cloud-sync or recovery action shown in Saves. |
-| **Import fails** | Read the error message, check that the folder contains a complete save and inspect the preview before retrying. |
-| **A setting cannot be saved** | Use the dialog's **Retry**. Unreadable preferences are preserved before defaults are written. |
-| **Porting fails** | Use the explained failure and its suggested action. Console contains the build log and **Copy diagnostics**. |
-
-Before reporting a problem, review copied diagnostics and remove anything personal. Include your app/macOS versions, the operation and steps to reproduce. Read [SECURITY.md](SECURITY.md) before sharing a suspected vulnerability.
-
-### Compatibility and limitations
-
-- Arcane uses a manually pinned engine and checks its commit, working tree, CLI contract and Metal compiler before new builds. It does not follow upstream `main` automatically. **Settings → Setup and engine → Newest engine** lets you choose `main` yourself before Arcane has tested it: an orange dot marks it, builds are recorded as untested, **Update** moves to a newer `main` when there is one, **Back to tested** returns to the pinned engine, and it is not offered when `main` needs a different Metal compiler.
-- The current engine is `99224562` and certifies Metal `32023.922`. **Build anyway with an untested toolchain** requires explicit confirmation and marks the resulting build as untested. A successful launch does not turn it into a certified combination.
-- Game compatibility depends on nxnative, the game version and the toolchain.
-- Output follows the window/display; native 1440p/4K internal rendering is not supported. Render scale is 50–100% where the build supports it. MetalFX is spatial upscaling.
-- Builds run one at a time. iOS/IPA output, automatic engine updates and notarisation are not currently provided.
-
-The [upgrade notes](docs/history/engine-upgrades/README.md) record each engine review and its toolchain requirements.
-
-### Data and cleanup
-
-App data lives in `~/Library/Application Support/NXLibrary/`. Local game data uses `~/Library/Application Support/nxnative/<title ID>/`, with mods in its `mods` folder. Backups are stored under `NXLibrary/SaveBackups/<title ID>/`.
-
-**Settings → Porting → Storage** shows app, build cache and log sizes for every library entry, including hidden games, with the largest caches first. **Delete cache** permanently removes only the chosen game's build cache after confirmation. Its app, original game files, saves and logs stay in place. The next rebuild may take longer. Shared cache confirmations list the other affected entries. Connect unavailable drives or check folder access, then choose **Recalculate**.
-
-Storage can also clear all build caches or logs and open the shared backups folder. Cleanup runs without blocking navigation and is unavailable during a build or app update. **Remove Sources & Build Cache deletes the selected original source files**, while retaining the installed app and saves. Read that confirmation carefully; it differs from clearing a cache.
-
-## Documentation and development
-
-| Document | Contents |
-|---|---|
-| [Documentation index](docs/README.md) | What each docs folder holds and where to start. |
-| [Changelog](CHANGELOG.md) | User-visible changes and release history. |
-| [Development guide](docs/working-on-it/development.md) | Runtime preparation, debug builds, tests, packaging and releases. |
-| [Screenshots and demo](docs/media/README.md) | Media inventory and display guidance. |
-| [Contributing](CONTRIBUTING.md) | Change and verification guidelines. |
-| [Security](SECURITY.md) | Private vulnerability reporting and handling sensitive files. |
-| [Technical guide](docs/how-it-works/architecture.md) | How each area works today, in Italian. |
-| [How to build](docs/working-on-it/conventions.md) | Where new code goes and the recipes to follow, in Italian. |
-| [Flows](docs/how-it-works/flows.md) | End-to-end flows with diagrams, in Italian. |
-| [File catalog](docs/working-on-it/file-map.md) | Responsibility of every project file, in Italian. |
-| [Steam](docs/how-it-works/steam.md) | Steam integration: files read, game states, launch, playtime, achievements, limits; in Italian. |
-| [Engine upgrade notes](docs/history/engine-upgrades/README.md) | Pin changes and their evidence. |
-
-Arcane is free and open source. If you like the project and want to support it, you can [buy me a coffee](https://buymeacoffee.com/bium).
-
-## Credits and licences
-
-Arcane is MIT licensed. It uses upstream [nxnative](https://github.com/seedds/nxnative). It began from the MIT nxnative_Launcher codebase, which has been rewritten since; that repository is no longer available and its notice stays in [NOTICE](NOTICE). Adaptations from [NX2Apple](https://github.com/LNPANDY/NX2Apple) cover key checks, failure explanations, diagnostics and updates.
-
-The interface draws from the MIT [Selene](https://github.com/mattxslv/Selene) theme. Bundled fonts, sounds, palettes and runtime components retain their own licences; see [NOTICE](NOTICE), [media notices](Resources/Selene/NOTICE.txt) and [palette notices](Resources/Selene/NOTICE-palettes.txt).
-
-The app icon uses original artwork. The [master and generation notes](Resources/IconArtwork.md) are included.
-
-## Legal and third-party notices
-
-**Project scope.** Arcane is an independent macOS game library and launcher. It supports installed Steam games for Mac and provides guided setup and local game builds through nxnative.
-
-**Games and keys.** The project does not provide games, firmware, cryptographic keys or downloadable game packages. Users must supply their own game files and keys and have the rights and permissions required to use them. Do not submit these files through issues, pull requests or support requests.
-
-**Local processing and external services.** Game preparation uses locally supplied files and keys. Arcane checks encrypted game headers using the supplied keys and invokes nxnative to perform the build. Setup, updates and optional artwork features may contact third-party services.
-
-**Permitted use.** Owning a game or console does not necessarily authorise every form of copying, decryption or conversion. Applicable rules vary by jurisdiction. This project does not grant permission to circumvent technological protections or infringe third-party rights. Do not use it to distribute game files, keys or generated packages without the necessary authorisation.
-
-**Third-party software and content.** Arcane does not distribute proprietary Nintendo game code, game assets, firmware or cryptographic keys. Open-source dependencies and bundled resources remain subject to their respective licences and notices. Artwork retrieved from external services remains subject to its owners’ rights and the applicable service terms.
-
-**Trademarks.** Arcane is not affiliated with, sponsored by or endorsed by Nintendo or any other game publisher or platform provider. Product names, game titles and trademarks belong to their respective owners.
-
-**Rights concerns.** If you believe material distributed by this project infringes your rights, contact the maintainer with the relevant material, your rights claim and sufficient information to assess it. Substantiated concerns will be reviewed promptly and addressed as appropriate.
-
-**No warranty.** Arcane is provided “as is”, without warranty, as described in LICENSE. Third-party components are governed by their own licences. See NOTICE for acknowledgements.
+SwiftDeck is provided "as is", without warranty, as described in the [LICENSE](LICENSE).

@@ -46,6 +46,29 @@ public enum SettingsCatalog {
 
     /// The rows of every section outside the Porting group, in screen order.
     public static let baseRows: [SettingDescriptor] = [
+        // TV mode
+        row("tvMode", .tvMode, "TV mode",
+            "Arcane covers the screen without the Dock or the menu bar, opens on the TV home and drives your apps with the controller. Applies at the next launch.") { $0.tvMode },
+        action("tvAccessibility", .tvMode, "Accessibility access",
+               "Needed to place app windows and to click, scroll and type in them with the controller."),
+        row("tvPointerMode", .tvMode, "Left stick in apps",
+            "Focus jumps between buttons, links and fields; Cursor moves a pointer. L3 switches at any time.") { $0.tvPointerMode },
+        row("tvPointerSpeed", .tvMode, "Pointer speed", "How fast the stick moves the pointer.") { $0.tvPointerSpeed },
+        row("tvTouchpadSensitivity", .tvMode, "Touchpad sensitivity",
+            "How far a slide on the DualSense touchpad moves the pointer.") { $0.tvTouchpadSensitivity },
+        row("tvAutoKeyboard", .tvMode, "Keyboard on text fields",
+            "Opens the on-screen keyboard when a text field takes the focus.") { $0.tvAutoKeyboard },
+        row("tvAlwaysShowHints", .tvMode, "Always show button hints",
+            "Keeps the button hints over apps instead of hiding them after a few seconds. Menu → Button hints switches it from any app.") { $0.tvAlwaysShowHints },
+        row("tvScreenName", .tvMode, "Screen",
+            "The screen SwiftDeck fills and opens apps on: the main one, or a television connected to the Mac.") { $0.tvScreenName },
+        row("tvHideDock", .tvMode, "Hide the Dock",
+            "Hides the Dock automatically while SwiftDeck runs, and puts it back when it quits.") { $0.tvHideDock },
+        row("tvPinnedApps", .tvMode, "Apps row",
+            "The apps on the home's Apps row. Pin or unpin them from All apps with the Context button.") { $0.tvPinnedApps },
+        row("tvGameLocations", .tvMode, "Game locations",
+            "Folders and apps where SwiftDeck looks for games: nxnative builds join the library, any other app found there shows in Games.") { $0.tvGameLocations },
+
         // Start-up
         row("appLanguage", .startUp, "App language", "Menus, genres and available game descriptions. The games’ own language stays separate.") { $0.appLanguage },
         row("appRegion", .startUp, "Regional formats", "Dates, numbers and sizes only. Game descriptions follow the app language.") { $0.appRegion },
@@ -132,6 +155,8 @@ public enum SettingsCatalog {
         action("controllerStatus", .controllers, "Gamepad",
                "The connected controller and how its buttons map."),
         action("buttonLayout", .controllers, "Button layout", "View the library controls."),
+        row("controllerVibration", .controllers, "Vibration",
+            "The controller vibrates softly as you move between items.") { $0.controllerVibration },
         action("controllerDeadzone", .controllers, "Stick navigation deadzone",
                "Thumbstick threshold for library navigation; does not alter game input."),
 

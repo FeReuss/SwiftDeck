@@ -29,7 +29,8 @@ final class AppShellState {
             model?.applyCatalog(document)
         }
         let router = AppRouter()
-        router.setInitialRoute(AppRouter.initialRoute(for: settings.settings.startOn, last: settings.settings.lastHome))
+        router.setInitialRoute(settings.settings.tvMode ? .home
+            : AppRouter.initialRoute(for: settings.settings.startOn, last: settings.settings.lastHome))
         self.router = router
         opensWithWelcome = ArcaneWelcome.shouldShow(setupCompleted: model.setupCompleted,
                                                     shown: settings.settings.welcomeArcaneShown,

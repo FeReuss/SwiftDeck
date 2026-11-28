@@ -1,13 +1,14 @@
 # App icon artwork
 
-The owner created the original artwork with AI and provided it on
-2026-11-18 as a WebP image, converted here to PNG without resizing.
-`IconArtwork.png` is that full-bleed 1254 × 1254 square master: a violet,
-rose and blue crystal inside a clear glass sphere, framed by a navy and a
-plum ink brush stroke on light paper, with a plum ink wave inside the
-sphere. The source is opaque and has
-no pre-rendered icon frame, transparent padding, rounded corners, rim or
-external shadow.
+SwiftDeck's icon replaces Arcane's crystal (24 November 2026). `IconArtwork.png` is a full-bleed 1254 × 1254
+square master drawn in code by `scripts/make_icon_artwork.swift`: a deck of three translucent glass cards fanned
+behind a white game controller (the SF Symbol `gamecontroller.fill`), on a night-blue, violet and teal gradient
+with a soft light behind the deck. It has no pre-rendered icon frame, transparent padding, rounded corners, rim or
+external shadow. Draw it again with:
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift scripts/make_icon_artwork.swift
+```
 
 Regenerate the Finder icon and Dock appearance resources on macOS:
 

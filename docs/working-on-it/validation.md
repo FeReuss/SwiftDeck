@@ -7,6 +7,14 @@ Come si aggiorna:
 - Ogni lavoro nuovo aggiunge la sua riga **in attesa**, con le prove manuali da fare.
 - Le guide ([architecture.md](../how-it-works/architecture.md), [steam.md](../how-it-works/steam.md)) descrivono come funziona; lo stato sta solo qui.
 
+## 0.3.0 · SwiftDeck, modalità TV (fork, pubblicata il 28 nov 2026)
+
+| Parte | Stato | Prove ancora da fare |
+|---|---|---|
+| Modalità TV, prima tappa: finestra senza Dock né barra dei menu, home TV, Tutte le app, apertura di app e giochi, controller (focus, cursore, scroll, touchpad, tastiera su schermo, ricerca nei menu, modifica, divisione), Settings → TV mode | prima prova del maintainer il 24 nov 2026 («parece funcionar»), con le richieste della seconda tappa | Vedi la riga sotto. |
+| Seconda tappa: nome SwiftDeck, Dock nascosto, app a tutto schermo con angoli coperti, strisce al posto delle ruote, L1/R1 clic con il cursore, menu rapido (anche sopra i giochi) e cambio app, Indietro tenuto 5 s, puntatore di macOS nascosto e puntatore grande, sensibilità del touchpad, vibrazione, placca dei suggerimenti, pagina dell'app con disinstallazione, pagina del gioco dalla home, focus nelle pagine di Chrome | in attesa | La lista completa, con il risultato atteso di ogni passo, è in [docs/tv-mode/HANDOFF.md](../tv-mode/HANDOFF.md#cómo-probar-checklist-manual-en-orden). Prima: Accessibilità per SwiftDeck Dev in Impostazioni di Sistema. |
+| Release 0.3.0: tastiera su schermo sopra le indicazioni dei pulsanti; installazione dal DMG pubblicato (Gatekeeper, permesso Accessibilità di *SwiftDeck*) | in attesa | Passi 51 e 52 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+
 ## 0.2.1 (pubblicata il 20 nov 2026)
 
 | Parte | Stato | Prove ancora da fare |

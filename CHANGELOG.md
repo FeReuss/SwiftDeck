@@ -1,6 +1,55 @@
 # Changelog
 
-User-visible changes to Arcane (formerly NX Library) are recorded here. Entries are grouped by release, with the newest first. Engine changes also have their own [upgrade notes](docs/history/engine-upgrades/README.md).
+User-visible changes to SwiftDeck, and before it to Arcane (formerly NX Library), are recorded here. Entries are grouped by release, with the newest first. Engine changes also have their own [upgrade notes](docs/history/engine-upgrades/README.md).
+
+## 0.3.0 — 2026-11-28
+
+SwiftDeck's first release: NX Library (Arcane 0.2.1) plus **TV mode**, a controller front end for the whole Mac. TV mode still awaits broad manual validation ([checklist](docs/tv-mode/HANDOFF.md)).
+
+### Added
+
+- **TV mode** (Settings → TV mode, on by default, applies at the next launch): SwiftDeck covers the screen without the Dock or the menu bar and opens on a **TV home** with Recents, Games and Apps rows. **All apps** lists every app of the Mac.
+- Apps fill the whole screen under SwiftDeck's status bar, with square corners; games for Mac open full screen and keep the controller.
+- The controller drives any app: the left stick jumps between buttons, links and fields or moves a large pointer (L3 switches), the right stick scrolls, the DualSense touchpad moves the pointer and clicks. The top face button (Y, △, Nintendo X) goes back, and closes the app when held for 3 seconds.
+- An on-screen keyboard opens by itself on text fields; holding View searches the app's menu commands or the page; RT opens the Edit strip (copy, cut, paste, select all, undo, redo) and Menu the Tools strip, with split screen for two apps side by side or one above the other. The strips work as a game's quick select; with the pointer, L1 and R1 click.
+- Accessibility access is needed to place windows and to click, scroll and type in other apps; Settings → TV mode shows it and asks for it.
+- **Home** opens a quick menu over any app or full-screen game: switch to another open app, go home, or close the app in front.
+- macOS's pointer hides while the controller drives an app; SwiftDeck draws a large pointer.
+- Touchpad sensitivity for the DualSense, and controller vibration as you move between items.
+- In Chrome and other Chromium browsers the left stick reaches the page's links and fields; at the last control in view the page scrolls and the focus carries on.
+- A **Get started** row on the TV home leads to the Accessibility permission while it is missing.
+- Games for Mac installed outside Steam join the Games row; game stores and launchers (Steam, the Games app) stay apps.
+- Back presses an app's own Back button when it has no Back menu item.
+- The tool strips play the interface sounds.
+- **Sleep** in the quick menu (confirmed with a second A) and in the menu's Power options.
+- The controller's battery shows in the status bar and on the TV home.
+- An app with nothing to focus switches to the pointer by itself, and each app keeps the mode you chose in it.
+- SwiftDeck's own file pickers and alerts work with the controller as a mouse.
+- Find a game takes the on-screen keyboard (View), so a search needs no keyboard.
+- Up and down in the quick menu change the Mac's volume.
+- L1 and R1 jump between initial letters in All apps.
+- Settings → Search takes the on-screen keyboard in TV mode.
+- The hints over an app name L3 and the mode it switches to.
+- Pinned apps move along the Apps row from their options; a split's two apps can swap sides.
+- In split screen the pane the controller drives is outlined; a controller that disconnects over an app says so.
+- Apps leave Recents from their options.
+- View and Menu held together open the quick menu, also over games, where macOS keeps the Home button.
+- Settings → TV mode → Screen puts SwiftDeck, its apps and its frame on a television connected to the Mac.
+- Split screen picks the second app in a grid drawn over the free half, driven by the controller, while the first app already sits in its half.
+- The quick menu over a game keeps the controller away from the game: SwiftDeck takes the front on the game's Space while the menu is open and gives it back after.
+- Game locations (the Games row's Add games tile, and Settings → TV mode): folders and apps searched for games, added from the Finder or removed; nxnative builds there join the library, other apps show in Games.
+- Dialogs of any app (Open, Save, alerts, the Finder's picker): Menu presses the default button and Back the cancel button, named in the hints.
+- Menu → Button hints keeps the hints over apps (also Settings → TV mode → Always show button hints).
+- A slide on the DualSense touchpad switches the app to Cursor mode, so A, L1 and R1 click.
+- The on-screen keyboard over an app stands clear of the button hints.
+
+### Changed
+
+- **Arcane is now SwiftDeck Frontend** (SwiftDeck for short), a fork, with its own icon: a deck of cards behind a controller. It doesn't update itself: new versions are published on [FeReuss/SwiftDeck](https://github.com/FeReuss/SwiftDeck/releases).
+- The Dock hides by itself while SwiftDeck runs and comes back when it quits.
+- Choosing a game on the TV home opens its page; choosing an app opens its page, with its size, last use, developer, the Mac App Store's description and screenshots, and Uninstall.
+- Button hints sit on a dark plate on every screen.
+- The project page, the README and the network User-Agent point to [FeReuss/SwiftDeck](https://github.com/FeReuss/SwiftDeck).
 
 ## 0.2.1 — 2026-11-20
 

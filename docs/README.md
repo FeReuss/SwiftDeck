@@ -1,4 +1,4 @@
-# Arcane documentation
+# SwiftDeck documentation
 
 Each folder answers one question. Start from the [project README](../README.md) to use the app; come here to understand or change it.
 
@@ -8,6 +8,8 @@ Each folder answers one question. Start from the [project README](../README.md) 
 | [working-on-it/](working-on-it/) | How do I build, change and check it? | You are about to write code, run checks or release. |
 | [history/](history/) | Why is it like this, and what was measured? | You need the evidence behind a past decision. Never needed to understand the present. |
 | [media/](media/) | Which images does the README show? | You update screenshots. |
+| [tv-mode/](tv-mode/PLAN.md) | What is TV mode for, how does it work, and what still waits for testing? (Spanish) | You work on the controller front end. |
+| [library-guide.md](library-guide.md) | How do the library and porting work for a player? | You use or document the library side. |
 
 The guides in `how-it-works/` and `working-on-it/` are in Italian, except `development.md`.
 

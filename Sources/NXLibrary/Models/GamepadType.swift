@@ -80,4 +80,5 @@ enum GamepadAction: Hashable {
     case jumpToStart       // Left trigger
     case jumpToEnd         // Right trigger
     case rightStickPress   // R3
+    case home              // Home / Xbox / PS button: TV mode's home
 }

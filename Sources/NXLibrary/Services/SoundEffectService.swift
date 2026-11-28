@@ -84,6 +84,12 @@ final class SoundEffectService: ObservableObject {
     }
 
     func play(_ cue: SoundCue) {
+        // The controller feels the same moves the interface sounds (Settings → Controllers → Vibration).
+        if cue == .move || cue == .select {
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated { ControllerHaptics.shared.pulse(cue == .move ? .move : .choose) }
+            }
+        }
         guard isSoundEnabled else { return }
         if isQuieted, cue != .gameStarting, cue != .gameReady { return }
         let volume = Float(volume)

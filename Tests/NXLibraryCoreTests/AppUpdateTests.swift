@@ -86,8 +86,9 @@ final class AppUpdateTests: XCTestCase {
         return try JSONSerialization.data(withJSONObject: object)
     }
 
-    func testDownloadSourceIsPublicProjectRepository() {
-        XCTAssertEqual(AppUpdate.defaultRepository, "Bium23/NxLibrary")
+    func testTheForkHasNoUpdateSourceYet() {
+        // SwiftDeck must never take the upstream's releases: they would replace it with Arcane.
+        XCTAssertNil(AppUpdate.defaultRepository)
     }
 
     func testRejectsReleaseWithoutDigest() throws {
@@ -133,7 +134,6 @@ final class AppUpdateTests: XCTestCase {
     /// The bridge: once the repository is renamed, GitHub answers the old release API with links under the new
     /// name (checked on a moved repository). This copy keeps updating from both, and from nothing else.
     func testTheBridgeAcceptsTheRenamedRepositoryByDefault() throws {
-        XCTAssertEqual(AppUpdate.defaultRepository, "Bium23/NxLibrary")
         XCTAssertEqual(AppUpdate.successorRepository, "Bium23/Arcane")
         let renamed = try changingAsset { $0["browser_download_url"] = successorURL }
         XCTAssertNotNil(AppUpdate.parseRelease(renamed))

@@ -22,7 +22,8 @@ final class SelenePaletteTests: XCTestCase {
         XCTAssertEqual(SelenePaletteCatalog.defaultID, "selene")
         let rest = ordered.dropFirst().map(\.name)
         XCTAssertEqual(rest, rest.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending })
-        XCTAssertEqual(Array(rest.prefix(3)), ["Arcane Crystal", "Arcane Flow", "Catppuccin"])
+        XCTAssertEqual(Array(rest.prefix(3)), ["Catppuccin", "Catppuccin Latte", "Ethereal"])
+        XCTAssertTrue(rest.contains("SwiftDeck Crystal") && rest.contains("SwiftDeck Flow"))
         XCTAssertEqual(ordered.count, 25)
     }
 

@@ -1,5 +1,5 @@
 import Foundation
 
-public enum MoveDirection {
+public enum MoveDirection: Sendable {
     case left, right, up, down
 }

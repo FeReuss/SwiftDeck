@@ -32,6 +32,13 @@ struct AppShellView: View {
     /// Dismisses the Close Game confirmation when its game quits by itself.
     @State var closeGameWatch: AnyCancellable?
     @State var sharedBackdrop: SeleneBackdropRequest?
+    /// TV mode (docs/tv-mode/PLAN.md): the Mac's apps, the session over them, its controller and its frame.
+    @StateObject var macApps = MacAppCatalogModel()
+    @StateObject var desktop = DesktopSession()
+    @State var desktopDriver = DesktopInputDriver()
+    @State var desktopOverlay = DesktopOverlayController()
+    /// Read once at launch, as Start in fullscreen: TV mode's window and session follow the launch's choice.
+    @State var tvModeAtLaunch = false
 
     @Environment(\.accessibilityReduceMotion) private var accessibilityReduceMotion
 
@@ -239,7 +246,7 @@ struct AppShellView: View {
                 menuInput(.cancel)
             } else if router.isSearchPresented {
                 // FindGameView's key monitor closes it.
-            } else if isHomeRoute {
+            } else if isHomeRoute || router.route == .home {
                 router.isMenuPresented = true
             } else if case .settings = router.route {
                 // SettingsView handles its own Esc.
@@ -322,6 +329,22 @@ struct AppShellView: View {
         case .console:
             // Never the underlying route; the console is drawn over `content`.
             Color.clear
+        case .home:
+            TVHomeView(viewModel: viewModel, router: router, settings: settings, playSessions: playSessions,
+                       runningGames: runningGames, artwork: artwork, macApps: macApps, desktop: desktop)
+        case .apps:
+            AppLauncherView(router: router, viewModel: viewModel, settings: settings, macApps: macApps,
+                            desktop: desktop)
+        case .gameLocations:
+            GameLocationsView(router: router, viewModel: viewModel, settings: settings, macApps: macApps)
+        case .appDetail(let bundleID):
+            if let app = macApps.byID[bundleID] {
+                AppDetailView(app: app, router: router, viewModel: viewModel, settings: settings,
+                              macApps: macApps, desktop: desktop)
+                    .id(bundleID)
+            } else {
+                Color.clear.onAppear { router.showTVHome() }
+            }
         }
     }
 

@@ -198,6 +198,9 @@ extension AppShellView {
             NSApplication.shared.hide(nil)
         case .relaunch:
             relaunchApp()
+        case .sleep:
+            router.closeMenu()
+            MacPower.sleep()
         }
     }
 

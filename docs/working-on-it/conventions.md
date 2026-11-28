@@ -141,3 +141,16 @@ Ogni modifica aggiorna, nello stesso commit:
 - questa guida, se nasce una ricetta nuova approvata.
 
 I documenti descrivono il **presente**. Lo storico ("prima faceva…") va nel [CHANGELOG](../../CHANGELOG.md), nelle note datate (`docs/history/engine-upgrades/`, `docs/history/reviews/`) o nella cronologia git. Il **perché** di una scelta resta invece accanto alla scelta, in una frase.
+
+## 11. Modalità TV: guidare le app del Mac
+
+Esempi: `DesktopControls` (la tabella), `DesktopSession+Commands` (l'esecuzione), `WindowPlacer`, `AXFocusNavigator`, `DockAutohide`. Il piano e lo stato sono in [docs/tv-mode/](../tv-mode/PLAN.md). Questa ricetta è una proposta del fork, da confermare con il maintainer.
+
+- **Il significato di un tasto sta solo in `DesktopControls`.** Un comportamento nuovo è un `DesktopCommand` nuovo nella tabella, con il suo test, ed è eseguito in `DesktopSession.run`. Nessuna vista o servizio legge un tasto per conto suo sopra le app.
+- **Le decisioni nel Core, area `Desktop`:** geometria (`DesktopLayout`), ordini e righe (`TVHome`, `AppSwitcher`, `LetterJump`), riconoscimenti (`AXRoles`, `MacApp.isGame`), strisce (`DesktopMenu`). L'app traduce verso AppKit, AX e CGEvent.
+- **Ogni messaggio a un'altra app passa da `AXElement` su `DesktopAX.queue`**, con il timeout breve dell'elemento. Mai sul main thread, mai `Thread.sleep` o attese sulla coda: un'attesa si riprogramma con `asyncAfter` (`WindowPlacer.place`), una lettura lunga ha un tempo massimo (`AXFocusNavigator`, `MenuCommandReader`). Solo l'uscita dell'app aspetta in modo sincrono (`AXFocusWatcher.releaseBrowsers`).
+- **Ogni evento sintetico passa da `SystemEventPoster`**, che lo marca (`SystemEventPoster.marker`): così un mouse reale si distingue dal controller.
+- **Ciò che si disegna sopra le app è un `DesktopOverlayPanel`**: non attivabile, trasparente al mouse, sopra Dock e barra dei menu. SwiftDeck non si attiva per mostrarlo, perché l'app sotto perderebbe la tastiera.
+- **Le impostazioni di macOS dell'utente si toccano solo con un segno e una via di ritorno**, provati nel Core con dipendenze sostituibili (`DockAutohide`), e si rimettono all'uscita (`AppDelegate`).
+- **Un'app che non risponde non blocca nulla:** un'azione su un'altra app ha sempre un'alternativa (il pulsante Indietro della finestra dopo ⌘[, il cursore quando il focus non trova controlli) o un avviso breve (`DesktopSession.show`).
+- **La rete** segue la sezione 6 (`AppStoreLookup`: host fissi, `BoundedDownload`, cache con durata, nulla per le app di macOS).

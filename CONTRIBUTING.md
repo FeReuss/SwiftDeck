@@ -1,6 +1,6 @@
 # Reporting issues and suggestions
 
-Arcane is a macOS game library and launcher. Use [GitHub Issues](https://github.com/Bium23/NxLibrary/issues)
+SwiftDeck is a controller-first front end for macOS, a fork of NX Library. Use [GitHub Issues](https://github.com/FeReuss/SwiftDeck/issues)
 for bug reports, feature suggestions and translation feedback. The maintainer
 implements and integrates code changes. Repository collaborators can open
 pull requests for maintainer work.
@@ -24,7 +24,7 @@ python3 scripts/check_publication.py
 python3 -m unittest discover -s Tests/PublicationChecks
 DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test
 bash scripts/build_app.sh
-codesign --verify --deep --strict "$HOME/Applications/Arcane Dev.app"
+codesign --verify --deep --strict "$HOME/Applications/SwiftDeck Dev.app"
 ~~~
 
 Interactive app and game checks are performed manually. Describe which checks

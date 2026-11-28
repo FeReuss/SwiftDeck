@@ -1,30 +1,31 @@
-# Immagini e video del README
+# README media
 
-Il README apre con l'icona di Arcane, il nome e la descrizione. Spotlight introduce la libreria. Le altre immagini accompagnano le funzioni della guida.
+The README's pictures and clips show TV mode with demo content. They were rendered offscreen from SwiftDeck's own SwiftUI views (the overlay, the strips, the on-screen keyboard, the split picker and the search) fed with demo state. The TV home and Game locations follow their views' layout with demo rows. Nothing was captured from a real screen.
 
-## Screenshot inclusi
+The apps "Atlas" and "Jot", the full-screen game and every game title and cover are fictional and drawn for the demo. The other app icons are macOS's own. No game artwork, logos or other third-party assets appear, and no personal paths, names or notifications do either.
 
-| File nel repository | Posizione nel README |
+## Files
+
+| File | Where the README shows it |
 |---|---|
-| [spotlight.webp](spotlight.webp) | Apertura, prima di Overview. |
-| [game-details.webp](game-details.webp) | Your library, dettagli e attività del gioco. |
-| [quick-menu.webp](quick-menu.webp) | Your library, accesso al menu rapido. |
-| [porting-progress.webp](porting-progress.webp) | Add or rebuild a game, avanzamento in Spotlight. |
-| [color-themes.webp](color-themes.webp) | Artwork, themes and sound, scelta della palette. |
-| [static-wallpapers.webp](static-wallpapers.webp) | Artwork, themes and sound, sfondi statici. |
-| [live-wallpapers.webp](live-wallpapers.webp) | Artwork, themes and sound, sfondi animati. |
-| [mod-store.webp](mod-store.webp) | Mods, store con banner e righe. |
+| [demo-home.webp](demo-home.webp) | Opening clip: moving through the TV home. |
+| [tv-home.webp](tv-home.webp) | Console home. |
+| [tv-home-games.webp](tv-home-games.webp) | Console home, the Games row. |
+| [focus-mode.webp](focus-mode.webp) | Focus mode over an app. |
+| [cursor-mode.webp](cursor-mode.webp) | Cursor mode with the large pointer. |
+| [demo-quick-menu.webp](demo-quick-menu.webp) | Quick menu over a full-screen game (clip). |
+| [quick-menu.webp](quick-menu.webp) | Quick menu, still. |
+| [tools-strip.webp](tools-strip.webp) | The Menu button's tools. |
+| [demo-keyboard.webp](demo-keyboard.webp) | On-screen keyboard typing into a field (clip). |
+| [on-screen-keyboard.webp](on-screen-keyboard.webp) | On-screen keyboard, still. |
+| [menu-search.webp](menu-search.webp) | Searching an app's menus. |
+| [demo-split.webp](demo-split.webp) | Split screen from the tools to the second app (clip). |
+| [split-picker.webp](split-picker.webp) | The split picker in the free half. |
+| [split-screen.webp](split-screen.webp) | Two apps side by side. |
+| [game-locations.webp](game-locations.webp) | Game locations. |
 
-Le copie WebP sono larghe 1920 pixel, mantengono le proporzioni delle catture e usano il profilo colore sRGB. Le didascalie e i testi alternativi sono in inglese. [settings.webp](settings.webp) documenta l'interfaccia di NX Library precedente alla riorganizzazione di Settings.
+Each clip also has an H.264 MP4 at 1280×720 (`demo-*.mp4`), linked under it for a sharper copy. Stills are 1600×900 WebP; clips are animated WebP, because GitHub does not play videos stored in a repository inline.
 
-Le copertine, i loghi e i wallpaper visibili nelle catture restano soggetti ai diritti e ai termini dei rispettivi proprietari.
+## Updating them
 
-## Aggiornare le immagini
-
-Conservare le catture complete con lo stato originale dell'interfaccia. Aggiungere una copia WebP con didascalia e testo alternativo. Controllare che percorsi privati, chiavi e notifiche personali restino fuori dalle catture. Il commento `NX-SCREENSHOTS` delimita l'immagine d'apertura. Aggiornare il [catalogo dei file](../working-on-it/file-map.md) se cambia l'inventario.
-
-## Video subito dopo la presentazione
-
-Il blocco `NX-DEMO` accoglie un allegato GitHub subito dopo la presentazione. Preferire un MP4 con H.264 e verificare la riproduzione nel README pubblico. Segnalare nel video eventuali tempi di compilazione abbreviati.
-
-Se il lettore non appare nel README, usare un fermo immagine che apre il video. [Allegati GitHub](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files)
+Replace a file with one of the same name and look, keep the demo content fictional, and check that no private path, key, name or notification shows. Captures of a real screen work too, as long as they meet the same rules. Update the [file map](../working-on-it/file-map.md) when the inventory changes.

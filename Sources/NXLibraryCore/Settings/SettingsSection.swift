@@ -6,7 +6,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable, Equatable {
     // Raw values are identities and never change: `sources` is the Sources page, `library` and
     // `games` are Porting's Library and New games.
     case search, changed
-    case startUp, navigation, spotlight, soundMusic, look, controllers, apiServices
+    case tvMode, startUp, navigation, spotlight, soundMusic, look, controllers, apiServices
     case sources, libraryGames, storage
     case engine, keys, library, games, cloudSaves, portingStorage
     case about, console
@@ -23,6 +23,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable, Equatable {
         switch self {
         case .search: return "Search"
         case .changed: return "Changed"
+        case .tvMode: return "TV mode"
         case .startUp: return "Start-up"
         case .navigation: return "Navigation"
         case .spotlight: return "Spotlight"
@@ -48,6 +49,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable, Equatable {
         switch self {
         case .search: return L10n.text("Find any setting by name or description.")
         case .changed: return L10n.text("Settings that differ from the defaults.")
+        case .tvMode: return L10n.text("Full screen, your Mac's apps and how the controller drives them.")
         case .startUp: return L10n.text("Language, the first screen and what runs at launch.")
         case .navigation: return L10n.text("Button hints, button names and the View button.")
         case .spotlight: return L10n.text("Which cards show on Spotlight and where it opens.")
@@ -74,6 +76,7 @@ public enum SettingsSection: String, CaseIterable, Identifiable, Equatable {
         switch self {
         case .search: return .search
         case .changed: return .history
+        case .tvMode: return .monitor
         case .startUp: return .rocket
         case .navigation: return .gamepad
         case .spotlight: return .spotlight
@@ -128,7 +131,7 @@ public struct SettingsSidebarGroup: Identifiable, Equatable {
 
     public static let all: [SettingsSidebarGroup] = [
         .init(heading: nil, sections: [.search, .changed], isPlatform: false),
-        .init(heading: "Settings group: General", sections: [.startUp, .navigation, .spotlight, .soundMusic, .look, .controllers, .apiServices], isPlatform: false),
+        .init(heading: "Settings group: General", sections: [.tvMode, .startUp, .navigation, .spotlight, .soundMusic, .look, .controllers, .apiServices], isPlatform: false),
         .init(heading: "Settings group: Library", sections: [.sources, .libraryGames, .storage], isPlatform: false),
         .init(heading: "Settings group: Porting", sections: [.engine, .keys, .library, .games, .cloudSaves, .portingStorage], isPlatform: true),
         .init(heading: "Settings group: System", sections: [.about, .console], isPlatform: false),

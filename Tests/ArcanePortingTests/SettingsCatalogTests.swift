@@ -27,6 +27,8 @@ final class SettingsCatalogTests: XCTestCase {
 
     /// Every row identity as it was before the regrouping: moving rows never renames them.
     private static let rowIDs: Set<String> = [
+        "tvMode", "tvAccessibility", "tvPointerMode", "tvPointerSpeed", "tvTouchpadSensitivity", "tvAutoKeyboard",
+        "tvAlwaysShowHints", "tvScreenName", "tvHideDock", "tvPinnedApps", "tvGameLocations", "controllerVibration",
         "appLanguage", "appRegion", "startOn", "restoreLastGame", "startInFullscreen", "checkEngineAtLaunch",
         "refreshLibraryAtLaunch", "checkAppUpdatesAtLaunch", "introAnimation", "showButtonHints", "buttonNames",
         "viewButtonSwitches", "spotlightCards", "startingTab", "spotlightOrder", "interfaceSounds", "soundVolume",
@@ -71,7 +73,7 @@ final class SettingsCatalogTests: XCTestCase {
                                                "Settings group: Porting", "Settings group: System"])
         XCTAssertEqual(groups.map(\.sections), [
             [.search, .changed],
-            [.startUp, .navigation, .spotlight, .soundMusic, .look, .controllers, .apiServices],
+            [.tvMode, .startUp, .navigation, .spotlight, .soundMusic, .look, .controllers, .apiServices],
             [.sources, .libraryGames, .storage],
             [.engine, .keys, .library, .games, .cloudSaves, .portingStorage],
             [.about, .console],
@@ -119,12 +121,14 @@ final class SettingsCatalogTests: XCTestCase {
     /// The rows in screen order, as before the Porting rows moved to their module.
     func testRowsKeepTheirScreenOrder() {
         XCTAssertEqual(SettingsCatalog.all.map(\.id), [
+        "tvMode", "tvAccessibility", "tvPointerMode", "tvPointerSpeed", "tvTouchpadSensitivity", "tvAutoKeyboard",
+        "tvAlwaysShowHints", "tvScreenName", "tvHideDock", "tvPinnedApps", "tvGameLocations",
         "appLanguage", "appRegion", "startOn", "restoreLastGame", "startInFullscreen", "checkAppUpdatesAtLaunch",
         "introAnimation", "showButtonHints", "buttonNames", "viewButtonSwitches", "spotlightCards", "startingTab",
         "spotlightOrder", "interfaceSounds", "soundVolume", "quietLaunch", "importSeleneSounds", "colorThemeID",
         "wallpaperID", "settingsWallpaperID", "backgroundSizing", "wallpaperBrightness", "animatedBackground",
         "keepWallpaperOnGames", "backgroundShade", "readableText", "showClock", "reduceMotion", "iconAppearance",
-        "controllerStatus", "buttonLayout", "controllerDeadzone", "igdb", "steamGridDB", "steamSource",
+        "controllerStatus", "buttonLayout", "controllerVibration", "controllerDeadzone", "igdb", "steamGridDB", "steamSource",
         "steamRefresh", "steamFolder", "steamInBackground", "launchStyle", "launchMotion", "launchShade",
         "surprisePool", "showsSessionCard", "hiddenGames", "storageUsage", "logs", "metadataCache", "artworkCache",
         "saveBackups", "checkEngineAtLaunch", "engineFolder", "engineStatus", "toolchainOverride", "upstream",
@@ -238,5 +242,38 @@ final class SettingsCatalogTests: XCTestCase {
                 XCTAssertTrue(groups.contains(section), "\(section) has no rows")
             }
         }
+    }
+}
+
+final class TVModeSettingsTests: XCTestCase {
+    func testDefaultsAndResetOfTheTVModeSection() {
+        let defaults = AppSettings()
+        XCTAssertTrue(defaults.tvMode)
+        XCTAssertEqual(defaults.tvPointerMode, .focus)
+        XCTAssertEqual(defaults.tvPointerSpeed, .normal)
+        XCTAssertEqual(defaults.tvPinnedApps, AppSettings.defaultPinnedApps)
+
+        var changed = defaults
+        changed.tvMode = false
+        changed.tvPointerMode = .cursor
+        changed.tvPinnedApps = ["com.example"]
+        changed.showClock.toggle()
+        XCTAssertTrue(SettingsReset.canReset(.tvMode))
+        let reset = SettingsReset.reset(.tvMode, in: changed)
+        XCTAssertTrue(reset.tvMode)
+        XCTAssertEqual(reset.tvPointerMode, .focus)
+        XCTAssertEqual(reset.tvPinnedApps, AppSettings.defaultPinnedApps)
+        XCTAssertEqual(reset.showClock, changed.showClock, "other sections stay as they were")
+    }
+
+    func testOldSettingsFilesGetTheTVDefaultsAndUnknownValuesFallBack() throws {
+        let old = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+        XCTAssertTrue(old.tvMode)
+        XCTAssertEqual(old.tvPointerSpeed, .normal)
+        let future = try JSONDecoder().decode(AppSettings.self, from: Data(
+            #"{"tvPointerMode": "telepathy", "tvPointerSpeed": "warp", "tvMode": false}"#.utf8))
+        XCTAssertEqual(future.tvPointerMode, .focus)
+        XCTAssertEqual(future.tvPointerSpeed, .normal)
+        XCTAssertFalse(future.tvMode)
     }
 }

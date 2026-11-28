@@ -10,19 +10,24 @@ struct SettingsSectionContent: View {
     let onChooseLanguage: () -> Void
     let onChooseRegion: () -> Void
     let onOpenConsole: () -> Void
+    let onOpenGameLocations: () -> Void
     let onOpenGroup: (SettingsSection) -> Void
     let onSearchSubmit: () -> Void
     let searchFieldRequest: Int
+    @Binding var searchKeyboardOpen: Bool
     let onActions: ([SettingsRowAction]) -> Void
 
     var body: some View {
         switch section {
         case .search:
             SettingsSearchSection(settings: settings, onOpenGroup: onOpenGroup,
-                                  onSubmit: onSearchSubmit, fieldRequest: searchFieldRequest, onActions: onActions)
+                                  onSubmit: onSearchSubmit, fieldRequest: searchFieldRequest,
+                                  keyboardOpen: $searchKeyboardOpen, onActions: onActions)
         case .changed:
             SettingsChangedSection(settings: settings, viewModel: viewModel, setup: viewModel.setup,
                                    onOpenGroup: onOpenGroup, onActions: onActions)
+        case .tvMode:
+            SettingsTVModeSection(settings: settings, onOpenGameLocations: onOpenGameLocations, onActions: onActions)
         case .startUp:
             SettingsStartUpSection(settings: settings, onActions: onActions, onChooseLanguage: onChooseLanguage, onChooseRegion: onChooseRegion)
         case .navigation:

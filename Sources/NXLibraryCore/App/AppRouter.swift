@@ -10,6 +10,14 @@ public enum AppRoute: Equatable {
     case settings(SettingsSection)
     case addGame
     case console
+    /// TV mode's home: Recents, Games and Apps rows.
+    case home
+    /// TV mode's All apps.
+    case apps
+    /// An app's page (TV mode): what it is, its size and use, Open, pin and uninstall.
+    case appDetail(String)
+    /// TV mode's game locations: the folders and apps searched for games, to add or remove.
+    case gameLocations
 
     /// Drawn over the screen it was opened from, which stays behind, blurred.
     public var isOverlay: Bool { self == .addGame || self == .console }
@@ -114,6 +122,17 @@ public final class AppRouter: ObservableObject {
     public func openAddGame() { navigate(to: .addGame) }
     public func openConsole() { navigate(to: .console) }
     public func openCollection() { navigate(to: .collection) }
+
+    /// TV mode's home, with nothing to go back to (Home on the controller).
+    public func showTVHome() {
+        isReturningFromBack = false
+        history.removeAll()
+        route = .home
+    }
+
+    public func openApps() { navigate(to: .apps) }
+    public func showAppDetail(_ bundleID: String) { navigate(to: .appDetail(bundleID)) }
+    public func openGameLocations() { navigate(to: .gameLocations) }
 
     public func showLibrary() {
         isReturningFromBack = false

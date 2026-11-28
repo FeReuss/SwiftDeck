@@ -23,6 +23,11 @@ final class GameControllerService: ObservableObject {
         }
     }
 
+    /// TV mode: the touchpad is a pointer (`DesktopInputDriver` clicks with it) and Home opens the TV home.
+    var tvMode = false {
+        didSet { if tvMode != oldValue { refreshControllers() } }
+    }
+
     var navigationInterval: TimeInterval = 0.12
     private var isAppActive = true
     private var lastNavTime: TimeInterval = 0
@@ -182,13 +187,20 @@ final class GameControllerService: ObservableObject {
         if let ds = gamepad as? GCDualShockGamepad {
             ds.touchpadButton.preferredSystemGestureState = .disabled
             ds.touchpadButton.pressedChangedHandler = { [weak self] _, _, pressed in
+                guard self?.tvMode == false else { return }
                 self?.handleHoldButton(.view, pressed: pressed, tap: .view, hold: .viewHold)
             }
         } else if let ds = gamepad as? GCDualSenseGamepad {
             ds.touchpadButton.preferredSystemGestureState = .disabled
             ds.touchpadButton.pressedChangedHandler = { [weak self] _, _, pressed in
+                guard self?.tvMode == false else { return }
                 self?.handleHoldButton(.view, pressed: pressed, tap: .view, hold: .viewHold)
             }
+        }
+        // Home takes TV mode's home while Arcane is in front; over other apps `DesktopInputDriver` reads it.
+        if tvMode { gamepad.buttonHome?.preferredSystemGestureState = .disabled }
+        gamepad.buttonHome?.pressedChangedHandler = { [weak self] _, _, pressed in
+            if pressed, self?.tvMode == true { self?.triggerAction(.home) }
         }
 
         if let share = controller.physicalInputProfile.buttons[GCInputButtonShare] {
@@ -300,6 +312,7 @@ final class GameControllerService: ObservableObject {
     private func triggerAction(_ action: GamepadAction) {
         DispatchQueue.main.async { [weak self] in
             guard let self, self.isAppActive else { return }
+            MainActor.assumeIsolated { ControllerHaptics.shared.noteInput() }
             self.onAction?(action)
         }
     }

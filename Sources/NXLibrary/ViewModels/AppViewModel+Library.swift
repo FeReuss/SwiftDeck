@@ -47,7 +47,9 @@ extension AppViewModel {
         let existing = current.nxnativeGames
         isScanningLibrary = true
         let fm = FileManager.default
+        // The library's folder, then the game locations (TV mode's Add games): folders and single apps.
         let directories = [gameAppsFolder]
+            + (settingsStore?.settings.tvGameLocations ?? []).map { URL(fileURLWithPath: $0) }
         let importer = importService
         let folderSnapshot = libraryFolder?.standardizedFileURL
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
@@ -194,4 +196,10 @@ extension AppViewModel {
             loadLibrary()
         }
     }
+}
+
+extension AppViewModel {
+    /// The bundle IDs of the library's game apps: TV mode leaves them out of All apps (they are games) and gives
+    /// them the controller when they are in front.
+    var gameBundleIDs: Set<String> { Set(libraryGames.compactMap(\.effectiveBundleId)) }
 }

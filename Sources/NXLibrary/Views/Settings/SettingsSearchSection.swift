@@ -1,6 +1,10 @@
 import SwiftUI
 import NXLibraryCore
 
+extension Notification.Name {
+    static let nxSettingsSearchKeyboardAction = Notification.Name("NXSettingsSearchKeyboardAction")
+}
+
 /// Search: a Selene pill field over `SettingsCatalog.search`; picking a result opens its group.
 struct SettingsSearchSection: View {
     @ObservedObject var settings: AppSettingsStore
@@ -9,11 +13,14 @@ struct SettingsSearchSection: View {
     /// Bumped when the player opens the field (A or Right from the sidebar). Selecting Search never
     /// takes the keys by itself: Up/Down keep moving through the sidebar.
     let fieldRequest: Int
+    /// TV mode: the on-screen keyboard types the query and takes the controller while open.
+    @Binding var keyboardOpen: Bool
     let onActions: ([SettingsRowAction]) -> Void
     @Environment(\.seleneCanvas) private var canvas
 
     @State private var query = ""
     @FocusState private var fieldFocused: Bool
+    @State private var keyboard = OnScreenKeyboard()
 
     private var results: [SettingDescriptor] { SettingsCatalog.search(query) }
 
@@ -35,9 +42,15 @@ struct SettingsSearchSection: View {
                 .background(RoundedRectangle(cornerRadius: canvas.u(22), style: .continuous)
                     .fill(SeleneTheme.glass))
                 .overlay(RoundedRectangle(cornerRadius: canvas.u(22), style: .continuous)
-                    .strokeBorder(fieldFocused ? SeleneTheme.focus : SeleneTheme.ink15,
+                    .strokeBorder(fieldFocused || keyboardOpen ? SeleneTheme.focus : SeleneTheme.ink15,
                                   lineWidth: max(1, canvas.u(2))))
                 .padding(.bottom, canvas.u(8))
+            if keyboardOpen {
+                OnScreenKeyboardView(keyboard: keyboard, keyHeight: 44)
+                    .frame(width: canvas.u(900))
+                    .padding(.bottom, canvas.u(8))
+                    .transition(.opacity)
+            }
 
             if !query.isEmpty && results.isEmpty {
                 Text(L10n.text("No settings match."))
@@ -48,11 +61,46 @@ struct SettingsSearchSection: View {
         }
         .onAppear(perform: publishActions)
         .onChange(of: fieldRequest) { fieldFocused = true }
+        .onChange(of: keyboardOpen) { _, open in if open { keyboard = OnScreenKeyboard() } }
+        .onReceive(NotificationCenter.default.publisher(for: .nxSettingsSearchKeyboardAction)) { note in
+            if let action = note.object as? GamepadAction { type(action) }
+        }
+        .animation(SeleneTheme.quick, value: keyboardOpen)
         .onChange(of: query) { publishActions() }
     }
 
     private func publishActions() {
         onActions(SettingsDescriptorList.actions(results, onOpenGroup: onOpenGroup))
+    }
+
+    /// The keys of TV mode's keyboard: A types, B deletes, Context adds a space, RT (or Return) goes to the
+    /// results, Back or View closes the keyboard.
+    private func type(_ action: GamepadAction) {
+        let controller = GameControllerService.shared
+        switch action {
+        case .navigateUp: keyboard.move(.up)
+        case .navigateDown: keyboard.move(.down)
+        case .navigateLeft: keyboard.move(.left)
+        case .navigateRight: keyboard.move(.right)
+        case .confirm:
+            if keyboard.press().apply(to: &query) { return submit() }
+        case .cancel: KeyboardOutput.delete.apply(to: &query)
+        case .jumpToEnd: return submit()
+        case .view:
+            keyboardOpen = false
+            return
+        case _ where controller.isBack(action):
+            keyboardOpen = false
+            return
+        case _ where controller.isContext(action): KeyboardOutput.text(" ").apply(to: &query)
+        default: return
+        }
+        SoundEffectService.shared.play(.focus)
+    }
+
+    private func submit() {
+        keyboardOpen = false
+        onSubmit()
     }
 }
 

@@ -202,6 +202,7 @@ final class AppSettingsStoreTests: XCTestCase {
         settings.lastSelectedGameID = UUID()
         settings.wallpaperID = "moon"
         settings.settingsWallpaperID = "moon"
+        settings.tvScreenName = "Television"
         let output = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(settings)) as? [String: Any])
         XCTAssertEqual(Set(output.keys), Set(AppSettings.CodingKeys.allCases.map(\.stringValue)))
     }
@@ -320,7 +321,7 @@ private final class ObserveSettingsWrite: FileManager, @unchecked Sendable {
 final class SettingsSectionTests: XCTestCase {
     func testAllSectionsArePresent() {
         XCTAssertEqual(SettingsSection.allCases.map(\.title), [
-            "Search", "Changed", "Start-up", "Navigation", "Spotlight", "Sound & music", "Look", "Controllers",
+            "Search", "Changed", "TV mode", "Start-up", "Navigation", "Spotlight", "Sound & music", "Look", "Controllers",
             "Online services", "Sources", "Games", "Storage", "Setup and engine", "Keys", "Library", "New games",
             "Cloud saves", "Storage", "About", "Console"
         ])
