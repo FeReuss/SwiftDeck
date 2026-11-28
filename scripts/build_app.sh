@@ -110,6 +110,8 @@ swiftc -I "$ROOT/.build/$CONFIG" "$ROOT/scripts/check_app_profile.swift" \
 "$PROFILE_PROBE/Contents/MacOS/NXLibrary"
 
 python3 "$ROOT/scripts/check_localizations.py" --app "$APP"
+# A release ships without its symbol table: the debug map names this Mac's build and source folders.
+if [ "${NX_RELEASE:-0}" = "1" ]; then strip -S -x "$APP/Contents/MacOS/NXLibrary"; fi
 # ARCANE_SIGN_IDENTITY signs with a stable local identity instead of ad hoc: macOS keeps the Accessibility
 # permission TV mode needs only while the signature stays the same (docs/tv-mode/HANDOFF.md).
 codesign --force --deep --sign "${ARCANE_SIGN_IDENTITY:--}" "$APP"

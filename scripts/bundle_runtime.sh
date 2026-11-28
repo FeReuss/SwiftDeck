@@ -52,7 +52,9 @@ while plutil -extract "wheels.$i" json -o /dev/null "$LOCK" 2>/dev/null; do
   i=$((i + 1))
 done
 [ "$i" -gt 0 ] || fail "runtime.lock lists no wheels."
-"$PY" -I -m pip install --disable-pip-version-check --no-deps --no-compile --require-hashes \
+# -B: pip's own imports would otherwise compile the standard library into __pycache__, naming this Mac's
+# staging folder (and its user) inside the shipped runtime. The app always runs Python with -B.
+"$PY" -I -B -m pip install --disable-pip-version-check --no-deps --no-compile --require-hashes \
   --only-binary=:all: --target "$SITE" -r "$REQS"
 # The runtime is read-only: no pip inside it. Console scripts (nsz, ttx…) are not used (the engine runs
 # modules with the bundled python) and their shebangs name this Mac's staging folder.
@@ -94,7 +96,7 @@ done
 mv "$WORK/origins.txt.tmp" "$WORK/origins.txt"
 
 # 6–7. Relink every non-system dependency into lib/, then ad-hoc sign.
-"$PY" -I "$ROOT/scripts/relink_macho.py" "$STAGE" "$WORK/origins.txt"
+"$PY" -I -B "$ROOT/scripts/relink_macho.py" "$STAGE" "$WORK/origins.txt"
 rm -f "$WORK/origins.txt"
 
 # 8. Licences.
@@ -148,6 +150,8 @@ done < <(find "$STAGE" -type f -print0)
 env -i PATH=/usr/bin:/bin "$STAGE/bin/zstd" --version >/dev/null || fail "audit: zstd does not run."
 env -i PATH=/usr/bin:/bin "$STAGE/bin/glslangValidator" --version >/dev/null || fail "audit: glslangValidator does not run."
 [ -z "$(find "$STAGE" -name '*.pyc' -newer "$STAMP")" ] || fail "audit: the import wrote .pyc files."
+# Nothing in a runtime that ships to players may name this Mac's home folder.
+! grep -rlqF "$HOME" "$STAGE" || fail "audit: a runtime file names this Mac's home folder: $(grep -rlF "$HOME" "$STAGE" | head -3)"
 rm -f "$STAMP"
 
 # 10. Swap in.

@@ -104,7 +104,7 @@ An upgrade requires reviewing the upstream delta and CLI, deciding which capabil
 
 ## Release packaging
 
-Use `scripts/release.sh` for releases. It requires a clean working tree, an unused version tag, a `VERSION` file that names the release and a runtime that matches the lock, and runs `swift test` and the publication checks' tests first. With `--publish` it also requires HEAD to be the pushed `origin/main`, so the tag always marks what players see on main. Commit or deliberately stash local work first; do not discard changes to satisfy the check.
+Use `scripts/release.sh` for releases. It requires a clean working tree, an unused version tag, a `VERSION` file that names the release and a runtime that matches the lock, and runs `swift test` and the publication checks' tests first. With `--publish` it also requires HEAD to be the pushed `origin/main`, so the tag always marks what players see on main. A release copy is stripped of its symbol table (`strip -S -x` in `build_app.sh`), and `release.sh` stops if any file of the app names the building Mac's home folder; `bundle_runtime.sh` runs pip with `-B` and makes the same check on the runtime, so no build path or user name ships to players. Commit or deliberately stash local work first; do not discard changes to satisfy the check.
 
 For example, to prepare a later release locally:
 

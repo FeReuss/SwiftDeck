@@ -85,6 +85,9 @@ fi
 [ "$(/usr/libexec/PlistBuddy -c 'Print :NXLibraryRelease' "$APP/Contents/Info.plist")" = "true" ] \
   || fail "the built app is not marked as a release"
 
+# Nothing players download may name this Mac's home folder (build paths, compiled Python, notes).
+if grep -rlqF "$HOME" "$APP"; then fail "the app names this Mac's home folder: $(grep -rlF "$HOME" "$APP" | head -3)"; fi
+
 # Finder metadata becomes AppleDouble sidecars in a ZIP; release bundles need only
 # their sealed files and relative links, not those extra unsealed resources.
 ditto --norsrc -c -k --keepParent "$APP" "$ZIP"
