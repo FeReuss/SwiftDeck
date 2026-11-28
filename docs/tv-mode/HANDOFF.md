@@ -116,7 +116,7 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 - **Contraste adaptativo**: `ContrastSampler` dibuja la ventana con Core Animation a 1/8 (sin permiso de Grabación de pantalla, solo lo que dibuja SwiftDeck) cuando la pantalla se queda quieta 0,3 s tras una pulsación, una etiqueta que aparece o se mueve; nunca con un temporizador. Medido en un probe con 360 etiquetas: ~80 ms en el hilo principal por captura. Las capas Metal (la luz de luna) y de vídeo (fondos animados) no salen en la captura: cuenta la base del tema que hay debajo. Cada etiqueta resta sus propias letras (cobertura supuesta 18 %) y cambia de lado solo si el otro da 1,6× más contraste. Los textos de color de estado (rojo, verde), los del color de foco seleccionado y los marcadores de los campos de texto quedan como estaban.
 - **Fuentes con contenido adulto**: Konachan y Danbooru (también Live) se piden con `rating:safe` / `rating:g` y se comprueba cada elemento otra vez; la búsqueda pierde los dos puntos, así que no puede escribir una meta-etiqueta. Wallhaven sin clave no da NSFW.
 - **Apps abiertas por ventanas**: `OpenApps` cuenta una app como abierta si el window server lista una ventana suya normal (capa 0, visible, de al menos 50 pt). Una app que guarde una ventana invisible grande seguiría saliendo como abierta; una con todas las ventanas en otro escritorio cuenta (la lista incluye todas). La lectura no pide el permiso de Grabación de pantalla (solo dueño, capa, tamaño y opacidad).
-- **Divisón apilada con apps de altura mínima grande**: si una app no puede encogerse a media pantalla (unos 520 pt), su ventana se sale de su mitad; eso no lo corrige el cambio de las barras de título.
+- **División apilada con apps de altura mínima grande**: si una app no puede encogerse a media pantalla (unos 520 pt), su ventana se sale de su mitad; eso no lo corrige el cambio de las barras de título.
 - **Teclado de SwiftDeck**: escribe por `insertText` en el editor de campo de AppKit; los campos de SwiftUI lo reciben como escritura normal. Un campo seguro (contraseña) o un campo de un panel nativo (Abrir/Guardar) queda fuera: en los paneles el mando hace de ratón.
 - **Ratón real**: se distingue del cursor del mando por la marca `SystemEventPoster.marker` en los eventos sintéticos. Si macOS no la conserva, el cursor del sistema se mostraría al mover con el stick: revisar `DesktopSession.configure`.
 - **Dock**: SwiftDeck cambia la preferencia `com.apple.dock autohide` y reinicia el Dock (`killall Dock`); la devuelve al salir y, tras un cierre inesperado, al siguiente arranque. Si se desactiva Modo TV, también se devuelve.
@@ -127,6 +127,26 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 - **Ficha de app**: la consulta a la Mac App Store envía el bundle ID y la región (nada para apps de macOS); se guarda una semana en `Caches/NXLibrary-Development/appstore`.
 - **Campos de contraseña**: macOS puede bloquear el texto sintético con la entrada segura activa. Por probar.
 - **CI en GitHub**: corre en runners alojados (Ubuntu para los controles de publicación, `macos-26` para Swift). El `macos-26` de GitHub aún trae Xcode 26.6 y el código necesita 27.2: los pasos de Swift se saltan con un aviso hasta que la imagen lo tenga; mientras tanto `swift test` se corre en local (también lo hace `release.sh`).
+
+## Traspaso de la sesión del 28 nov 2026
+
+**Hecho y publicado** (releases 0.3.1, 0.3.2 y 0.3.3, `main` en `f95d725`; app de desarrollo en 0.3.3): rondas cuarta, quinta y sexta de PLAN.md (pedidos 35–48), con README, medios, traducciones, tests y documentación al día en cada una.
+
+**No se alcanzó a hacer:**
+- Ninguna validación manual de las rondas cuarta a sexta (pasos 53–80): es lo primero.
+- Medir el coste real de `ContrastSampler` en la app (solo hay la medida del probe, ~80 ms con 360 etiquetas). Si hace falta, añadir un registro temporal de la duración en `capture()` en la Dev y quitarlo después.
+- Las capturas del README no muestran el contraste adaptativo (el render fuera de pantalla no tiene ventana que muestrear); para enseñarlo haría falta una captura real hecha por el maintainer.
+- Siguen en Actions las ejecuciones fallidas de la configuración inicial de CI (una sobre el tag v0.3.0): borrarlas lo denegó el clasificador de permisos; las puede borrar el maintainer.
+- Canal de actualizaciones propio (`AppUpdate.defaultRepository`) sin decidir.
+
+**Descubrimientos útiles:**
+- Una app puede dibujar su propia ventana SwiftUI con `CALayer.render(in:)` sin permisos (las capas Metal y de vídeo no salen); `CGWindowListCreateImage` está obsoleta desde macOS 15. A 1/8 cuesta ~80 ms en una pantalla densa, a 1/4 ~190 ms.
+- SwiftUI solo actualiza una vista alojada dentro de una ventana: las comprobaciones sin interfaz usan una ventana que nunca se muestra (`run_adaptive_ink.py`).
+- `ImageRenderer` no dibuja `ScrollView`, `TextField`, `LazyVStack` fuera de pantalla ni vistas AppKit/Metal: el arnés de medios del README parchea copias de las vistas (campo como texto y cursor, listas sin scroll, fondo del selector como `Color.clear`). El arnés vive en el scratchpad de la sesión y puede haberse borrado; su receta está descrita en `docs/media/README.md`.
+- Finder declara `CFBundlePackageType = FNDR`. ICU pone un espacio estrecho (U+202F) antes de AM/PM.
+- Konachan (`/post.json`, Moebooru) y Danbooru (`/posts.json`, vídeos con variante `720x720` webp) responden sin clave; Danbooru anónimo admite dos etiquetas simples (las meta-etiquetas `rating:` y `order:` no cuentan).
+
+**Siguiente paso exacto:** que el maintainer abra `~/Applications/SwiftDeck Dev.app` (0.3.3), dé Accesibilidad otra vez y recorra los pasos 73–80, luego 63–72 y 53–62; corregir en su capa lo que falle y anotar lo validado en `docs/working-on-it/validation.md`.
 
 ## Siguientes pasos
 
