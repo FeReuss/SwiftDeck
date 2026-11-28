@@ -5,6 +5,8 @@ import NXLibraryCore
 struct SettingsTVModeSection: View {
     @ObservedObject var settings: AppSettingsStore
     let onOpenGameLocations: () -> Void
+    /// The Theme screen's Cursor step.
+    let onOpenCursor: () -> Void
     let onActions: ([SettingsRowAction]) -> Void
     @Environment(\.seleneCanvas) private var canvas
     @State private var granted = AccessibilityAccess.isGranted
@@ -36,8 +38,11 @@ struct SettingsTVModeSection: View {
                            value: settings.settings.tvTouchpadSensitivity.title) { step in
                 settings.settings.tvTouchpadSensitivity = settings.settings.tvTouchpadSensitivity.stepped(step)
             }
+            SeleneButtonRow("Cursor",
+                            subtitle: "The pointer of Cursor mode: its size, its colors at rest and while clicking, its outline and its glow.",
+                            buttonTitle: "Customize", action: onOpenCursor)
             SeleneToggleRow("Keyboard on text fields",
-                            subtitle: "Opens the on-screen keyboard when a text field takes the focus.",
+                            subtitle: "Opens the on-screen keyboard when a text field takes the focus, over your apps and in SwiftDeck.",
                             isOn: $settings.settings.tvAutoKeyboard)
             SeleneToggleRow("Always show button hints",
                             subtitle: "Keeps the button hints over apps instead of hiding them after a few seconds. Menu → Button hints switches it from any app.",
@@ -94,6 +99,7 @@ struct SettingsTVModeSection: View {
             .value("tvTouchpad", "Touchpad sensitivity") { step in
                 settings.settings.tvTouchpadSensitivity = settings.settings.tvTouchpadSensitivity.stepped(step)
             },
+            .init(id: "tvCursorStyle", title: "Cursor") { onOpenCursor() },
             .init(id: "tvAutoKeyboard", title: "Keyboard on text fields") { settings.settings.tvAutoKeyboard.toggle() },
             .init(id: "tvAlwaysShowHints", title: "Always show button hints") {
                 settings.settings.tvAlwaysShowHints.toggle()

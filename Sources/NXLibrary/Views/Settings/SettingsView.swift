@@ -158,6 +158,7 @@ struct SettingsView: View {
                         onChooseRegion: { localePicker = .region },
                         onOpenConsole: { router.openConsole() },
                         onOpenGameLocations: { router.openGameLocations() },
+                        onOpenCursor: { router.openThemePicker(at: .cursor) },
                         onOpenGroup: openGroup,
                         onSearchSubmit: enterRows,
                         searchFieldRequest: searchFieldRequest,

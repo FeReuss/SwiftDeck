@@ -55,6 +55,8 @@ public final class AppRouter: ObservableObject {
     @Published public var menuSelection = MenuSelectionModel()
     /// The menu's Theme screen (colors, then background) is open in place of its row.
     @Published public var isThemePickerOpen = false
+    /// The step the Theme screen opens on: the colors from the menu, the Cursor step from Settings → TV mode.
+    public private(set) var themePickerStart: ThemePickerState.Step = .theme
     /// A Spotlight item key waiting to be lifted for moving (see `requestSpotlightMove`).
     @Published public var pendingSpotlightMove: String?
     /// A game id waiting for Spotlight to select it (Details' More like this).
@@ -150,6 +152,13 @@ public final class AppRouter: ObservableObject {
     }
 
     /// Closes the menu and, with it, the Power pills and the Theme screen.
+    /// Opens the menu's Theme screen on a step; from the Cursor step, Back closes it again.
+    public func openThemePicker(at step: ThemePickerState.Step = .theme) {
+        themePickerStart = step
+        isMenuPresented = true
+        isThemePickerOpen = true
+    }
+
     public func closeMenu() {
         isMenuPresented = false
         isThemePickerOpen = false

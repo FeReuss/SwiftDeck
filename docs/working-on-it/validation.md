@@ -7,6 +7,14 @@ Come si aggiorna:
 - Ogni lavoro nuovo aggiunge la sua riga **in attesa**, con le prove manuali da fare.
 - Le guide ([architecture.md](../how-it-works/architecture.md), [steam.md](../how-it-works/steam.md)) descrivono come funziona; lo stato sta solo qui.
 
+## 0.3.1 · Puntatore nuovo e tastiera in SwiftDeck (fork, 28 nov 2026)
+
+| Parte | Stato | Prove ancora da fare |
+|---|---|---|
+| Puntatore nuovo (freccia simmetrica con contorno, bagliore e colore del clic), passo Cursore in Menu → Theme e in Settings → TV mode → Cursor | in attesa | Passi 53–56 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Puntatore di SwiftDeck sempre sopra quello di macOS (livello delle tecnologie assistive, l'ultimo dispositivo usato comanda, anche sopra i dialoghi di SwiftDeck) | in attesa | Passi 57–59 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+| Tastiera su schermo nelle schermate di SwiftDeck | in attesa | Passi 60–62 di [HANDOFF.md](../tv-mode/HANDOFF.md). |
+
 ## 0.3.0 · SwiftDeck, modalità TV (fork, pubblicata il 28 nov 2026)
 
 | Parte | Stato | Prove ancora da fare |

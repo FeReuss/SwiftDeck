@@ -13,6 +13,14 @@ extension ThemePickerView {
         let themeIndex = palettes.firstIndex { $0.id == settings.settings.colorThemeID } ?? 0
         state = ThemePickerState(themeIndex: themeIndex, backgroundIndex: 0)
         focusSetting(themeID: theme.palette.id)
+        if router.themePickerStart == .cursor { openCursorStep() }
+    }
+
+    /// The cursor's step, on the style in use.
+    func openCursorStep() {
+        cursorDraft = settings.settings.tvCursorStyle
+        state.cursorRow = 0
+        state.step = .cursor
     }
 
     /// Opens the tab that holds the current setting, on its tile.
@@ -39,6 +47,7 @@ extension ThemePickerView {
         if removal != nil { return handleRemoval(action) }
         if placing != nil { return handlePlacement(action) }
         if state.step == .background, browser.state != nil { return handleBrowse(action) }
+        if state.step == .cursor { return handleCursor(action) }
         switch action {
         case .navigateUp: move(.up)
         case .navigateDown: move(.down)
@@ -58,13 +67,21 @@ extension ThemePickerView {
     }
 
     private func move(_ direction: GridDirection) {
-        let count = state.step == .theme ? palettes.count : backgrounds.count
+        let count: Int
+        switch state.step {
+        case .theme: count = palettes.count
+        case .background: count = backgrounds.count
+        case .cursor: count = CursorStyle.Property.allCases.count
+        }
         if state.move(direction, count: count) { SoundEffectService.shared.play(.focus) }
     }
 
     /// A click focuses a tile; a click on the focused one chooses it.
     func tap(_ index: Int) {
         switch state.step {
+        case .cursor:
+            if index == state.cursorRow { return stepCursor(1) }
+            state.cursorRow = index
         case .theme:
             if index == state.themeIndex { return accept() }
             state.themeIndex = index
@@ -103,6 +120,10 @@ extension ThemePickerView {
             case .online(let source):
                 openSource(source)
             }
+        case .cursor:
+            settings.settings.tvCursorStyle = cursorDraft
+            SoundEffectService.shared.play(.click)
+            router.closeMenu()
         }
     }
 
@@ -114,6 +135,10 @@ extension ThemePickerView {
         switch state.step {
         case .theme: router.isThemePickerOpen = false
         case .background: state.step = .theme
+        case .cursor:
+            // Opened from Settings → TV mode → Cursor: Back goes back there.
+            if router.themePickerStart == .cursor { return router.closeMenu() }
+            state.step = .background
         }
     }
 }

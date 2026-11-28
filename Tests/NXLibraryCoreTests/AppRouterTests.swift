@@ -27,6 +27,18 @@ final class AppRouterTests: XCTestCase {
         XCTAssertFalse(router.isMenuPresented)
     }
 
+    func testTheThemeScreenOpensOnTheStepAsked() {
+        let router = AppRouter()
+        router.openThemePicker(at: .cursor)
+        XCTAssertTrue(router.isMenuPresented)
+        XCTAssertTrue(router.isThemePickerOpen)
+        XCTAssertEqual(router.themePickerStart, .cursor)
+        router.closeMenu()
+        XCTAssertFalse(router.isThemePickerOpen)
+        router.openThemePicker()
+        XCTAssertEqual(router.themePickerStart, .theme)
+    }
+
     func testNavigationAndBack() {
         let router = AppRouter()
         let id = UUID()

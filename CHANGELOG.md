@@ -2,6 +2,21 @@
 
 User-visible changes to SwiftDeck, and before it to Arcane (formerly NX Library), are recorded here. Entries are grouped by release, with the newest first. Engine changes also have their own [upgrade notes](docs/history/engine-upgrades/README.md).
 
+## 0.3.1 — 2026-11-28
+
+A new pointer you can make your own, and the on-screen keyboard in SwiftDeck's own screens. Awaiting manual validation ([checklist](docs/tv-mode/HANDOFF.md)).
+
+### Added
+
+- **A new pointer for Cursor mode**: a symmetric arrow with a rounded outline, a soft glow and a shadow, in place of the old lopsided one. It takes the click's color while a button is held.
+- **Choose your cursor**: after the theme and the background, Menu → Theme ends on the pointer: size, color, left-click and right-click colors, outline and its color, glow and its color, with a live preview at real size. Also in Settings → TV mode → Cursor.
+- **The on-screen keyboard in SwiftDeck**: it opens by itself when one of SwiftDeck's text fields takes the focus (a region search, a wallpaper search, an API key, a game's name), or with View on a focused field, and types straight into it.
+
+### Changed
+
+- SwiftDeck's pointer always shows above macOS's: its window sits above menus and alerts, macOS's pointer hides while it shows (also over SwiftDeck's own file pickers), and whichever device moved last owns the pointer, so the two are never on screen together.
+- The default left-click color is blue, so the arrow changes visibly with the default theme.
+
 ## 0.3.0 — 2026-11-28
 
 SwiftDeck's first release: NX Library (Arcane 0.2.1) plus **TV mode**, a controller front end for the whole Mac. TV mode still awaits broad manual validation ([checklist](docs/tv-mode/HANDOFF.md)).

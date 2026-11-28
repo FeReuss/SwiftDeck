@@ -79,6 +79,8 @@ final class DesktopSession: ObservableObject {
     var isOwnDialogOpen: () -> Bool = { false }
 
     let poster = SystemEventPoster()
+    /// The large pointer's style and the button held, for the pointer window.
+    let cursorLook = CursorLook()
     let watcher = AXFocusWatcher()
     let navigator = AXFocusNavigator()
     let menus = MenuCommandReader()
@@ -102,13 +104,15 @@ final class DesktopSession: ObservableObject {
     /// The app being opened: its activation arrives before the open finishes and must not be taken for an app
     /// that came forward by itself.
     private var opening: String?
-    /// When a real mouse last moved: macOS's pointer shows again for it.
-    private var mouseUsedAt: TimeInterval = -.infinity
+    /// A real mouse (or trackpad) moved after the controller last did: macOS's pointer shows for it and SwiftDeck's
+    /// hides, until the controller is used again. Never both at once.
+    private var mouseInUse = false
     private var observers: [NSObjectProtocol] = []
-    private var mouseMonitor: Any?
+    private var mouseMonitors: [Any] = []
     private var toastTask: Task<Void, Never>?
     private var hintsTask: Task<Void, Never>?
     private var settingsWatch: AnyCancellable?
+    private var styleWatch: AnyCancellable?
     private var hintsWatch: AnyCancellable?
     private var controllerWatch: AnyCancellable?
 
@@ -118,6 +122,11 @@ final class DesktopSession: ObservableObject {
                                             queue: .main) { [weak self] note in
             let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
             MainActor.assumeIsolated { self?.frontChanged(app) }
+        })
+        observers.append(center.addObserver(forName: NSWorkspace.activeSpaceDidChangeNotification, object: nil,
+                                            queue: .main) { _ in
+            // A Space change may show macOS's pointer again.
+            MainActor.assumeIsolated { SystemCursor.reassert() }
         })
         observers.append(center.addObserver(forName: NSWorkspace.didTerminateApplicationNotification, object: nil,
                                             queue: .main) { [weak self] note in
@@ -146,6 +155,9 @@ final class DesktopSession: ObservableObject {
         settingsWatch = settings.$settings.map(\.tvPointerMode).removeDuplicates().sink { [weak self] mode in
             self?.pointerMode = mode
         }
+        styleWatch = settings.$settings.map(\.tvCursorStyle).removeDuplicates().sink { [weak self] style in
+            self?.cursorLook.style = style
+        }
         hintsWatch = settings.$settings.map(\.tvAlwaysShowHints).removeDuplicates().dropFirst().sink { [weak self] _ in
             self?.flashHints()
         }
@@ -160,15 +172,30 @@ final class DesktopSession: ObservableObject {
                                     : L10n.text("Controller disconnected"))
             }
         // A real mouse brings macOS's pointer back; the controller's own events carry `SystemEventPoster.marker`.
-        mouseMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.mouseMoved, .leftMouseDragged,
-                                                                    .rightMouseDragged, .scrollWheel]) { [weak self] event in
-            let ours = event.cgEvent?.getIntegerValueField(.eventSourceUserData) == SystemEventPoster.marker
-            MainActor.assumeIsolated {
-                guard let self, !ours else { return }
-                self.mouseUsedAt = ProcessInfo.processInfo.systemUptime
-                self.updateSystemCursor()
-            }
+        // Over other apps the global monitor sees it, over SwiftDeck's own dialogs the local one.
+        let mask: NSEvent.EventTypeMask = [.mouseMoved, .leftMouseDragged, .rightMouseDragged, .scrollWheel]
+        if let global = NSEvent.addGlobalMonitorForEvents(matching: mask, handler: { [weak self] event in
+            let ours = Self.isOurs(event)
+            MainActor.assumeIsolated { if !ours { self?.realMouseMoved() } }
+        }) {
+            mouseMonitors.append(global)
         }
+        if let local = NSEvent.addLocalMonitorForEvents(matching: mask, handler: { [weak self] event in
+            if !Self.isOurs(event) { self?.realMouseMoved() }
+            return event
+        }) {
+            mouseMonitors.append(local)
+        }
+    }
+
+    private nonisolated static func isOurs(_ event: NSEvent) -> Bool {
+        event.cgEvent?.getIntegerValueField(.eventSourceUserData) == SystemEventPoster.marker
+    }
+
+    private func realMouseMoved() {
+        guard !mouseInUse else { return }
+        mouseInUse = true
+        updateSystemCursor()
     }
 
     func refreshAccess() { accessibilityGranted = AccessibilityAccess.isGranted }
@@ -431,6 +458,8 @@ final class DesktopSession: ObservableObject {
             flashHints()
         }
         updateSystemCursor()
+        // Another app came forward: macOS may have shown its pointer for it.
+        SystemCursor.reassert()
     }
 
     /// SwiftDeck itself is in front: nothing is drawn over it and its screens take the controller.
@@ -523,21 +552,30 @@ final class DesktopSession: ObservableObject {
 
     // MARK: Pointer
 
-    /// macOS's pointer hides while the controller drives an app (SwiftDeck draws its own) and comes back for a
-    /// real mouse, for SwiftDeck's own screens and for games, which draw theirs.
+    /// macOS's pointer hides while the controller drives an app or SwiftDeck's own dialog (SwiftDeck draws its
+    /// own, always over everything) and comes back for a real mouse, for SwiftDeck's own screens and for games,
+    /// which draw theirs. The two pointers never show at once: whichever device moved last owns the pointer.
     func updateSystemCursor() {
-        let mouseRecent = ProcessInfo.processInfo.systemUptime - mouseUsedAt < 3
-        if isEnabled, isAppInFront, !isGameInFront, !mouseRecent {
+        if isEnabled, !mouseInUse, (isAppInFront && !isGameInFront) || drivesOwnDialog {
             SystemCursor.hide()
         } else {
             SystemCursor.show()
-            if mouseRecent { onPointer?(nil) }
+            if mouseInUse { onPointer?(nil) }
         }
     }
 
-    /// Shows the large pointer where the pointer is; in focus mode it hides again after a moment.
+    /// The controller was used (a button, a stick past its dead zone, the touchpad): it takes the pointer back from
+    /// a real mouse at once.
+    func controllerUsed() {
+        mouseInUse = false
+        updateSystemCursor()
+    }
+
+    /// Shows the large pointer where the pointer is; in focus mode it hides again after a moment. Not while a real
+    /// mouse owns the pointer: macOS's shows then.
     func revealPointer() {
         pointerShownUntil = ProcessInfo.processInfo.systemUptime + 2.5
+        guard !mouseInUse else { return }
         onPointer?(poster.location)
     }
 
@@ -551,6 +589,7 @@ final class DesktopSession: ObservableObject {
         picker = nil
         holdProgress = nil
         poster.releaseButtons()
+        cursorLook.pressed = nil
         poster.shiftHeld = false
         shiftHeld = false
     }

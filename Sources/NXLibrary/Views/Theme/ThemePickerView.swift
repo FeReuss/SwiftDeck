@@ -5,10 +5,10 @@ import NXLibraryCore
 import ArcanePorting
 
 /// The menu's Theme screen (Selene's ProfileSteps from Theme): first the theme's
-/// colors, then the background, each beside a preview of the home. A on a theme
-/// applies it and goes on; A on a background asks where it goes (Everywhere, Settings only, Not now) and then
-/// closes the menu. B
-/// steps back (from the colors: to the menu). The background step has two tabs,
+/// colors, then the background, each beside a preview of the home, then (in TV mode) the look of Cursor mode's
+/// pointer. A on a theme applies it and goes on; A on a background asks where it goes (Everywhere, Settings only,
+/// Not now) and then goes on to the cursor, or closes the menu without TV mode; A on the cursor keeps it and
+/// closes the menu. B steps back (from the colors: to the menu; from the cursor opened by Settings: out). The background step has two tabs,
 /// Wallpapers and Live, switched with LB/RB (Q/E); it adds your own pictures or
 /// videos (copied into Arcane) and removes them again with Y (Delete). An
 /// online source's tile opens its grid: chips of categories, a search, and A
@@ -36,6 +36,8 @@ struct ThemePickerView: View {
     @State var placementFocus = WallpaperPlacement.allCases.count - 1
     /// The focused live item's video, once the focus has rested on it.
     @State var previewVideo: URL?
+    /// The Cursor step's style while it is being chosen; A keeps it.
+    @State var cursorDraft = CursorStyle()
     @FocusState var searchFocused: Bool
 
     @Environment(\.seleneCanvas) var canvas
@@ -60,6 +62,7 @@ struct ThemePickerView: View {
                 switch state.step {
                 case .theme: themeStep.transition(stepTransition(forward: false))
                 case .background: backgroundStep.transition(stepTransition(forward: true))
+                case .cursor: cursorStep.transition(stepTransition(forward: true))
                 }
             }
             .animation(reduceMotion ? nil : SeleneTheme.screen, value: state.step)
@@ -104,6 +107,9 @@ struct ThemePickerView: View {
         switch state.step {
         case .theme:
             return [HintItem(.a, L10n.text("Next"), action: accept)]
+        case .cursor:
+            return [HintItem(.x, L10n.text("Default"), action: resetCursor),
+                    HintItem(.a, L10n.text("Done"), action: accept)]
         case .background:
             if let browse = browser.state {
                 guard transfer.itemID == nil else { return [] }
@@ -132,15 +138,22 @@ struct ThemePickerView: View {
         }
     }
 
-    private var dots: some View {
-        HStack(spacing: canvas.u(10)) {
-            ForEach(0..<2, id: \.self) { index in
-                Circle()
-                    .fill(SeleneTheme.ink.opacity((index == 0) == (state.step == .theme) ? 1 : 0.3))
-                    .frame(width: canvas.u(8), height: canvas.u(8))
+    /// One dot per step (the cursor's only in TV mode); opened on the cursor, there are no steps to show.
+    @ViewBuilder private var dots: some View {
+        let steps: [ThemePickerState.Step] = Self.hasCursorStep ? [.theme, .background, .cursor] : [.theme, .background]
+        if router.themePickerStart == .theme {
+            HStack(spacing: canvas.u(10)) {
+                ForEach(steps, id: \.self) { step in
+                    Circle()
+                        .fill(SeleneTheme.ink.opacity(step == state.step ? 1 : 0.3))
+                        .frame(width: canvas.u(8), height: canvas.u(8))
+                }
             }
         }
     }
+
+    /// The cursor is TV mode's: without it the screen ends on the background.
+    static var hasCursorStep: Bool { GameControllerService.shared.tvMode }
 
     func header(_ title: String, _ sub: String) -> some View {
         VStack(spacing: canvas.u(10)) {

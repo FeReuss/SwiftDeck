@@ -74,6 +74,13 @@ extension AppShellView {
             guard !nativeMenus.isTracking, !nativeDialogOwnsInput else { return }
             // SwiftDeck holds a game under the quick menu: it is the active app, but the controller is the menu's.
             guard desktop.heldGame == nil else { return }
+            // TV mode's keyboard over a text field of SwiftDeck's takes the controller while it is open; View opens
+            // it on a focused field.
+            if shellKeyboard.isOpen, shellKeyboard.handle(action) { return }
+            if action == .view, GameControllerService.shared.tvMode, shellKeyboard.canOpen {
+                shellKeyboard.open()
+                return
+            }
             if viewModel.showSetupCheck {
                 // The Setup check owns the controller; Menu does nothing there (as in Selene).
                 NotificationCenter.default.post(name: .nxSetupCheckGamepadAction, object: action)

@@ -35,6 +35,8 @@ struct AppShellView: View {
     /// TV mode (docs/tv-mode/PLAN.md): the Mac's apps, the session over them, its controller and its frame.
     @StateObject var macApps = MacAppCatalogModel()
     @StateObject var desktop = DesktopSession()
+    /// TV mode's keyboard over SwiftDeck's own text fields.
+    @StateObject var shellKeyboard = ShellKeyboardModel()
     @State var desktopDriver = DesktopInputDriver()
     @State var desktopOverlay = DesktopOverlayController()
     /// Read once at launch, as Start in fullscreen: TV mode's window and session follow the launch's choice.

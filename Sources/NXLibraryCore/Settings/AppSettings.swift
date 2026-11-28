@@ -182,6 +182,8 @@ public struct AppSettings: Codable, Equatable {
     public var tvGameLocations: [String] = []
     /// How far the DualSense touchpad moves the pointer.
     public var tvTouchpadSensitivity: TouchpadSensitivity = .normal
+    /// How the large pointer of Cursor mode looks (Menu → Theme's last step, Settings → TV mode → Cursor).
+    public var tvCursorStyle = CursorStyle()
     /// The Dock hides by itself while SwiftDeck runs (macOS's own setting, put back when SwiftDeck quits).
     public var tvHideDock = true
     /// The controller vibrates softly as the focus moves.
@@ -283,6 +285,7 @@ public struct AppSettings: Codable, Equatable {
         case welcomeArcaneShown
         case tvMode, tvPointerMode, tvPointerSpeed, tvAutoKeyboard, tvPinnedApps
         case tvTouchpadSensitivity, tvHideDock, controllerVibration, tvScreenName, tvAlwaysShowHints, tvGameLocations
+        case tvCursorStyle
     }
 
     public init(from decoder: Decoder) throws {
@@ -342,6 +345,7 @@ public struct AppSettings: Codable, Equatable {
         self.tvScreenName = try container.decodeIfPresent(String.self, forKey: .tvScreenName)
         self.tvAlwaysShowHints = try container.decodeIfPresent(Bool.self, forKey: .tvAlwaysShowHints) ?? false
         self.tvGameLocations = try container.decodeIfPresent([String].self, forKey: .tvGameLocations) ?? []
+        self.tvCursorStyle = (try? container.decodeIfPresent(CursorStyle.self, forKey: .tvCursorStyle)) ?? CursorStyle()
         let others = try decoder.container(keyedBy: ModuleKey.self)
         for key in others.allKeys where Self.moduleKeys.contains(key.stringValue) {
             moduleValues[key.stringValue] = try others.decode(CatalogJSON.self, forKey: key)
@@ -401,6 +405,7 @@ public struct AppSettings: Codable, Equatable {
         try c.encodeIfPresent(tvScreenName, forKey: .tvScreenName)
         try c.encode(tvAlwaysShowHints, forKey: .tvAlwaysShowHints)
         try c.encode(tvGameLocations, forKey: .tvGameLocations)
+        try c.encode(tvCursorStyle, forKey: .tvCursorStyle)
         var others = encoder.container(keyedBy: ModuleKey.self)
         for (key, value) in moduleValues.sorted(by: { $0.key < $1.key }) where Self.moduleKeys.contains(key) {
             try others.encode(value, forKey: ModuleKey(key))

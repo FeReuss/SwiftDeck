@@ -11,6 +11,7 @@ struct SettingsSectionContent: View {
     let onChooseRegion: () -> Void
     let onOpenConsole: () -> Void
     let onOpenGameLocations: () -> Void
+    let onOpenCursor: () -> Void
     let onOpenGroup: (SettingsSection) -> Void
     let onSearchSubmit: () -> Void
     let searchFieldRequest: Int
@@ -27,7 +28,8 @@ struct SettingsSectionContent: View {
             SettingsChangedSection(settings: settings, viewModel: viewModel, setup: viewModel.setup,
                                    onOpenGroup: onOpenGroup, onActions: onActions)
         case .tvMode:
-            SettingsTVModeSection(settings: settings, onOpenGameLocations: onOpenGameLocations, onActions: onActions)
+            SettingsTVModeSection(settings: settings, onOpenGameLocations: onOpenGameLocations,
+                                  onOpenCursor: onOpenCursor, onActions: onActions)
         case .startUp:
             SettingsStartUpSection(settings: settings, onActions: onActions, onChooseLanguage: onChooseLanguage, onChooseRegion: onChooseRegion)
         case .navigation:

@@ -28,6 +28,11 @@ extension AppShellView {
             router?.closeMenu()
             router?.showTVHome()
         }
+        shellKeyboard.opensByItself = { [weak settings] in
+            settings?.settings.tvAutoKeyboard == true && GameControllerService.shared.isGamepadConnected
+        }
+        shellKeyboard.isBlocked = { nativeMenus.isTracking || nativeDialogOwnsInput }
+        shellKeyboard.start()
         desktopDriver.start(session: desktop)
         desktopOverlay.start(session: desktop) { [desktop, settings, localization] in
             AnyView(DesktopOverlayView(session: desktop, settings: settings)

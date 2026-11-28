@@ -33,7 +33,8 @@ extension ThemePickerView {
         }
     }
 
-    /// Everywhere and Settings only apply it and close the menu; Not now keeps the gallery open, nothing changed.
+    /// Everywhere and Settings only apply it and go on to the cursor (in TV mode; otherwise they close the menu);
+    /// Not now keeps the gallery open, nothing changed.
     private func place(_ placement: WallpaperPlacement) {
         guard let pending = placing else { return }
         placing = nil
@@ -43,7 +44,7 @@ extension ThemePickerView {
             return
         }
         SoundEffectService.shared.play(.click)
-        router.closeMenu()
+        if Self.hasCursorStep { openCursorStep() } else { router.closeMenu() }
     }
 
     func placementDialog(_ pending: PendingWallpaper) -> some View {

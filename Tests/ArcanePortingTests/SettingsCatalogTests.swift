@@ -27,7 +27,7 @@ final class SettingsCatalogTests: XCTestCase {
 
     /// Every row identity as it was before the regrouping: moving rows never renames them.
     private static let rowIDs: Set<String> = [
-        "tvMode", "tvAccessibility", "tvPointerMode", "tvPointerSpeed", "tvTouchpadSensitivity", "tvAutoKeyboard",
+        "tvMode", "tvAccessibility", "tvPointerMode", "tvPointerSpeed", "tvTouchpadSensitivity", "tvCursorStyle", "tvAutoKeyboard",
         "tvAlwaysShowHints", "tvScreenName", "tvHideDock", "tvPinnedApps", "tvGameLocations", "controllerVibration",
         "appLanguage", "appRegion", "startOn", "restoreLastGame", "startInFullscreen", "checkEngineAtLaunch",
         "refreshLibraryAtLaunch", "checkAppUpdatesAtLaunch", "introAnimation", "showButtonHints", "buttonNames",
@@ -121,7 +121,7 @@ final class SettingsCatalogTests: XCTestCase {
     /// The rows in screen order, as before the Porting rows moved to their module.
     func testRowsKeepTheirScreenOrder() {
         XCTAssertEqual(SettingsCatalog.all.map(\.id), [
-        "tvMode", "tvAccessibility", "tvPointerMode", "tvPointerSpeed", "tvTouchpadSensitivity", "tvAutoKeyboard",
+        "tvMode", "tvAccessibility", "tvPointerMode", "tvPointerSpeed", "tvTouchpadSensitivity", "tvCursorStyle", "tvAutoKeyboard",
         "tvAlwaysShowHints", "tvScreenName", "tvHideDock", "tvPinnedApps", "tvGameLocations",
         "appLanguage", "appRegion", "startOn", "restoreLastGame", "startInFullscreen", "checkAppUpdatesAtLaunch",
         "introAnimation", "showButtonHints", "buttonNames", "viewButtonSwitches", "spotlightCards", "startingTab",

@@ -183,6 +183,7 @@ extension AppShellView {
             SessionCardLayer(presenter: sessionCard, game: playedGame,
                              metadata: store.storeMetadata, artwork: artwork)
         }
+        .overlay { ShellKeyboardLayer(model: shellKeyboard, settings: settings) }
         .background { launchCover }
         .modifier(SoundCueHooks(router: router, viewModel: viewModel))
         // Inside the canvas root so the sheet inherits the window's canvas units.

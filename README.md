@@ -46,7 +46,8 @@ I looked for a project that gave macOS that kind of front end, something like a 
 - 🎮 **Drive any app, not just games.** SwiftDeck reads each app's interface through macOS Accessibility, so the left stick jumps between real buttons, links and text fields: in Safari, Finder, System Settings, Chrome and nearly everything else.
 - 🖥️ **A home screen for the whole Mac.** Recents, Games and Apps rows, a grid of every app, and pages for each app with its App Store description, screenshots and an Uninstall button.
 - 🕹️ **A quick menu that works over games too.** Press Home anywhere to switch apps, change the volume, close what's in front, go home or put the Mac to sleep. While it's open, the game behind it stops receiving your buttons.
-- ⌨️ **Type without a keyboard.** An on-screen keyboard pops up by itself when a text field gets the focus.
+- ⌨️ **Type without a keyboard.** An on-screen keyboard pops up by itself when a text field gets the focus, in any app and in SwiftDeck's own screens.
+- 🖱️ **A pointer you make yours.** Cursor mode draws a big, clean arrow over everything, and you choose its size, its colors at rest and while clicking, its outline and its glow.
 - 🪟 **Two apps at once.** Split the screen side by side or stacked, and pick the second app from a grid in the free half.
 - 🔎 **Search any app's menus.** Hold View, type a few letters and run the command, the way Spotlight finds files.
 - 📂 **Dialogs that make sense on a controller.** Open, Save and choose-folder panels answer to Options (the default button) and △ (Cancel).
@@ -65,7 +66,7 @@ SwiftDeck opens full screen over macOS. The Dock hides itself and the menu bar g
 Open an app and it fills the screen, with square corners, under a slim status bar showing the app, the control mode, the controller's battery and the time. The button hints show for a moment and then step aside. Pin them in Tools → *Button hints* if you like them there.
 
 - **Focus mode.** The left stick moves a focus ring between the app's controls. ✕ presses, □ opens the context menu, the right stick scrolls, L1/R1 switch tabs. At the last link in view, the page scrolls and the focus carries on.
-- **Cursor mode.** Press L3 or touch the DualSense touchpad and a large pointer takes over. ✕ or L1 clicks, R1 right-clicks, hold ✕ to drag. Apps with nothing to focus (a canvas, a game launcher) switch to the pointer by themselves, and every app remembers the mode you chose for it.
+- **Cursor mode.** Press L3 or touch the DualSense touchpad and a large pointer takes over. ✕ or L1 clicks, R1 right-clicks, hold ✕ to drag, and the arrow takes the click's color while the button is down. It's drawn above every window, menu and alert, and macOS's own pointer hides while you use it (move a real mouse and macOS's comes back). Apps with nothing to focus (a canvas, a game launcher) switch to the pointer by themselves, and every app remembers the mode you chose for it.
 
 <table>
   <tr>
@@ -77,6 +78,15 @@ Open an app and it fills the screen, with square corners, under a slim status ba
     <td align="center"><sub>Cursor mode: a big pointer, and L1/R1 click.</sub></td>
   </tr>
 </table>
+
+### Make the pointer yours
+
+Pick a theme and a background in **Menu → Theme**, and the last step is the pointer: **size** (small to extra large), **color**, the colors for a **left click** and a **right click**, the **outline** and its color, and the **glow** and its color. The preview shows it at its real size, at rest and mid-click. □ puts it back as it ships. It's also in Settings → TV mode → *Cursor*.
+
+<p align="center"><img src="docs/media/demo-cursor.webp" alt="Customizing the pointer on the Theme screen, then clicking with it over an app" width="100%"></p>
+<p align="center"><sub><a href="docs/media/demo-cursor.mp4">Watch in HD (MP4)</a></sub></p>
+
+<p align="center"><img src="docs/media/cursor-style.webp" alt="The Theme screen's cursor step: size, colors, outline and glow beside a live preview" width="100%"></p>
 
 ### A quick menu over everything
 
@@ -93,10 +103,21 @@ Open an app and it fills the screen, with square corners, under a slim status ba
 
 Focus a text field and the on-screen keyboard rises by itself (you can turn that off). It's a full QWERTY with numbers, symbols, accents and ñ. R2 is Enter, □ is space and L1/R1 move the caret. Hold **View** instead to search the app's own menus: type "exp" and *Export as PDF…* is one press away.
 
+The same keyboard works in **SwiftDeck's own screens**: a region search, a wallpaper search, an API key, a game's name. It opens when a field takes the focus (or press View on the field), types straight into it, and △ closes it.
+
 <p align="center"><img src="docs/media/demo-keyboard.webp" alt="The on-screen keyboard typing harbor into an app's search field" width="100%"></p>
 <p align="center"><sub><a href="docs/media/demo-keyboard.mp4">Watch in HD (MP4)</a></sub></p>
 
-<p align="center"><img src="docs/media/menu-search.webp" alt="Searching an app's menus: results for exp with their menus and shortcuts" width="100%"></p>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/swiftdeck-keyboard.webp" alt="The on-screen keyboard typing a region search in SwiftDeck's Settings"></td>
+    <td width="50%"><img src="docs/media/menu-search.webp" alt="Searching an app's menus: results for exp with their menus and shortcuts"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>The keyboard in SwiftDeck's own Settings.</sub></td>
+    <td align="center"><sub>Hold View to search any app's menus.</sub></td>
+  </tr>
+</table>
 
 ### Two apps at once
 
@@ -161,7 +182,7 @@ The same in every app. "Back" is always the top face button: △ on PlayStation,
 | R3 | Middle click |
 | DualSense touchpad | Slide: switch to cursor mode and move · press: click · two fingers: scroll |
 
-On SwiftDeck's own screens the controller works as in NX Library: View opens the keyboard in Find a game and in Settings → Search, and L1/R1 jump between letters in All apps. Works with PlayStation (DualSense, DualShock 4), Xbox, Nintendo (Switch Pro, Joy-Con) and other controllers macOS supports. The prompts follow the controller you connect.
+On SwiftDeck's own screens the controller works as in NX Library: View opens the keyboard on any focused text field (in Find a game and Settings → Search too), and L1/R1 jump between letters in All apps. Works with PlayStation (DualSense, DualShock 4), Xbox, Nintendo (Switch Pro, Joy-Con) and other controllers macOS supports. The prompts follow the controller you connect.
 
 ## Install
 
@@ -224,7 +245,7 @@ Every ad-hoc build is a new app to macOS, so Accessibility has to be allowed aga
 swift test                                                   # 1,100+ unit tests
 python3 -m unittest discover -s Tests/PublicationChecks       # publication and packaging checks
 for check in Tests/CatalogAppChecks/run_*.py; do python3 "$check"; done   # app regressions without UI
-bash scripts/release.sh 0.3.0                                # release build: work/release/*.zip and *.dmg
+bash scripts/release.sh 0.3.1                                # release build: work/release/*.zip and *.dmg
 ```
 
 More in the [development guide](docs/working-on-it/development.md).
@@ -234,7 +255,7 @@ More in the [development guide](docs/working-on-it/development.md).
 SwiftDeck can't replace the macOS interface, so it draws **over** it:
 
 - **The home** is a full-screen SwiftUI window. The Dock is set to hide while SwiftDeck runs and goes back to how it was when it quits (or at the next launch, after a crash).
-- **Over apps**, transparent panels that ignore the mouse draw the status bar, the square corners, the focus ring, the strips, the keyboard and the hints.
+- **Over apps**, transparent panels that ignore the mouse draw the status bar, the square corners, the focus ring, the strips, the keyboard and the hints. The pointer has a small panel of its own at the assistive-technology window level, above menus and alerts, and macOS's pointer is hidden while it shows.
 - **The controller** is read in the background through Apple's GameController framework, so it keeps working while another app is in front.
 - **Apps** are driven through the Accessibility API: finding the controls to focus, pressing them, spotting text fields and dialogs, reading menus and placing windows. Clicks, scrolling and keys are posted as ordinary input events.
 - **Over a game**, the quick menu makes SwiftDeck the active app through an invisible panel on the game's own Space, because games only read the controller while they're in front.

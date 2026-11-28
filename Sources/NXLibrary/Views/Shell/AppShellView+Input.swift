@@ -177,8 +177,8 @@ extension AppShellView {
             router.closeMenu()
             router.openSettings(.startUp)
         case .theme:
-            // The menu's own screen: the theme's colors, then the background.
-            router.isThemePickerOpen = true
+            // The menu's own screen: the theme's colors, then the background and the cursor.
+            router.openThemePicker()
         case .console:
             router.closeMenu()
             router.openConsole()

@@ -65,9 +65,9 @@ final class DesktopInputDriver {
         if !events.isEmpty || !reading.touches.isEmpty
             || hypot(reading.leftStick.dx, reading.leftStick.dy) > PointerMotion.deadzone
             || hypot(reading.rightStick.dx, reading.rightStick.dy) > PointerMotion.deadzone {
-            // The controller is in use: vibration may play, and macOS's pointer hides again after a real mouse.
+            // The controller is in use: vibration may play, and it takes the pointer back from a real mouse.
             ControllerHaptics.shared.noteInput()
-            session.updateSystemCursor()
+            session.controllerUsed()
         }
         session.process(events, pad: reading, elapsed: min(now - lastTick, 0.05))
     }

@@ -207,6 +207,18 @@ final class NativeMenus { var isTracking = false }
     var tvMode = false
 }
 @MainActor final class InputRecorder { var actions: [GamepadAction] = [] }
+/// The shell's keyboard over SwiftDeck's own text fields: open, it takes the controller; Home and Menu go on.
+@MainActor final class ShellKeyboardModel {
+    var isOpen = false
+    var canOpen = false
+    var typed: [GamepadAction] = []
+    func open() { isOpen = true }
+    func handle(_ action: GamepadAction) -> Bool {
+        guard action != .home, action != .menu, action != .menuHold else { isOpen = false; return false }
+        typed.append(action)
+        return true
+    }
+}
 // ACTUAL_ACTION_NAMES
 @MainActor struct SteamPlayCoordinator {
     static let shared = Self()
@@ -218,6 +230,7 @@ final class NativeMenus { var isTracking = false }
     let viewModel = ViewModel()
     let nativeMenus = NativeMenus()
     let desktop = DesktopSession()
+    let shellKeyboard = ShellKeyboardModel()
     var isCloseGameOpen = false
     var showsWelcome = false
     var showsSettingsNotice = false
@@ -398,6 +411,25 @@ final class NativeMenus { var isTracking = false }
             received.actions = []
             input.dialogActions = []
         }
+        // The keyboard over a text field of SwiftDeck's takes the controller; View opens it on a focused field.
+        input.shellKeyboard.isOpen = true
+        for action: GamepadAction in [.navigateRight, .confirm, .cancel] { GameControllerService.shared.onAction?(action) }
+        require(received.actions.isEmpty && input.shellKeyboard.typed == [.navigateRight, .confirm, .cancel],
+                "The open keyboard must take the controller from the screen underneath")
+        GameControllerService.shared.onAction?(.menu)
+        require(!input.shellKeyboard.isOpen && (input.router.isMenuPresented || received.actions == [.menu]),
+                "Menu must close the keyboard and still reach the screen")
+        input.router.isMenuPresented = false
+        received.actions = []
+        GameControllerService.shared.tvMode = true
+        input.shellKeyboard.canOpen = true
+        GameControllerService.shared.onAction?(.view)
+        require(input.shellKeyboard.isOpen && received.actions.isEmpty, "View on a focused field must open the keyboard")
+        input.shellKeyboard.isOpen = false
+        input.shellKeyboard.canOpen = false
+        GameControllerService.shared.tvMode = false
+        input.shellKeyboard.typed = []
+        received.actions = []
         input.showsUpdateOffer = true
         input.isCloseGameOpen = true
         GameControllerService.shared.onAction?(.confirm)
@@ -416,7 +448,7 @@ final class NativeMenus { var isTracking = false }
                 "Home must close the menu and open the TV home in TV mode")
         GameControllerService.shared.tvMode = false
         if failures > 0 { exit(1) }
-        print("Actual app review checks passed: achievement startup, logo platform, wheel focus, Mods reads, Steam launch, native dialogs and input routing.")
+        print("Actual app review checks passed: achievement startup, logo platform, wheel focus, Mods reads, Steam launch, native dialogs, the shell keyboard and input routing.")
     }
 }
 '''

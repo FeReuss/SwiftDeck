@@ -28,6 +28,7 @@ public enum SettingsReset {
             next.tvAutoKeyboard = defaults.tvAutoKeyboard
             next.tvPinnedApps = defaults.tvPinnedApps
             next.tvTouchpadSensitivity = defaults.tvTouchpadSensitivity
+            next.tvCursorStyle = defaults.tvCursorStyle
             next.tvHideDock = defaults.tvHideDock
             next.tvScreenName = defaults.tvScreenName
             next.tvAlwaysShowHints = defaults.tvAlwaysShowHints

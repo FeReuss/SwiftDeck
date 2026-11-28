@@ -57,6 +57,15 @@ Tercera ronda (24 nov 2026, tras la segunda prueba del maintainer):
 | 33 | Cerrar con △ mantenido: 3 s en vez de 5 | `DesktopInputMachine.holdThreshold(for: .back)` = 3 s. |
 | 34 | El trackpad movía el cursor pero no activaba el modo cursor (L1/R1 no hacían clic) | Deslizar un dedo por el trackpad pasa la app a modo cursor del todo (`setPointerMode(.cursor, from: .touchpad)`): A, L1 y R1 hacen clic, la app lo recuerda y L3 vuelve a foco. |
 
+Cuarta ronda (28 nov 2026, tras publicar la 0.3.0):
+
+| # | Pedido | Respuesta |
+|---|---|---|
+| 35 | El cursor del modo cursor es feo y asimétrico; usar como base una flecha negra con contorno blanco grueso | Flecha nueva (`CursorArrowGeometry`): cabeza isósceles con la cola sobre su eje, simétrica, inclinada con el borde izquierdo vertical, contorno redondeado, brillo y sombra (`CursorArrowView`). |
+| 36 | Tras elegir tema y fondo en Apariencia, personalizar el cursor: tamaño, color pasivo, color con clic izquierdo y derecho, brillo, grosor y color del contorno | Tercer paso de Menú → Tema (`ThemePickerView+CursorStep`, `CursorStyle` en `tvCursorStyle`): ocho filas, vista previa a tamaño real en reposo y con cada clic; □ vuelve al predeterminado. También Ajustes → Modo TV → Cursor. El cursor toma el color del clic mientras el botón está pulsado. |
+| 37 | El teclado solo se podía usar en apps externas; poder llamarlo también en SwiftDeck | `ShellKeyboardModel` + `ShellKeyboardLayer`: el mismo teclado escribe en el campo de texto de SwiftDeck que tenga el foco (por el sistema de texto de AppKit). Se abre solo al enfocar un campo con un mando conectado y con Vista sobre un campo; Buscar un juego y Buscar en Ajustes conservan el suyo. |
+| 38 | A veces el cursor de SwiftDeck se dibujaba debajo del de macOS; que siempre esté encima | El cursor de macOS se dibuja siempre sobre cualquier ventana, así que la solución es que nunca se vean los dos: manda el último dispositivo usado (el mando lo recupera al instante; antes un ratón real lo retenía 3 s), el de macOS también se oculta sobre los diálogos propios de SwiftDeck, se vuelve a ocultar tras un clic, un cambio de app o de Space (`SystemCursor.reassert`), y la ventana del cursor sube al nivel de las tecnologías asistivas, sobre menús contextuales y avisos. |
+
 ## 2. Arquitectura
 
 | Capa | Dónde | Qué |
@@ -79,6 +88,7 @@ Tercera ronda (24 nov 2026, tras la segunda prueba del maintainer):
 - **Ventana de SwiftDeck a pantalla completa "en el mismo Space"**, no la pantalla completa nativa: con un Space propio las apps abiertas aparecerían sobre el escritorio.
 - **No se pueden quitar los bordes de otra app**: la barra de título simple se esconde bajo la barra de estado; las barras unificadas (Safari, Chrome) quedan visibles porque tienen controles; las esquinas se tapan.
 - **Atrás y edición por ítem de menú vía AX** (independiente de la distribución del teclado); texto como Unicode.
+- **Nunca dos cursores**: el de macOS se dibuja por encima de cualquier ventana (es un plano aparte del window server), así que "el de SwiftDeck siempre encima" solo se logra ocultando el de macOS mientras se ve el de SwiftDeck; manda el último dispositivo que se movió.
 - **Cursor del sistema oculto en segundo plano** con la propiedad privada del window server `SetsCursorInBackground`, buscada en tiempo de ejecución: es lo que usan las utilidades de cursor; si un macOS la quita, solo se oculta con SwiftDeck delante.
 - **Menú rápido sobre juegos activando SwiftDeck**: macOS no deja capturar el mando de otra app, pero los juegos (GameController, SDL) solo lo leen siendo la app activa. SwiftDeck se activa con su ventana escudo ya como ventana clave en el Space del juego, para que macOS no cambie de Space a su ventana principal.
 - **Ficha de app con la Mac App Store**: solo salen el bundle ID y la región; respuesta guardada una semana; nada para las apps de macOS.
@@ -94,7 +104,7 @@ Los nombres son por **significado**; cada uno sigue la etiqueta impresa de cada 
 | **Atrás** | Y | △ | X (arriba) | Toque: atrás (⌘[); en un diálogo, su Cancelar. **Mantener 3 s: cerrar la app** | Toque: cerrar teclado | Volver |
 | **Contexto** | X | □ | Y (izquierda) | Clic derecho / menú contextual | Espacio | Opciones (fijar app…) |
 | Menú (Start) | ≡ | Options | + | **Tira de herramientas**; en un diálogo, su botón por defecto (Abrir, Elegir, Guardar) | — | Centro de control |
-| Vista (Select) | ⧉ | Create | − | Toque: teclado. Mantener: buscar en la app | Cerrar teclado | Todas las apps |
+| Vista (Select) | ⧉ | Create | − | Toque: teclado. Mantener: buscar en la app | Cerrar teclado | Todas las apps; sobre un campo de texto, el teclado |
 | Home | Xbox | PS | Home | Toque: **menú rápido** (apps abiertas, inicio, cerrar, suspender; arriba/abajo = volumen), también sobre juegos. Mantener: inicio. **Vista + Menú mantenidos** hacen lo mismo que el toque, por si macOS se queda Home | igual | Ir al inicio |
 | LB / RB | LB/RB | L1/R1 | L/R | Foco: pestaña anterior/siguiente. **Cursor: clic izquierdo/derecho** | Mover cursor de texto | Cambiar fila |
 | LT | LT | L2 | ZL | Mantener = Mayús (selección con D-pad) | Mayúsculas | — |
@@ -124,6 +134,7 @@ En un juego SwiftDeck solo escucha **Home** (y la combinación Vista + Menú).
 | **M8 – Segunda ronda** | Pedidos 15–27 | código en esta rama, pendiente de validación |
 | **M9 – Tercera tanda** | Dock testeable, "Para empezar", juegos de Mac en Juegos (sin launchers), Atrás por botón de ventana, desplazamiento al borde, sonidos de las tiras, cierre forzado de juegos, README, suspender el Mac, batería del mando, volumen, cursor automático, diálogos propios con el mando, teclado en Buscar un juego y en Ajustes, saltos por letra, pista de L3, reordenar apps fijadas, intercambiar lados, icono propio | código en esta rama, pendiente de validación |
 | **M10 – Tercera ronda** | Pedidos 28–34 | código en esta rama, pendiente de validación |
+| **M11 – Cuarta ronda** | Pedidos 35–38 (cursor nuevo y personalizable, teclado en SwiftDeck, cursor siempre encima); release 0.3.1 | código publicado, pendiente de validación |
 | **M7 – Pulido** | Canal de actualizaciones propio si se publica; Atrás por app donde ni ⌘[ ni un botón Atrás sirvan. Teclado radial: descartado salvo petición (la rueda de herramientas no convenció) | propuesto |
 
 ## 5. Criterios de aceptación (manuales)

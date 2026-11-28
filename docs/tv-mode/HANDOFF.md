@@ -4,11 +4,11 @@ Léelo antes de seguir. Los pedidos, la arquitectura y la filosofía de botones 
 
 ## Estado (28 nov 2026)
 
-**Nada está validado del todo.** Primera ronda: el maintainer dijo "parece funcionar" y pidió la segunda ronda (pedidos 15–27 de PLAN.md); tras probarla pidió la tercera (pedidos 28–34: selector del split en la mitad libre, juego sin mando bajo el menú rápido, ubicaciones de juegos, botones de los diálogos, leyenda fija, Atrás 3 s, trackpad → modo cursor). La tercera compila, pasa todas las pruebas automáticas y está instalada, pero **espera su prueba manual** (pasos 44–50 y el 11 y el 12 revisados).
+**Nada está validado del todo.** Cuarta ronda (28 nov, pedidos 35–38 de PLAN.md, release 0.3.1): cursor nuevo y personalizable, teclado en las pantallas de SwiftDeck y cursor de SwiftDeck siempre encima del de macOS; compila, pasa todas las pruebas automáticas, está publicada e instalada en `~/Applications/SwiftDeck Dev.app`, y **espera su prueba manual** (pasos 53–62). Primera ronda: el maintainer dijo "parece funcionar" y pidió la segunda ronda (pedidos 15–27 de PLAN.md); tras probarla pidió la tercera (pedidos 28–34: selector del split en la mitad libre, juego sin mando bajo el menú rápido, ubicaciones de juegos, botones de los diálogos, leyenda fija, Atrás 3 s, trackpad → modo cursor). La tercera compila, pasa todas las pruebas automáticas y está instalada, pero **espera su prueba manual** (pasos 44–50 y el 11 y el 12 revisados).
 
 | Pieza | Estado |
 |---|---|
-| Repositorio | Público en https://github.com/FeReuss/SwiftDeck (rama `main`, con la historia de upstream debajo). Release 0.3.0 con el `.app` firmado ad hoc, sin notarizar. |
+| Repositorio | Público en https://github.com/FeReuss/SwiftDeck (rama `main`, con la historia de upstream debajo). Releases 0.3.0 y 0.3.1 con el `.app` firmado ad hoc, sin notarizar. |
 | Marca | SwiftDeck Frontend / SwiftDeck. App de desarrollo: `~/Applications/SwiftDeck Dev.app` (bundle ID `local.nxlibrary.development`, el de siempre). |
 | Pruebas automáticas | `swift test` verde en Core y Porting; `Tests/CatalogAppChecks/run_*.py` verdes; controles de publicación y de traducciones verdes; build release sin avisos. Render a PNG de la tira, el desbordamiento de la tira y el cursor grande revisados a ojo. |
 | Traducciones | 104 textos nuevos de TV en 7 idiomas; 77 textos con la marca pasaron de "Arcane" a "SwiftDeck" en los 7 idiomas. |
@@ -30,7 +30,7 @@ Preparación:
 | 3 | Safari abierto | Ocupa **toda la pantalla** menos la franja de arriba, donde va la barra de estado de SwiftDeck (app, modo, hora). Esquinas en ángulo recto. El Dock no aparece. El cursor de macOS no se ve. |
 | 4 | Pistas | Aparecen abajo unos segundos sobre una placa oscura y se apartan; vuelven al cerrar una tira o el teclado. |
 | 5 | Stick izquierdo (foco) en Chrome | El anillo empieza **dentro de la página** y recorre enlaces y campos; también llega a la barra de Chrome. |
-| 6 | L3 → modo cursor | Aparece un **cursor grande** (flecha blanca). Stick mueve; A y **L1** = clic izquierdo; X/□ y **R1** = clic derecho. Mover un ratón real devuelve el cursor de macOS. |
+| 6 | L3 → modo cursor | Aparece el **cursor grande** (flecha negra con contorno blanco, ver paso 53). Stick mueve; A y **L1** = clic izquierdo; X/□ y **R1** = clic derecho. Mover un ratón real devuelve el cursor de macOS. |
 | 7 | Trackpad DualSense | Más suave que antes. Ajustes → Modo TV → Sensibilidad del trackpad: Muy baja…Muy alta. Dos dedos = scroll. |
 | 8 | Menú (Start) | **Tira de herramientas** abajo-centro tipo Zelda: izq./der. mueve, A elige, B o Menú cierra. |
 | 9 | RT | Tira de edición (copiar, cortar, pegar, todo, deshacer, rehacer). |
@@ -76,13 +76,26 @@ Preparación:
 | 49 | Menú → Leyenda de botones | Aviso "Leyenda de botones: siempre visible"; las pistas ya no se apartan. Otra vez: "visible un momento". Igual que Ajustes → Modo TV → Mostrar siempre la leyenda. |
 | 50 | En modo foco, deslizar un dedo por el trackpad del DualSense | Aviso "Cursor", el anillo de foco desaparece y el cursor grande sigue al dedo; A, L1 y R1 hacen clic. L3 vuelve a foco. |
 | 51 | Cualquier campo de texto en una app → teclado en pantalla abajo | La fila inferior del teclado (?123, espacio, Intro) queda por encima de la leyenda de botones, sin taparse (antes la leyenda pisaba esa fila a 1080p). |
-| 52 | Release 0.3.0: descargar `SwiftDeck-0.3.0.dmg` de GitHub, arrastrar a Aplicaciones y abrir | macOS avisa que no puede verificar al desarrollador; Ajustes → Privacidad y seguridad → Abrir igualmente la abre. Pide Accesibilidad para *SwiftDeck* (no *SwiftDeck Dev*); usa los datos de `Application Support/NXLibrary`, no los de la copia de desarrollo. |
+| 52 | Release (0.3.1 o posterior): descargar `SwiftDeck-<versión>.dmg` de GitHub, arrastrar a Aplicaciones y abrir | macOS avisa que no puede verificar al desarrollador; Ajustes → Privacidad y seguridad → Abrir igualmente la abre. Pide Accesibilidad para *SwiftDeck* (no *SwiftDeck Dev*); usa los datos de `Application Support/NXLibrary`, no los de la copia de desarrollo. |
+
+| 53 | Modo cursor sobre cualquier app | El cursor es una **flecha simétrica**: cabeza triangular con la cola en su eje, negra, contorno blanco redondeado, brillo suave del color del tema y sombra. La punta es donde cae el clic. |
+| 54 | Mantener A o L1, y luego R1 | Mientras el botón está pulsado la flecha toma el color del clic (azul el izquierdo, naranja el derecho) y se encoge un poco hacia la punta; al soltar vuelve a negro. |
+| 55 | Menú → Tema → elegir tema → elegir fondo → Everywhere (o Settings only) | En vez de cerrarse, aparece el tercer paso **Elige tu cursor** (tres puntos abajo): ocho filas (Tamaño, Color, Clic izquierdo, Clic derecho, Contorno, Color del contorno, Brillo, Color del brillo). Arriba/abajo cambian de fila, izquierda/derecha el valor; la vista previa (a tamaño real y las tres muestras) cambia al momento. □ vuelve al predeterminado, B vuelve a los fondos, A guarda y cierra. Al abrir una app en modo cursor se ve el nuevo cursor. "Not now" sigue dejando la galería abierta. |
+| 56 | Ajustes → Modo TV → Cursor → Personalizar | Abre directamente el paso del cursor (sin puntos); B vuelve a Ajustes sin cambiar nada; A guarda. Ajustes → Modo TV → Restablecer devuelve el cursor predeterminado. |
+| 57 | Modo cursor: mover el ratón o el trackpad del Mac y, sin esperar, mover el stick | Nunca se ven los dos cursores: con el ratón se ve solo el de macOS; en cuanto se mueve el stick (o se pulsa un botón) desaparece el de macOS y vuelve el de SwiftDeck al momento (antes el ratón lo retenía 3 s). |
+| 58 | Modo cursor: R1 sobre algo con menú contextual (un enlace en Safari) | El menú se abre y el cursor de SwiftDeck sigue **por encima** del menú; el de macOS no aparece. Lo mismo con un aviso o una hoja de la app. |
+| 59 | Ajustes → algún selector de carpeta (o Añadir juego → Elegir archivo) con el mando | El selector se maneja con el cursor grande de SwiftDeck y el de macOS no se ve; al cerrarlo, en las pantallas de SwiftDeck vuelve el de macOS como siempre. |
+| 60 | Menú → Tema → fondos → una fuente online → campo de búsqueda (o Ajustes → Inicio → Formatos regionales) | Al enfocarse el campo con un mando conectado sube el **teclado en pantalla** sobre SwiftDeck, con sus pistas abajo (Escribir, Borrar, Espacio, Intro, Cerrar). A escribe en el campo, B borra, □ espacio, L1/R1 mueven el cursor de texto, R2 envía (busca) y lo cierra. △ o Vista lo cierran y no vuelve a subir solo en ese campo; Vista sobre el campo lo abre otra vez. |
+| 61 | Un campo en la mitad de abajo de la pantalla | El teclado se coloca arriba para no tapar el campo. |
+| 62 | Buscar un juego (mantener Vista) y Ajustes → Buscar | Siguen con su propio teclado como antes: no aparecen dos teclados. Con Ajustes → Modo TV → Teclado en campos de texto apagado, el teclado de SwiftDeck no sube solo (Vista sigue abriéndolo). |
 
 Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
 ## Riesgos conocidos
 
 - **Cursor oculto en segundo plano**: usa la propiedad privada del window server `SetsCursorInBackground` (buscada en tiempo de ejecución). Si macOS la ignora, el cursor del sistema solo se oculta con SwiftDeck delante y se verán los dos cursores.
+- **Volver a ocultar el cursor de macOS** (`SystemCursor.reassert`: un mostrar + ocultar seguidos) se hace solo en momentos sueltos (tras un clic, al cambiar de app o de Space, al reaparecer el cursor grande). No se ha podido comprobar sin la pantalla del maintainer si macOS llega a mostrar su cursor en esos momentos, ni si el par produce un parpadeo de un fotograma; si se ve parpadear, es lo primero que mirar.
+- **Teclado de SwiftDeck**: escribe por `insertText` en el editor de campo de AppKit; los campos de SwiftUI lo reciben como escritura normal. Un campo seguro (contraseña) o un campo de un panel nativo (Abrir/Guardar) queda fuera: en los paneles el mando hace de ratón.
 - **Ratón real**: se distingue del cursor del mando por la marca `SystemEventPoster.marker` en los eventos sintéticos. Si macOS no la conserva, el cursor del sistema se mostraría al mover con el stick: revisar `DesktopSession.configure`.
 - **Dock**: SwiftDeck cambia la preferencia `com.apple.dock autohide` y reinicia el Dock (`killall Dock`); la devuelve al salir y, tras un cierre inesperado, al siguiente arranque. Si se desactiva Modo TV, también se devuelve.
 - **Menú rápido sobre juegos**: SwiftDeck se activa con su ventana escudo (`GameShieldPanel`, en todos los Spaces) como ventana clave para que el juego deje de leer el mando. Riesgo principal sin probar: que macOS cambie igualmente al Space de la ventana principal de SwiftDeck (se vería el inicio en vez del juego). Un juego que lea el mando por HID directo y con eventos en segundo plano seguiría recibiéndolo. Si macOS se reserva Home (macOS 26 puede usarlo para su superposición de Juegos), **Vista + Menú mantenidos medio segundo** abren el mismo menú.
@@ -95,11 +108,12 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 
 ## Siguientes pasos
 
-0. Confirmar con el maintainer la receta 11 de `docs/working-on-it/conventions.md` (reglas del área Desktop), escrita como propuesta.
+0. Validar la cuarta ronda (pasos 53–62).
+1. Confirmar con el maintainer la receta 11 de `docs/working-on-it/conventions.md` (reglas del área Desktop), escrita como propuesta.
 
-1. Validación manual de la tabla; corregir lo que falle en su capa.
-2. Decidir con el maintainer si SwiftDeck se actualiza solo desde https://github.com/FeReuss/SwiftDeck (`AppUpdate.defaultRepository`; hoy `nil`, sin actualizaciones automáticas). El repositorio y la release 0.3.0 ya están publicados.
-3. M7 de PLAN.md.
+2. Validación manual del resto de la tabla; corregir lo que falle en su capa.
+3. Decidir con el maintainer si SwiftDeck se actualiza solo desde https://github.com/FeReuss/SwiftDeck (`AppUpdate.defaultRepository`; hoy `nil`, sin actualizaciones automáticas). El repositorio y las releases 0.3.0 y 0.3.1 ya están publicados.
+4. M7 de PLAN.md.
 
 ## Mapa rápido del código
 
@@ -115,7 +129,9 @@ Si algo falla, anotar app, mando (marca), paso y lo que se vio.
 | Lectura del mando y mapeo físico | `Services/Desktop/DesktopInputDriver.swift` |
 | Ejecución de comandos | `Services/Desktop/DesktopSession+Commands.swift` |
 | Apps abiertas, división, app al frente, cursor del sistema | `Services/Desktop/DesktopSession.swift`, `SystemCursor.swift` |
-| Panel sobre las apps y cursor grande | `Services/Desktop/DesktopOverlayController.swift`, `Views/Desktop/DesktopOverlayView.swift` |
+| Panel sobre las apps y cursor grande | `Services/Desktop/DesktopOverlayController.swift`, `Views/Desktop/DesktopOverlayView.swift`, `Views/Desktop/CursorArrowView.swift` |
+| Aspecto del cursor (estilo, forma) y su paso en Tema | Core `CursorStyle.swift` (`CursorStyle`, `CursorArrowGeometry`), `Views/Theme/ThemePickerView+CursorStep.swift`, `AppRouter.openThemePicker(at:)` |
+| Teclado en las pantallas de SwiftDeck | `ViewModels/ShellKeyboardModel.swift`, `Views/Shell/ShellKeyboardLayer.swift`, entrada en `AppShellView+Startup` (`onAction`) |
 | Dock, vibración | `Services/Desktop/DockAutohide.swift`, `ControllerHaptics.swift` |
 | Foco (Chrome incluido) | `Services/Desktop/AXFocusNavigator.swift`, `AXFocusWatcher.swift`, `AXRoles.chromiumBrowsers` |
 | Ficha de app | `Views/Home/AppDetailView.swift`, `ViewModels/AppDetailModel.swift`, Core `AppStoreListing.swift`, `AppFacts.swift` |

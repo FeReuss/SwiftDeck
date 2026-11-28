@@ -8,8 +8,8 @@ import SwiftUI
 /// mouse, so the app under them keeps its keyboard focus and every click.
 /// - the frame: the status bar over the menu bar's strip, the window corners, the button hints, the focus ring,
 ///   the strips, the keyboard and the search; over a game, only the quick menu;
-/// - the pointer: a small window with SwiftDeck's large pointer, moved as the pointer moves, so the frame is not
-///   redrawn 120 times a second;
+/// - the pointer: a small window with SwiftDeck's large pointer (`CursorArrowView`), moved as the pointer moves,
+///   so the frame is not redrawn 120 times a second. It sits above every other window, menus and alerts included;
 /// - the shield: an empty window on the game's Space that takes the key while the quick menu is over a game, so
 ///   SwiftDeck is the active app and the game, which reads the controller only while active, ignores it.
 /// Over SwiftDeck's own dialog (a file picker) only the frame's hints show.
@@ -20,8 +20,6 @@ final class DesktopOverlayController {
     private var shield: GameShieldPanel?
     private var watch: AnyCancellable?
     private weak var session: DesktopSession?
-
-    static let pointerSize: CGFloat = 64
 
     func start(session: DesktopSession, root: @escaping () -> AnyView) {
         self.session = session
@@ -71,23 +69,29 @@ final class DesktopOverlayController {
 
     /// Moves the large pointer so its tip is at a Quartz point (y down), or hides it.
     private func movePointer(to point: CGPoint?) {
-        guard let point, frame?.isVisible == true, session?.isGameInFront == false,
+        guard let point, let session, frame?.isVisible == true, !session.isGameInFront,
               let screen = NSScreen.screens.first else {
             pointer?.orderOut(nil)
             return
         }
-        let size = Self.pointerSize
+        let size = CursorArrowView.canvas
         let panel = pointer ?? {
             let panel = DesktopOverlayPanel(frame: CGRect(x: 0, y: 0, width: size, height: size))
-            panel.level = NSWindow.Level(rawValue: NSWindow.Level.statusBar.rawValue + 1)
-            panel.contentView = NSHostingView(rootView: LargePointerView())
+            // The assistive-technology level: over context menus, pop-ups and alerts, which open above the frame.
+            panel.level = NSWindow.Level(rawValue: Int(CGWindowLevelForKey(.assistiveTechHighWindow)))
+            panel.contentView = NSHostingView(rootView: LargePointerView(look: session.cursorLook))
             pointer = panel
             return panel
         }()
-        // The tip sits at the panel's top-left corner, where `LargePointerView` draws it.
+        // The tip sits `margin` points in from the panel's top-left corner, where `CursorArrowView` draws it.
         let appKitY = screen.frame.height - point.y
-        panel.setFrameOrigin(CGPoint(x: point.x - LargePointerView.tip.x, y: appKitY - size + LargePointerView.tip.y))
-        if !panel.isVisible { panel.orderFrontRegardless() }
+        let margin = CursorArrowView.margin
+        panel.setFrameOrigin(CGPoint(x: point.x - margin, y: appKitY - size + margin))
+        if !panel.isVisible {
+            panel.orderFrontRegardless()
+            // The large pointer shows again: macOS's own must not be showing over it.
+            SystemCursor.reassert()
+        }
     }
 }
 
@@ -128,43 +132,4 @@ final class GameShieldPanel: NSPanel {
 
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { false }
-}
-
-/// SwiftDeck's pointer: a large arrow, white with a dark outline and the theme's glow, readable from the couch.
-/// macOS's own pointer hides while it shows (`SystemCursor`).
-struct LargePointerView: View {
-    /// Where the arrow's tip is in the view.
-    static let tip = CGPoint(x: 6, y: 4)
-
-    var body: some View {
-        ZStack(alignment: .topLeading) {
-            ArrowShape()
-                .fill(.white)
-                .overlay(ArrowShape().stroke(.black.opacity(0.85), style: StrokeStyle(lineWidth: 2.5, lineJoin: .round)))
-                .shadow(color: SeleneTheme.focusGlowStrong, radius: 8)
-                .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
-                .frame(width: 34, height: 48)
-                .offset(x: Self.tip.x, y: Self.tip.y)
-        }
-        .frame(width: DesktopOverlayController.pointerSize, height: DesktopOverlayController.pointerSize,
-               alignment: .topLeading)
-        .allowsHitTesting(false)
-    }
-
-    /// The classic pointer arrow, tip at the top left of its frame.
-    struct ArrowShape: Shape {
-        func path(in rect: CGRect) -> Path {
-            let w = rect.width, h = rect.height
-            var path = Path()
-            path.move(to: CGPoint(x: 0, y: 0))
-            path.addLine(to: CGPoint(x: 0, y: h * 0.78))
-            path.addLine(to: CGPoint(x: w * 0.27, y: h * 0.6))
-            path.addLine(to: CGPoint(x: w * 0.47, y: h))
-            path.addLine(to: CGPoint(x: w * 0.66, y: h * 0.92))
-            path.addLine(to: CGPoint(x: w * 0.47, y: h * 0.53))
-            path.addLine(to: CGPoint(x: w, y: h * 0.53))
-            path.closeSubpath()
-            return path
-        }
-    }
 }

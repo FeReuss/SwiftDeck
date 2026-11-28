@@ -112,7 +112,20 @@ extension DesktopSession {
         case .arrow(let direction): poster.key(KeyChord(Self.arrowKey(direction)))
         case .mouse(let button, let down):
             poster.mouse(button, down: down)
+            // The pointer takes the button's colour while it is held (`CursorStyle`).
+            if down {
+                cursorLook.pressed = button
+            } else if cursorLook.pressed == button {
+                cursorLook.pressed = nil
+            }
             revealPointer()
+            if !down {
+                // A click can open a menu or a window, which may bring macOS's pointer back.
+                Task { @MainActor in
+                    try? await Task.sleep(nanoseconds: 300_000_000)
+                    SystemCursor.reassert()
+                }
+            }
         case .shiftLayer(let on):
             poster.shiftHeld = on
             shiftHeld = on
@@ -289,8 +302,16 @@ extension DesktopSession {
     func syncOwnDialog() {
         let open = isOwnDialogOpen()
         guard open != (dialog != nil) else { return }
-        guard open else { return dialog = nil }
+        // The controller drives the dialog as a mouse with SwiftDeck's pointer: macOS's hides while it is open.
+        defer { updateSystemCursor() }
+        guard open else {
+            dialog = nil
+            onPointer?(nil)
+            return
+        }
         let window = NSApp.modalWindow ?? NSApp.keyWindow
+        // A real mouse moving over the dialog must reach the local monitor, to bring macOS's pointer back.
+        (window?.attachedSheet ?? window)?.acceptsMouseMovedEvents = true
         let panel = (window?.attachedSheet ?? window) as? NSSavePanel
         dialog = AXFocusWatcher.Dialog(confirmTitle: panel.map { $0.prompt.isEmpty ? L10n.text("Choose") : $0.prompt },
                                        cancelTitle: L10n.text("Cancel"))

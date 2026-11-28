@@ -60,6 +60,7 @@ struct SettingsSearchSection: View {
             SettingsDescriptorList(rows: results, onOpenGroup: onOpenGroup)
         }
         .onAppear(perform: publishActions)
+        .ownsKeyboard()
         .onChange(of: fieldRequest) { fieldFocused = true }
         .onChange(of: keyboardOpen) { _, open in if open { keyboard = OnScreenKeyboard() } }
         .onReceive(NotificationCenter.default.publisher(for: .nxSettingsSearchKeyboardAction)) { note in

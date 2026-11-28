@@ -77,6 +77,11 @@ final class Browser { var state: BrowseState? }
     let browser = Browser()
     var searchFocused = false
     var placements: [String?] = []
+    // The Cursor step: its draft, the router it closes, its value steps.
+    var cursorDraft = CursorStyle()
+    let router = AppRouter()
+    var cursorSteps: [Int] = []
+    func stepCursor(_ delta: Int) { cursorSteps.append(delta) }
     var backgrounds: [ThemeBackgroundChoice] { [.none] }
     var focusedBackground: ThemeBackgroundChoice { .none }
     init(palettes: [SelenePalette], settings: AppSettingsStore) { self.palettes = palettes; self.settings = settings }

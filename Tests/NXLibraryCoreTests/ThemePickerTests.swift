@@ -24,6 +24,22 @@ final class ThemePickerTests: XCTestCase {
         XCTAssertNil(GridNavigation.move(0, .up, count: 7, columns: 3))
     }
 
+    func testTheCursorStepMovesThroughItsLinesOnly() {
+        var state = ThemePickerState(themeIndex: 0, backgroundIndex: 0)
+        state.step = .cursor
+        let count = CursorStyle.Property.allCases.count
+        XCTAssertFalse(state.move(.up, count: count))
+        XCTAssertTrue(state.move(.down, count: count))
+        XCTAssertEqual(state.cursorRow, 1)
+        // Left and right change the line's value, not the focus.
+        XCTAssertFalse(state.move(.left, count: count))
+        XCTAssertFalse(state.move(.right, count: count))
+        for _ in 0..<20 { state.move(.down, count: count) }
+        XCTAssertEqual(state.cursorRow, count - 1)
+        XCTAssertEqual(state.themeIndex, 0)
+        XCTAssertEqual(state.backgroundIndex, 0)
+    }
+
     func testPickerStepsUseTheirOwnColumns() {
         var state = ThemePickerState(themeIndex: 0, backgroundIndex: 0)
         XCTAssertTrue(state.move(.down, count: 23))

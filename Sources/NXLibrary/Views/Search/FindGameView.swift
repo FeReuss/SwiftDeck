@@ -67,6 +67,7 @@ struct FindGameView: View {
             installKeyMonitor()
         }
         .onDisappear(perform: removeKeyMonitor)
+        .ownsKeyboard()
         .onChange(of: query) { focused = nil }
         .animation(SeleneTheme.quick, value: keyboard != nil)
         .onChange(of: results.map(\.id)) { focused = nil }

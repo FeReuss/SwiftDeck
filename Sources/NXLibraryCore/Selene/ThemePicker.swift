@@ -30,9 +30,9 @@ public enum BackgroundTab: Equatable, CaseIterable {
 }
 
 /// The menu's Theme screen (Selene's ProfileSteps from Theme): the theme's
-/// colors first, then the background, as a wallpaper or a live background.
+/// colors first, then the background, as a wallpaper or a live background, then the look of Cursor mode's pointer.
 public struct ThemePickerState: Equatable {
-    public enum Step: Equatable { case theme, background }
+    public enum Step: Equatable, Sendable { case theme, background, cursor }
 
     public static let themeColumns = 5
     public static let backgroundColumns = 3
@@ -41,6 +41,8 @@ public struct ThemePickerState: Equatable {
     public var tab: BackgroundTab = .wallpapers
     public var themeIndex: Int
     public var backgroundIndex: Int
+    /// The Cursor step's line (`CursorStyle.Property`).
+    public var cursorRow = 0
 
     public init(themeIndex: Int, backgroundIndex: Int) {
         self.themeIndex = themeIndex
@@ -68,6 +70,10 @@ public struct ThemePickerState: Equatable {
             guard let next = GridNavigation.move(backgroundIndex, direction, count: count,
                                                  columns: Self.backgroundColumns) else { return false }
             backgroundIndex = next
+        case .cursor:
+            // Up and down pick the line; left and right change its value (`CursorStyle.step`).
+            guard let next = GridNavigation.move(cursorRow, direction, count: count, columns: 1) else { return false }
+            cursorRow = next
         }
         return true
     }

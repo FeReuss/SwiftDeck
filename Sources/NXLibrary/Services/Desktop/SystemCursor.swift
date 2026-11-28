@@ -35,4 +35,13 @@ enum SystemCursor {
         CGDisplayShowCursor(CGMainDisplayID())
         hidden = false
     }
+
+    /// Hides the pointer again where macOS may have shown it by itself while SwiftDeck held it hidden (another
+    /// app or Space came forward, a menu opened): a show and a hide, so SwiftDeck's count stays at one. Called on
+    /// those moments only, never per frame.
+    static func reassert() {
+        guard hidden else { return }
+        CGDisplayShowCursor(CGMainDisplayID())
+        CGDisplayHideCursor(CGMainDisplayID())
+    }
 }
